@@ -101,7 +101,7 @@ export const SIDEBAR_NAV: SidebarNavItem[] = [
 
 /** Secondary links tucked under “More” in the rail. */
 export const SIDEBAR_MORE: SidebarNavItem[] = [
-  { label: "AI Labs", href: "/ai-labs", icon: "python" },
+  { label: "LLM Labs", href: "/ai-labs", icon: "python" },
   { label: "Python (free)", href: "/python-course", icon: "python" },
   { label: "News", href: "/news", icon: "blog" },
   { label: "Architecture", href: "/architecture", icon: "architecture" },
@@ -147,9 +147,9 @@ export const NAV_GROUPS: NavGroup[] = [
     href: "/python-course",
     links: [
       {
-        label: "AI Labs",
+        label: "LLM Labs",
         href: "/ai-labs",
-        description: "LLM Notebook in Google Colab — your Google login",
+        description: "ZenOne notebooks in Google Colab — your Gmail login",
         badge: "NEW",
       },
       {
