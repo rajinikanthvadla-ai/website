@@ -14,6 +14,7 @@
     "sync:youtube": "node ./scripts/sync-youtube-videos.mjs",
     "sync:settings": "node ./scripts/sync-site-settings.mjs",
     "check:python": "node ./scripts/check-python-exercises.mjs",
+    "check:k8s": "node ./scripts/check-k8s-sim.mjs",
     "sync:fde-jobs": "node ./scripts/sync-fde-jobs.mjs"
   },
   "dependencies": {

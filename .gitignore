@@ -39,3 +39,6 @@ next-env.d.ts
 
 # IndexNow change list (generated at deploy)
 indexnow-urls.txt
+
+# Supabase CLI scratch state
+supabase/.temp/

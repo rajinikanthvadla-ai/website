@@ -45,6 +45,7 @@ export const LINKS = {
   whatsappCommunity: "https://chat.whatsapp.com/Bt65kK4EThMDjC5TXAr5WN",
   fdeCourse: "/courses/fde/",
   aiLabs: "/ai-labs/",
+  devopsLabs: "/devops-labs/",
 
   linkedin: "https://www.linkedin.com/in/rajinikanth-vadla-4221281a4/",
   youtube: "https://www.youtube.com/@IamRajinikanthvadla",
@@ -102,6 +103,7 @@ export const SIDEBAR_NAV: SidebarNavItem[] = [
 /** Secondary links tucked under “More” in the rail. */
 export const SIDEBAR_MORE: SidebarNavItem[] = [
   { label: "LLM Labs", href: "/ai-labs", icon: "python" },
+  { label: "DevOps Labs", href: "/devops-labs", icon: "architecture" },
   { label: "Python (free)", href: "/python-course", icon: "python" },
   { label: "News", href: "/news", icon: "blog" },
   { label: "Architecture", href: "/architecture", icon: "architecture" },
@@ -150,6 +152,11 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "LLM Labs",
         href: "/ai-labs",
         description: "ZenOne notebooks in Google Colab — your Gmail login",
+      },
+      {
+        label: "DevOps Labs",
+        href: "/devops-labs",
+        description: "Beginner Kubernetes: fundamentals + dry-run on this site",
         badge: "NEW",
       },
       {

@@ -77,6 +77,12 @@ export default function AiLabsPage() {
             >
               Upload notebook
             </a>
+            <Link
+              href="/devops-labs/"
+              className="inline-flex px-5 py-3 rounded-lg text-sm font-semibold border-2 border-slate-500 text-white hover:border-white"
+            >
+              DevOps Labs (K8s)
+            </Link>
           </div>
         </div>
       </section>
