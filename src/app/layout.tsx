@@ -142,7 +142,7 @@ export default async function RootLayout({
               {
                 "@type": "Offer",
                 "name": "MLOps AIOps LLMOps AI Agents Masterclass",
-                "price": "40000",
+                "price": "50000",
                 "priceCurrency": "INR",
                 "availability": "https://schema.org/InStock",
               },

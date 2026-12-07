@@ -8,7 +8,7 @@ export default function MLOpsCourseIndiaPage() {
   return (
     <SeoAlias
       title="MLOps course in India"
-      message="The India cohort is the same live masterclass: ₹40,000 with mentorship, or ₹30,000 for recordings. Evening classes are 8:00–9:45 PM IST."
+      message="The India cohort is the January 2027 masterclass. One mentor, the full path, ₹50,000. Recordings are ₹35,000. Evening classes are 8:00–9:45 PM IST."
       href="/mlops-aiops-masterclass/"
       cta="View the masterclass"
     />

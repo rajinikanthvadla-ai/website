@@ -4,7 +4,7 @@ import { COURSE_PLANS, type CoursePlan } from "@/lib/course-pricing";
  * Shows the price in the visitor's currency (₹ in India, $ elsewhere).
  *
  * Both prices are in the HTML, so search engines and AI assistants that read the
- * page without running scripts see "₹40,000 / $599". A tiny script in <head>
+ * page without running scripts see "₹50,000 / $599". A tiny script in <head>
  * sets html[data-zone] before the first paint and CSS hides the other currency,
  * so visitors never see a flash of the wrong one.
  */

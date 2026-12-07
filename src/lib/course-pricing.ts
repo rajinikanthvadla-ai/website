@@ -18,14 +18,19 @@ export type CoursePlan = {
 
 /** Change international prices here; every course page, schema and country page reads them. */
 export const COURSE_USD = { live: 599, recordings: 399 } as const;
-export const COURSE_INR = { live: 40000, recordings: 30000 } as const;
+export const COURSE_INR = { live: 50000, recordings: 35000 } as const;
+
+export const LIVE_COHORT = {
+  startLabel: "January 2027",
+} as const;
 
 /**
  * Razorpay payment pages per zone. `null` = no page yet: the button opens WhatsApp
  * asking for a payment link, so a sale is never blocked.
+ * India live is null on purpose. LINKS.razorpayLiveCohort still charges the old ₹40,000.
  */
 export const COURSE_PAYMENT_PAGES: Record<MentorshipZoneId, Record<CoursePlan["id"], string | null>> = {
-  C: { live: LINKS.razorpayLiveCohort, recordings: LINKS.razorpayRecordings },
+  C: { live: null, recordings: LINKS.razorpayRecordings },
   A: { live: LINKS.razorpayCourseGlobal, recordings: LINKS.razorpayCourseGlobal },
 };
 
@@ -39,9 +44,9 @@ export const COURSE_PLANS: CoursePlan[] = [
     tagline: "Live classes, 1:1 mentorship and job support",
     featured: true,
     includes: [
-      "4–5 months live online cohort",
+      "January 2027 cohort, 4–5 months live",
       "150+ hours hands-on training",
-      "MLOps, AIOps, LLMOps, Agentic AI, GenAI & FDE modules",
+      "Servers, DevOps, cloud AI, data, MLOps, LLMOps, agents, and AIOps with one mentor",
       "4 capstone portfolio projects",
       "1-on-1 mentorship from Rajinikanth",
       "Mock interviews & interview prep",

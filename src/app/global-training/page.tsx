@@ -73,7 +73,7 @@ export default function GlobalTrainingHubPage() {
                 🇮🇳
               </span>
               <h3 className="font-display font-bold text-[#0f172a] text-lg">India</h3>
-              <p className="text-sm text-slate-500 mt-1">₹40,000 live · ₹30,000 recordings</p>
+              <p className="text-sm text-slate-500 mt-1">₹50,000 live · ₹35,000 recordings</p>
               <p className="text-xs text-slate-400 mt-2">Bangalore, Hyderabad, Pune, Chennai</p>
               <p className="text-xs text-slate-600 mt-3 leading-relaxed">
                 Live classes run Monday to Friday, 8:00–9:45 PM IST. Typical MLOps and AI engineering pay is about ₹12–50 LPA.

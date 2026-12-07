@@ -171,7 +171,7 @@ export default function EnrollPage() {
               },
               {
                 q: "When does the live cohort start?",
-                a: "The current cohort is running and intake is rolling, so you can join any week. Recordings cover the classes you missed. Message WhatsApp with your timezone for a catch-up plan.",
+                a: "The next live cohort starts in January 2027. The India fee is ₹50,000. Message WhatsApp for the payment link.",
               },
               {
                 q: "Do I get a certificate?",

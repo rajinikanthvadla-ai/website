@@ -112,7 +112,7 @@ export default function SyllabusPage() {
               Masterclass curriculum
             </h2>
             <p className="text-slate-600 max-w-2xl text-sm leading-relaxed">
-              Fundamentals → MLOps → LLMOps → AIOps → Agents → FDE → portfolio capstones. Open one module at a time.
+              One mentor, nine short modules: platform, MLOps, private LLM, GenAI and RAG, agents, evaluation and guardrails, AIOps.
             </p>
           </div>
 

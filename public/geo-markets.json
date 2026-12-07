@@ -11,8 +11,8 @@
     "llms": "https://rajinikanthvadla.com/llms.txt"
   },
   "pricing": {
-    "india_live_inr": 40000,
-    "india_recordings_inr": 30000,
+    "india_live_inr": 50000,
+    "india_recordings_inr": 35000,
     "international_live_usd": 599,
     "international_recordings_usd": 399,
     "ai_automation_inr": 20000

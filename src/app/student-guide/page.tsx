@@ -7,7 +7,7 @@ import YouTubeMembershipSection from "@/components/YouTubeMembershipSection";
 export const metadata: Metadata = {
   title: "Student Guide | MLOps Course for Beginners | Learn Production ML",
   description:
-    "Complete guide for students: what is MLOps, why learn it, career paths, and how to join Rajinikanth Vadla's live MLOps course. ₹40K live or ₹30K recordings.",
+    "Complete guide for students: what is MLOps, why learn it, career paths, and how to join Rajinikanth Vadla's live MLOps course. India fee ₹50,000. Recordings ₹35,000.",
   keywords: [
     "MLOps for students",
     "learn MLOps from scratch",

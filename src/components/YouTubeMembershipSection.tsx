@@ -61,7 +61,7 @@ export default function YouTubeMembershipSection({ compact = false }: Props) {
             )}
           </h2>
           <p className="text-slate-600 text-base md:text-lg leading-relaxed">
-            Skip ₹30K–₹40K upfront. Join{" "}
+            Skip ₹35K–₹50K upfront. Join{" "}
             <strong className="text-[#0f172a]">AI &amp; ML AI Agentic Pro</strong> and unlock the full
             library — old sessions, new uploads, members-only live classes — plus 1:1 career help when you
             share your Member ID.

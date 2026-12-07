@@ -7,23 +7,25 @@ import {
   MLOPS_CAPSTONE_PROJECTS,
   MLOPS_CAREER_ROLES,
   MLOPS_MASTERCLASS_DURATION,
+  MLOPS_MASTERCLASS_SYLLABUS,
   MLOPS_PROGRAM_OVERVIEW,
   MLOPS_PROGRAM_INCLUDES,
   MLOPS_PREREQUISITES,
   MLOPS_TARGET_AUDIENCE,
   YEARS_EXPERIENCE,
 } from "@/lib/constants";
-import MasterclassSyllabus from "@/components/masterclass/MasterclassSyllabus";
+import MasterclassTimeline from "@/components/masterclass/MasterclassTimeline";
+import MasterclassJobMatch from "@/components/masterclass/MasterclassJobMatch";
+import GlobalClassTimes from "@/components/masterclass/GlobalClassTimes";
 import SectionHeader from "@/components/SectionHeader";
 import CoursePricing from "@/components/CoursePricing";
 import { CoursePrice } from "@/components/LocalPrice";
 import SuccessStories from "@/components/SuccessStories";
 import CourseVideoSection from "@/components/CourseVideoSection";
 import { COURSE_VIDEOS } from "@/lib/course-videos";
-import { MLOPS_SKETCH, sketch } from "@/lib/sketch-assets";
 
 export const metadata: Metadata = {
-  title: { absolute: "MLOps, AIOps, LLMOps & Agentic AI Course – Live Online" },
+  title: { absolute: "AI Platform Engineering Masterclass – MLOps, LLMOps, AIOps & AI Agents" },
   description:
     "Live MLOps, AIOps, LLMOps and Agentic AI course: 150+ hours, 4 capstone projects, 1:1 mentorship and job support. Online for engineers worldwide.",
   keywords: [
@@ -31,24 +33,7 @@ export const metadata: Metadata = {
     "AIOps course",
     "LLMOps course",
     "agentic AI course",
-    "AI agents course",
-    "GenAI course",
-    "FDE course",
-    "forward deployed engineer course",
     "AI platform engineering course",
-    "MLOps course online",
-    "MLOps course USA",
-    "MLOps course India",
-    "best MLOps course",
-    "MLOps live course",
-    "MLOps certification course",
-    "MLOps bootcamp",
-    "LLMOps training",
-    "AIOps training",
-    "MLOps engineer course",
-    "DevOps to MLOps course",
-    "LangChain course",
-    "MCP AI agents course",
     "Rajinikanth Vadla MLOps",
   ],
   alternates: { canonical: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
@@ -66,22 +51,23 @@ export default function MasterclassPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
       <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "MLOps, AIOps, LLMOps & Agentic AI Masterclass", path: "/mlops-aiops-masterclass/" }]} />
       <HeroBanner />
-      <CourseVideoSection
-        title="Watch the masterclass on YouTube"
-        subtitle="Real live-class recordings from the MLOps, LLMOps, AIOps and AI Agents course — embedded directly from Rajinikanth Vadla's channel."
-        videos={[...COURSE_VIDEOS.masterclass]}
-        variant="notion"
-      />
-      <WhatYouMaster />
-      <ProgramOverview />
+      <GlobalClassTimes />
       <FullSyllabus />
+      <ProgramOverview />
       <CapstoneProjects />
       <CoursePricing />
       <CareerRoles />
       <InstructorSection />
       <FAQSection />
+      <MentorConnect />
       <FinalCTA />
       <SuccessStories />
+      <CourseVideoSection
+        title="Watch the masterclass on YouTube"
+        subtitle="Live-class recordings from Rajinikanth Vadla's channel."
+        videos={[...COURSE_VIDEOS.masterclass]}
+        variant="white"
+      />
     </>
   );
 }
@@ -93,33 +79,32 @@ function HeroBanner() {
         <div>
           <span className="notion-eyebrow justify-center">
             <span className="notion-eyebrow-dot" />
-            🔴 Classes Already Started · Enroll Now
+            <span className="zone-in">AI Platform Engineering · January 2027 cohort</span>
+            <span className="zone-gl">AI Platform Engineering · Live online worldwide · January 2027</span>
           </span>
 
-          <div className="notion-sketch-frame notion-sketch-frame--blue max-w-[240px] mx-auto mb-8">
-            <Image
-              src={sketch(MLOPS_SKETCH.hero)}
-              alt="Enterprise MLOps team illustration"
-              width={220}
-              height={140}
-            />
-          </div>
-
           <h1 className="notion-hero-title !text-center">
-            MLOps · AIOps · LLMOps<br />
-            <span className="notion-hero-accent">AI Agentic Operations</span>
+            AI Platform Engineering<br />
+            <span className="notion-hero-accent">Masterclass</span>
           </h1>
-          <p className="text-slate-500 text-lg md:text-xl mb-2 text-center">Complete Job Ready Masterclass</p>
-          <p className="notion-hero-lead !mx-auto text-center">
-            A complete {MLOPS_MASTERCLASS_DURATION} live program from DevOps through production AI agents.
-            Built to make you job ready with real projects, interview prep and placement support.
+          <p className="text-slate-800 font-semibold text-lg md:text-xl mb-2 text-center">
+            MLOps · AIOps · LLMOps · AI Agentic Operations
+          </p>
+          <p className="text-slate-500 text-base mb-2 text-center">
+            At the end of the day, you are an AI engineer. Apply for multiple AI jobs and solve real problems with what you learn here.
+          </p>
+          <p className="notion-hero-lead !mx-auto text-center zone-gl">
+            Live online for engineers in the USA, UK, UAE, Singapore, Australia, and Canada. One mentor, one path: platform, MLOps, a private LLM, GenAI, RAG, agents, evaluation, guardrails, AgentOps, and AIOps. Fee in US dollars, and every class is recorded for your time zone.
+          </p>
+          <p className="notion-hero-lead !mx-auto text-center zone-in">
+            One mentor, one path. A short platform, MLOps, and private LLM base, then GenAI, RAG, agent development, evaluation, guardrails, AgentOps, and AIOps. Built so you can apply for several AI engineering roles.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto mb-8 mt-8">
             {[
               { value: "4-5 Months", label: "Duration" },
               { value: "150+ Hours", label: "Hands-on" },
-              { value: "6 Modules", label: "Curriculum" },
+              { value: `${MLOPS_MASTERCLASS_SYLLABUS.length} Modules`, label: "Curriculum" },
               { value: "Job Ready", label: "Outcome" },
             ].map((item) => (
               <div key={item.label} className="panel px-4 py-5 text-center !shadow-[4px_4px_0_#0f172a]">
@@ -133,14 +118,18 @@ function HeroBanner() {
             <div className="mb-4">
               <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Live Course Option</div>
               <p className="text-[#0f172a] font-bold text-2xl"><CoursePrice plan="live" /></p>
-              <p className="text-slate-600 text-xs mt-2">Live 4–5 months · 150+ hours · 1-on-1 support · job assistance</p>
+              <p className="text-slate-600 text-xs mt-2">
+                <span className="px-inr">₹50,000 one-time. January 2027 cohort.</span>
+                <span className="px-usd">January 2027 cohort. One-time payment.</span>
+              </p>
             </div>
             <div className="border-t border-slate-300 pt-4">
               <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Recordings Only (Self-Learning)</div>
               <p className="text-[#0f172a] font-bold text-2xl"><CoursePrice plan="recordings" /></p>
               <p className="text-slate-600 text-xs mt-2">Lifetime access · no live class · no support</p>
             </div>
-            <p className="text-slate-500 text-xs mt-4">Mon-Fri, 8:00-9:45 PM IST (live cohort). Full recordings if the timing does not suit your time zone.</p>
+            <p className="text-slate-500 text-xs mt-4 zone-in">Mon-Fri, 8:00-9:45 PM IST (live cohort). Full recordings if the timing does not suit your time zone.</p>
+            <p className="text-slate-500 text-xs mt-4 zone-gl">Mon-Fri, 14:30-16:15 UTC (live cohort). Class time in your city is below. Every class is recorded.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-center gap-3 mb-4">
@@ -154,44 +143,8 @@ function HeroBanner() {
               View Syllabus
             </a>
           </div>
-          <p className="text-slate-500 text-sm">Rolling intake: join any week. Recordings cover the classes you missed.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhatYouMaster() {
-  const items = [
-    { icon: "🐳", title: "DevOps for AI/ML", desc: "Docker, Kubernetes, CI/CD, Terraform. Infrastructure for AI workloads.", sketch: "workflowDocs" as const },
-    { icon: "🔄", title: "MLOps Pipelines", desc: "MLflow, Kubeflow, model versioning, deployment, monitoring, drift detection.", sketch: "productivityFlow" as const },
-    { icon: "🧠", title: "LLMOps and RAG", desc: "Deploy LLMs, fine-tuning, RAG systems, vector databases, prompt engineering.", sketch: "reader" as const },
-    { icon: "⚡", title: "AIOps Automation", desc: "Anomaly detection, predictive analytics, self-healing infrastructure.", sketch: "incidentResponse" as const },
-    { icon: "🤖", title: "AI Agentic Ops", desc: "LangChain, CrewAI, MCP, multi-agent systems, enterprise agent deployment.", sketch: "teamCollab" as const },
-    { icon: "☁️", title: "Multi-Cloud", desc: "AWS SageMaker, Azure ML, GCP Vertex AI. Production deployment patterns.", sketch: "enterpriseTeam" as const },
-  ];
-
-  return (
-    <section className="notion-section notion-section--white">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionHeader
-          tag="Course Overview"
-          title="What you will master"
-          subtitle="Complete lifecycle from experimentation to production AI systems. MLOps, LLMOps, AIOps and agentic operations in one job ready path."
-        />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((m) => (
-            <div key={m.title} className="notion-program-card card-hover group">
-              <div className="notion-program-sketch !min-h-[110px]">
-                <Image src={sketch(m.sketch)} alt="" width={180} height={90} aria-hidden />
-              </div>
-              <div className="notion-program-body">
-                <div className="text-2xl mb-3">{m.icon}</div>
-                <h3 className="font-display font-bold text-[#0f172a] text-lg mb-2 group-hover:text-blue-700 transition-colors">{m.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{m.desc}</p>
-              </div>
-            </div>
-          ))}
+          <p className="text-slate-500 text-sm zone-in">January 2027 cohort. Classes are Mon–Fri, 8:00–9:45 PM IST. Rajinikanth Vadla teaches every module.</p>
+          <p className="text-slate-500 text-sm zone-gl">January 2027 cohort. Classes are Mon–Fri, 14:30–16:15 UTC: 9:30 AM New York, 6:30 AM San Francisco, 2:30 PM London. Rajinikanth Vadla teaches every module.</p>
         </div>
       </div>
     </section>
@@ -251,11 +204,12 @@ function FullSyllabus() {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           tag="Complete Syllabus"
-          title={`6 Modules · ${MLOPS_MASTERCLASS_DURATION} · 150+ Hours`}
-          subtitle="Tap each module to expand. Every major topic includes hands-on labs."
+          title={`${MLOPS_MASTERCLASS_SYLLABUS.length} modules · 3 phases · ${MLOPS_MASTERCLASS_DURATION}`}
+          subtitle="Platform and MLOps are short on purpose. Most of your time goes to RAG, agents, evaluation, guardrails, and AIOps."
         />
 
-        <MasterclassSyllabus variant="accordion" />
+        <MasterclassTimeline />
+        <MasterclassJobMatch />
 
         <div className="text-center mt-14">
           <div className="bg-blue-50 border border-blue-200 rounded-lg inline-block px-8 py-6 mb-8">
@@ -310,16 +264,19 @@ function CareerRoles() {
   return (
     <section className="py-24 md:py-28 bg-slate-50 border-b border-slate-200">
       <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader tag="Career" title="Roles you will be ready for" subtitle="High-demand roles with competitive salaries in India" />
+        <SectionHeader tag="Career" title="Roles you will be ready for" subtitle="High-demand roles with competitive salaries" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {MLOPS_CAREER_ROLES.map((r) => (
-            <div key={r.title} className="panel p-5 text-center card-hover">
+            <div key={r.title} className={`panel p-5 text-center card-hover${r.salaryGlobal ? "" : " zone-in"}`}>
               <h4 className="font-display font-bold text-slate-900 mb-2 text-sm leading-snug">{r.title}</h4>
-              <p className="text-orange-600 font-bold text-sm">{r.salary}</p>
+              <p className="text-orange-600 font-bold text-sm">
+                <span className="zone-in">{r.salary}</span>
+                <span className="zone-gl">{r.salaryGlobal} US</span>
+              </p>
             </div>
           ))}
         </div>
-        <p className="text-center text-xs text-slate-400">Reference ranges only. Markets vary by geography and experience level.</p>
+        <p className="text-center text-xs text-slate-400">Reference ranges only (India in LPA, elsewhere US pay in USD). Markets vary by geography and experience level.</p>
       </div>
     </section>
   );
@@ -384,7 +341,7 @@ function FAQSection() {
     },
     {
       q: "How long is the complete job ready program?",
-      a: "The full program runs 4-5 months with live sessions Monday to Friday, 8:00 to 9:45 PM IST. You get 150+ hours of hands-on labs, 6 modules, 4 capstone projects, and a dedicated job ready track with interview prep.",
+      a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Nine modules, one mentor, labs throughout, and 4 portfolio builds. The fee is ₹50,000 in India and $599 elsewhere.",
     },
     {
       q: "Do I get a certificate?",
@@ -396,7 +353,7 @@ function FAQSection() {
     },
     {
       q: "Does the syllabus cover LLMOps and AI Agents?",
-      a: "Yes. Modules 3 and 5 are dedicated to LLMOps (RAG, fine-tuning, LLM deployment) and AI Agentic Operations (LangChain, CrewAI, MCP, multi-agent systems).",
+      a: "Yes, and most of the time goes there. A short private LLM module, then GenAI and RAG, agent development with frameworks and MCP, evaluation and guardrails with AgentOps, and AIOps on the platform you built.",
     },
     {
       q: "Can I join from outside India?",
@@ -426,6 +383,31 @@ function FAQSection() {
   );
 }
 
+function MentorConnect() {
+  return (
+    <section className="py-20 md:py-24 bg-white border-b border-slate-200">
+      <div className="max-w-3xl mx-auto px-6 text-center">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-3 block">Mentorship</span>
+        <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-4 leading-tight">
+          Become my mentee. I am your mentor.
+        </h2>
+        <p className="text-slate-600 text-lg leading-relaxed mb-8">
+          Reach out for any technical discussion, not only about buying the course. Ask about a project, an architecture
+          choice, a tool you are stuck on, or your career. Suggestions are welcome too.
+        </p>
+        <div className="flex flex-col sm:flex-row justify-center gap-3">
+          <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center bg-emerald-600 text-white px-8 py-3 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors">
+            Message me on WhatsApp &rarr;
+          </a>
+          <a href="/contact" className="inline-flex justify-center items-center border border-slate-300 text-slate-800 px-8 py-3 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+            Contact page
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FinalCTA() {
   return (
     <section className="py-20 md:py-24 bg-blue-700 text-white">
@@ -444,7 +426,7 @@ function FinalCTA() {
             WhatsApp
           </a>
         </div>
-        <p className="text-blue-300 text-sm">Free demo class · Reply within 24 hours · EMI available</p>
+        <p className="text-blue-300 text-sm">Free demo class · Reply within 24 hours<span className="zone-in"> · EMI available</span></p>
       </div>
     </section>
   );

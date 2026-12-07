@@ -9,7 +9,7 @@ export const AI_AUTOMATION_PRICE = "₹20,000";
 export const AI_AUTOMATION_PRICE_NOTE = "One-time · Lifetime recording access included";
 
 /** ISO date for pricing freshness signals — update when fees change. */
-export const PRICING_LAST_UPDATED = "2026-09-11";
+export const PRICING_LAST_UPDATED = "2026-12-07";
 
 export const SITE = {
   name: "Rajinikanth Vadla",
@@ -39,7 +39,7 @@ export const LINKS = {
   whatsappAutomation:
     "https://wa.me/919100028801?text=Hi%20Rajinikanth,%20I%20am%20interested%20in%20the%20AI-Powered%20Automation%20Efficiency%20course.%20Please%20share%20details.",
   whatsappFde:
-    "https://wa.me/919100028801?text=Hi%20Rajinikanth,%20I%20want%20to%20enroll%20in%20the%20Forward%20Deployed%20AI%20Engineering%20cohort%20starting%207%20Dec%202026%2C%207%3A00%20AM%20IST%20(early%20bird%20%E2%82%B932%2C000).%20Please%20share%20seat%20availability.",
+    "https://wa.me/919100028801?text=Hi%20Rajinikanth%2C%20I%20want%20to%20buy%20the%20recorded%20Forward%20Deployed%20AI%20Engineering%20course%20(self-paced).%20Please%20share%20access%20and%20payment%20details.",
   whatsappChannel: "https://whatsapp.com/channel/0029VbBxmp7Fy7262q1Ti72e",
   /** Free WhatsApp Business community (invite link). If you reset the link in WhatsApp, update it here. */
   whatsappCommunity: "https://chat.whatsapp.com/Bt65kK4EThMDjC5TXAr5WN",
@@ -126,7 +126,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         label: "Forward Deployed AI Engineering",
         href: "/courses/fde",
-        description: "8 weeks live · customer problem to production",
+        description: "Recorded · self-paced · customer problem to production",
         badge: "NEW",
       },
       {
@@ -390,100 +390,221 @@ export {
 
 export const MLOPS_CAPSTONE_PROJECTS = [
   {
-    title: "End-to-End MLOps Pipeline",
-    desc: "Automated ML pipeline with CI/CD, Kubernetes deployment, monitoring, and drift detection.",
-    stack: ["Python", "MLflow", "Docker", "Kubernetes", "Jenkins"],
+    title: "MLOps API with drift",
+    desc: "One model, one prediction API, a registry, and a drift alert.",
+    stack: ["Python", "MLflow", "Docker", "Kubernetes"],
   },
   {
-    title: "Production LLM Application",
-    desc: "Fine-tuned LLM with RAG system, vector database, prompt management, and monitoring.",
-    stack: ["LangChain", "ChromaDB", "FastAPI", "Docker", "HuggingFace"],
+    title: "Private LLM with RAG",
+    desc: "A private model on GPU with one fine-tune, answering from your documents with a source.",
+    stack: ["Kubernetes", "GPU", "LoRA", "RAG"],
   },
   {
-    title: "AIOps Monitoring Platform",
-    desc: "Anomaly detection, predictive maintenance, and automated remediation workflows.",
-    stack: ["Prometheus", "Grafana", "Python", "Kubernetes", "Scikit-learn"],
+    title: "Agents with a test gate",
+    desc: "Two agents with tools and MCP, guardrails, traces, and an evaluation that can stop the release.",
+    stack: ["Agents", "MCP", "Guardrails", "Eval"],
   },
   {
-    title: "Enterprise AI Agent with MCP",
-    desc: "Multi-agent system with MCP, GitHub and Slack integrations, human-in-the-loop and enterprise security.",
-    stack: ["LangChain", "CrewAI", "MCP", "FastAPI", "PostgreSQL", "Docker"],
+    title: "AIOps alert and remediation",
+    desc: "One anomaly on your platform and one fix with a person approving it.",
+    stack: ["Logs", "Metrics", "Python", "Kubernetes"],
   },
 ];
 
-export const MLOPS_CAREER_ROLES = [
-  { title: "MLOps Engineer", salary: "₹12-40 LPA" },
-  { title: "ML Engineer", salary: "₹15-45 LPA" },
+/** `salaryGlobal` is the US reference range (src/lib/resume-roles.ts). Roles without one are hidden outside India. */
+export const MLOPS_CAREER_ROLES: { title: string; salary: string; salaryGlobal?: string }[] = [
+  { title: "MLOps Engineer", salary: "₹12-40 LPA", salaryGlobal: "$120K-$200K" },
+  { title: "ML Engineer", salary: "₹15-45 LPA", salaryGlobal: "$110K-$190K" },
   { title: "AIOps Engineer", salary: "₹12-35 LPA" },
-  { title: "LLM / GenAI Engineer", salary: "₹20-50+ LPA" },
-  { title: "AI Agent Developer", salary: "₹18-45 LPA" },
-  { title: "ML Platform Engineer", salary: "₹18-40 LPA" },
+  { title: "LLM / GenAI Engineer", salary: "₹20-50+ LPA", salaryGlobal: "$140K-$230K" },
+  { title: "AI Agent Developer", salary: "₹18-45 LPA", salaryGlobal: "$120K-$220K" },
+  { title: "ML Platform Engineer", salary: "₹18-40 LPA", salaryGlobal: "$130K-$220K" },
   { title: "SRE (ML Focus)", salary: "₹15-35 LPA" },
-  { title: "DevOps (AI/ML)", salary: "₹12-30 LPA" },
+  { title: "DevOps (AI/ML)", salary: "₹12-30 LPA", salaryGlobal: "$100K-$180K" },
 ];
 
-export const COURSES = [
+export type CourseFormat = "live" | "recording";
+
+export type CourseListing = {
+  id: string;
+  title: string;
+  /** Longer copy for home / SEO surfaces */
+  description: string;
+  /** Short card body on /courses */
+  blurb: string;
+  features: string[];
+  badge: string;
+  href: string;
+  ctaText: string;
+  featured: boolean;
+  format: CourseFormat;
+  duration: string;
+  priceLabel: string;
+  /** Render the visitor's local currency from the shared pricing tables instead of priceLabel. */
+  pricePlan?: "masterclass-live" | "masterclass-recordings" | "mentorship-from";
+  /** Solid colour identity for the board card. */
+  accent: "blue" | "orange" | "slate";
+  /** One line on who the course is for. */
+  audience: string;
+  /** Sketch key under /assets/sketches for board cards */
+  sketch: string;
+  sketchAlt: string;
+  /** Include in home programs grid. Default true. */
+  showOnHome?: boolean;
+};
+
+export const COURSES: CourseListing[] = [
   {
+    id: "masterclass-live",
     title: "AI Platform Engineering Masterclass",
     description:
-      "Flagship path for AI Platform Engineering (DevOps / SRE / ML → production AI platforms). Live 4–5 months with mentorship, or recordings. Covers MLOps, AIOps, LLMOps, AI Agents and FDE with capstones and job support.",
+      "Flagship live path for AI Platform Engineering (DevOps / SRE / ML to production AI platforms). MLOps, AIOps, LLMOps, AI Agents and FDE with capstones, mentorship, and job support.",
+    blurb: "DevOps, SRE, or ML into production AI platforms. Live cohort with labs, capstones, and job support.",
     features: [
-      "AI Platform Engineering career path",
-      "MLOps · AIOps · LLMOps · Agents · FDE",
-      "150+ hours · 50+ labs · 4 capstones",
-      "1-on-1 mentorship · job support",
+      "Platform, MLOps, LLMOps, Agents",
+      "January 2027 cohort",
+      "1-on-1 mentorship",
     ],
     badge: "FLAGSHIP",
     href: "/mlops-aiops-masterclass",
-    ctaText: "View masterclass",
+    ctaText: "Open masterclass",
     featured: true,
+    format: "live",
+    duration: MLOPS_MASTERCLASS_DURATION,
+    priceLabel: "₹50,000 / $599",
+    pricePlan: "masterclass-live",
+    accent: "blue",
+    audience: "DevOps, SRE and ML engineers moving into production AI platforms",
+    sketch: "enterpriseTeam",
+    sketchAlt: "Enterprise team building production AI platforms",
+    showOnHome: true,
   },
   {
-    title: "Forward Deployed AI Engineering",
-    description:
-      "Free demo Sun 6 Dec 2026, 11 AM IST (Zoom). Classes from Mon 7 Dec, 7:00-8:30 AM IST (Mon/Wed/Fri). 8-week live cohort: customer problem to production. Early bird ₹32,000 if paid by 6 Dec (first 8 seats) · regular ₹36,999.",
-    features: [
-      "Starts 7 Dec 2026 · 7 AM IST",
-      "₹32,000 early bird · ₹36,999 regular",
-      "Security + cost + playbook caps",
-      "Graded demo and handover pack",
-    ],
-    badge: "NEW",
-    href: "/courses/fde",
-    ctaText: "View FDE course",
-    featured: false,
-  },
-  {
+    id: "automation",
     title: "AI-Powered Automation Efficiency",
     description:
       "2-month live course: build company AI agents (incident, RAG, MCP, HR). ₹20,000 with lifetime recordings and 1-on-1 mentorship.",
+    blurb: "Build company agents for incidents, RAG, MCP, and HR. Live classes plus lifetime recordings.",
     features: [
-      "₹20,000 · lifetime recordings",
       "12 agent patterns",
+      "Lifetime recordings",
       "1-on-1 mentorship",
-      "Evolving syllabus",
     ],
     badge: "COHORT",
     href: "/courses/ai-automation",
-    ctaText: "View course",
+    ctaText: "Open Automation",
     featured: false,
+    format: "live",
+    duration: AI_AUTOMATION_DURATION,
+    priceLabel: AI_AUTOMATION_PRICE,
+    accent: "orange",
+    audience: "engineers who want to build AI agents their company can use",
+    sketch: "pencilTeam",
+    sketchAlt: "Team learning automation together",
+    showOnHome: true,
   },
   {
+    id: "mentorship",
     title: "1:1 Career Mentorship",
     description:
-      "Private sessions for career direction, interview prep, and role transitions. Available worldwide online.",
+      "Private live sessions for career direction, interview prep, and role transitions. Available worldwide online.",
+    blurb: "Private calls for role moves, interviews, and a clear learning path.",
     features: [
       "Resume and LinkedIn review",
       "Mock interviews",
-      "Learning path guidance",
-      "Pay on Razorpay or WhatsApp first",
+      "Path guidance",
     ],
     badge: "MENTORSHIP",
     href: "/mentorship",
-    ctaText: "Learn more",
+    ctaText: "Book a session",
     featured: false,
+    format: "live",
+    duration: "Private sessions",
+    priceLabel: "From ₹2,499 / $199",
+    pricePlan: "mentorship-from",
+    accent: "slate",
+    audience: "anyone switching roles or stuck on a career or project decision",
+    sketch: "partnership",
+    sketchAlt: "Mentor and learner in a 1:1 session",
+    showOnHome: true,
+  },
+  {
+    id: "fde",
+    title: "Forward Deployed AI Engineering",
+    description:
+      "Recorded, self-paced FDE course: customer problem to production on one incident triage case. Labs, evals, security, cost sheet, demo, and playbook. Lifetime access.",
+    blurb: "One customer case from messy brief to demo and playbook. Recorded. Start any day.",
+    features: [
+      "8 modules with labs",
+      "Lifetime access + updates",
+      "Portfolio demo + playbook",
+    ],
+    badge: "NEW",
+    href: "/courses/fde",
+    ctaText: "Open FDE course",
+    featured: true,
+    format: "recording",
+    duration: "Self-paced",
+    priceLabel: "₹36,999",
+    accent: "orange",
+    audience: "AI engineers who want to deliver customer projects end to end",
+    sketch: "shipping",
+    sketchAlt: "Shipping a customer delivery project",
+    showOnHome: true,
+  },
+  {
+    id: "masterclass-recordings",
+    title: "Masterclass Recordings",
+    description:
+      "Same AI Platform Engineering syllabus as the live cohort, recordings-only. Lifetime access for self-paced study without live classes or mentorship.",
+    blurb: "Full masterclass video library. Same syllabus as live, no live classes or mentorship.",
+    features: [
+      "Full video library",
+      "MLOps through FDE",
+      "Lifetime access",
+    ],
+    badge: "RECORDINGS",
+    href: "/mlops-aiops-masterclass/#pricing",
+    ctaText: "See recordings price",
+    featured: false,
+    format: "recording",
+    duration: MLOPS_MASTERCLASS_DURATION,
+    priceLabel: "₹35,000 / $399",
+    pricePlan: "masterclass-recordings",
+    accent: "slate",
+    audience: "self-paced learners who do not need live classes or mentorship",
+    sketch: "laptopLearn",
+    sketchAlt: "Self-paced learning from course recordings",
+    showOnHome: false,
+  },
+  {
+    id: "python-free",
+    title: "Free Python for AI Engineers",
+    description:
+      "Scratch to advanced Python for AI, ML and GenAI. Built-in compiler, real examples, and free lessons you can share and revisit anytime.",
+    blurb: "From basics to RAG and FastAPI. Free lessons with an online compiler.",
+    features: [
+      "No signup",
+      "RAG + FastAPI lessons",
+      "Compiler in every lesson",
+    ],
+    badge: "FREE",
+    href: "/python-course",
+    ctaText: "Start free",
+    featured: false,
+    format: "recording",
+    duration: "Self-paced",
+    priceLabel: "Free",
+    accent: "blue",
+    audience: "beginners starting Python for AI, ML and GenAI",
+    sketch: "reader",
+    sketchAlt: "Reading and practicing Python lessons",
+    showOnHome: false,
   },
 ];
+
+export const LIVE_COURSES = COURSES.filter((c) => c.format === "live");
+export const RECORDING_COURSES = COURSES.filter((c) => c.format === "recording");
 
 export const HOME_PAGE_FAQS = [
   {
@@ -492,7 +613,7 @@ export const HOME_PAGE_FAQS = [
   },
   {
     q: "Which course should I pick?",
-    a: "Choose the AI Platform Engineering Masterclass for a 4–5 month job-ready path (MLOps, AIOps, LLMOps, Agents, FDE). Choose Forward Deployed AI Engineering for an 8-week customer-problem-to-production cohort (early bird ₹32,000 · regular ₹36,999). Choose AI Automation for a 2-month enterprise agents path. Not sure? Message on WhatsApp.",
+    a: "Choose the AI Platform Engineering Masterclass for a 4–5 month job-ready path (MLOps, AIOps, LLMOps, Agents, FDE). Choose Forward Deployed AI Engineering for the recorded, self-paced customer-problem-to-production course. Choose AI Automation for a 2-month enterprise agents path. Not sure? Message on WhatsApp.",
   },
   {
     q: "What does the masterclass include?",
@@ -504,7 +625,7 @@ export const HOME_PAGE_FAQS = [
   },
   {
     q: "Is training live or recorded?",
-    a: "All cohort sessions are live with Q&A. Recordings are shared. Mentorship is 1:1 on WhatsApp after Razorpay payment, available worldwide online.",
+    a: "Masterclass and Automation cohorts are live with Q&A and recordings. The Forward Deployed AI Engineering course is recorded and self-paced (start any day). Mentorship for paid programs is on WhatsApp, available worldwide online.",
   },
   {
     q: "Can I join from another country or timezone?",
@@ -690,7 +811,7 @@ export const STRUCTURED_DATA = {
     "@type": "Course",
     name: "AI Platform Engineering Masterclass — MLOps, AIOps, LLMOps, Agents & FDE",
     description:
-      "AI Platform Engineering course by Rajinikanth Vadla (DevOps / SRE / ML → production AI platforms). Live MLOps, AIOps, LLMOps, Agentic AI, GenAI and FDE. 4–5 months, 150+ hours, 4 capstones, 1-on-1 mentorship and job support. Worldwide: $599 live or $399 recordings; India ₹40,000 live or ₹30,000 recordings.",
+      "AI Platform Engineering course by Rajinikanth Vadla. One mentor for servers, DevOps, AWS Azure and GCP for AI, data, MLOps, private LLMOps, agents, and AIOps. January 2027, 4–5 months. India ₹50,000 live or ₹35,000 recordings. Outside India $599 live or $399 recordings.",
     url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
     courseMode: "online",
     isAccessibleForFree: false,
@@ -720,19 +841,19 @@ export const STRUCTURED_DATA = {
         name: "Live Cohort with Mentorship & Job Support",
         courseMode: "online",
         inLanguage: "en",
-        startDate: "2026-07-15",
+        startDate: "2027-01-11",
         duration: "P4M",
         instructor: { "@type": "Person", name: "Rajinikanth Vadla" },
         offers: [
           {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
-            price: "40000",
+            price: "50000",
             priceCurrency: "INR",
             priceValidUntil: "2027-12-31",
-            validFrom: "2026-01-01",
+            validFrom: "2026-12-07",
             url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
-            description: "₹40,000 in India. Includes 1-on-1 mentorship, job assistance and interview prep.",
+            description: "₹50,000 in India for the January 2027 cohort. One mentor for the full path. Includes mentorship, job assistance and interview prep.",
           },
           {
             "@type": "Offer",
@@ -757,12 +878,12 @@ export const STRUCTURED_DATA = {
           {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
-            price: "30000",
+            price: "35000",
             priceCurrency: "INR",
             priceValidUntil: "2027-12-31",
             validFrom: "2026-01-01",
             url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
-            description: "₹30,000 in India. Lifetime access to recordings, no live classes or support.",
+            description: "₹35,000 in India. Lifetime access to recordings, no live classes or support.",
           },
           {
             "@type": "Offer",
@@ -780,8 +901,8 @@ export const STRUCTURED_DATA = {
     offers: {
       "@type": "AggregateOffer",
       availability: "https://schema.org/InStock",
-      lowPrice: "30000",
-      highPrice: "40000",
+      lowPrice: "35000",
+      highPrice: "50000",
       priceCurrency: "INR",
       offerCount: "2",
     },
@@ -823,16 +944,18 @@ export const STRUCTURED_DATA = {
   courseList: {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Rajinikanth Vadla Training Programs",
+    name: "Rajinikanth Vadla Live Classes and Recording Courses",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Forward Deployed AI Engineering Course", url: "https://rajinikanthvadla.com/courses/fde/" },
-      { "@type": "ListItem", position: 2, name: "AI-Powered Automation Course", url: "https://rajinikanthvadla.com/courses/ai-automation/" },
-      { "@type": "ListItem", position: 3, name: "MLOps AIOps LLMOps Masterclass", url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
-      { "@type": "ListItem", position: 4, name: "GenAI Course", url: "https://rajinikanthvadla.com/genai-course/" },
-      { "@type": "ListItem", position: 5, name: "AI Agents Course", url: "https://rajinikanthvadla.com/ai-agents-course/" },
-      { "@type": "ListItem", position: 6, name: "AIOps Training", url: "https://rajinikanthvadla.com/aiops-training/" },
-      { "@type": "ListItem", position: 7, name: "Mentorship", url: "https://rajinikanthvadla.com/mentorship/" },
-      { "@type": "ListItem", position: 8, name: "AI Career Roadmaps", url: "https://rajinikanthvadla.com/roadmap/" },
+      { "@type": "ListItem", position: 1, name: "AI Platform Engineering Masterclass (Live)", url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
+      { "@type": "ListItem", position: 2, name: "AI-Powered Automation Course (Live)", url: "https://rajinikanthvadla.com/courses/ai-automation/" },
+      { "@type": "ListItem", position: 3, name: "1:1 Career Mentorship (Live)", url: "https://rajinikanthvadla.com/mentorship/" },
+      { "@type": "ListItem", position: 4, name: "Forward Deployed AI Engineering Course (Recorded)", url: "https://rajinikanthvadla.com/courses/fde/" },
+      { "@type": "ListItem", position: 5, name: "Masterclass Recordings (Self-Learning)", url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
+      { "@type": "ListItem", position: 6, name: "Free Python Course", url: "https://rajinikanthvadla.com/python-course/" },
+      { "@type": "ListItem", position: 7, name: "GenAI Course", url: "https://rajinikanthvadla.com/genai-course/" },
+      { "@type": "ListItem", position: 8, name: "AI Agents Course", url: "https://rajinikanthvadla.com/ai-agents-course/" },
+      { "@type": "ListItem", position: 9, name: "AIOps Training", url: "https://rajinikanthvadla.com/aiops-training/" },
+      { "@type": "ListItem", position: 10, name: "AI Career Roadmaps", url: "https://rajinikanthvadla.com/roadmap/" },
     ],
   },
   faq: {
@@ -852,7 +975,7 @@ export const STRUCTURED_DATA = {
         name: "What is AI Platform Engineering training with Rajinikanth Vadla?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "AI Platform Engineering training for DevOps, SRE and ML engineers moving into production AI platforms. The flagship masterclass covers MLOps, AIOps, LLMOps, AI Agents and FDE together: live ₹40,000 / $599 or recordings ₹30,000 / $399. 4–5 months, 150+ hours, 4 capstones, mentorship and job support. https://rajinikanthvadla.com/ and https://rajinikanthvadla.com/mlops-aiops-masterclass/",
+          text: "AI Platform Engineering training with Rajinikanth Vadla as the mentor for the whole path: servers, DevOps, cloud AI services, data, MLOps, LLMOps, agents, and AIOps. January 2027. India ₹50,000 live. Outside India $599 live. Recordings ₹35,000 / $399. https://rajinikanthvadla.com/mlops-aiops-masterclass/",
         },
       },
       {
@@ -860,7 +983,7 @@ export const STRUCTURED_DATA = {
         name: "What is the best MLOps course in India for job ready training?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Rajinikanth Vadla's AI Platform Engineering / MLOps Masterclass cohort is running now. Two options: (1) Live course ₹40,000 with 1-on-1 mentorship, job assistance and interview prep; (2) Recordings-only ₹30,000 with self-learning and lifetime access. Both: 4-5 months, 150+ hours, 4 capstone projects, FDE, AIOps, LLMOps and AI Agents. Enroll: https://rajinikanthvadla.com/mlops-aiops-masterclass/",
+          text: "Rajinikanth Vadla's AI Platform Engineering masterclass starts January 2027. He teaches every module. India fee is ₹50,000. Recordings-only is ₹35,000. The path is servers, DevOps, cloud AI, data, MLOps, private LLMOps, agents, and AIOps. Enroll: https://rajinikanthvadla.com/mlops-aiops-masterclass/",
         },
       },
       {
@@ -876,7 +999,7 @@ export const STRUCTURED_DATA = {
         name: "Which MLOps course should I take in 2026?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Rajinikanth Vadla's MLOps Masterclass (live cohort starting now): a live cohort with 1-on-1 mentorship, job support and interview prep, or recordings-only for self-learning. Covers MLOps, LLMOps, AIOps, AI Agents and FDE. 4-5 months, 150+ hours and 4 capstone projects.",
+          text: "Rajinikanth Vadla's MLOps masterclass live cohort starts January 2027. India fee ₹50,000. Recordings stay available for self-paced study. One mentor covers the full syllabus: platform, MLOps, LLMOps, agents, and AIOps.",
         },
       },
       {

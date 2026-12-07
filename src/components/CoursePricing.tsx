@@ -3,17 +3,20 @@
 import { LINKS } from "@/lib/constants";
 import TrustStrip from "@/components/TrustStrip";
 import { useDisplayZone, type VisitorZone } from "@/components/visitor-zone";
-import { COURSE_PAYMENT_PAGES, COURSE_PLANS, type CoursePlan } from "@/lib/course-pricing";
+import { COURSE_INR, COURSE_PAYMENT_PAGES, COURSE_PLANS, LIVE_COHORT, type CoursePlan } from "@/lib/course-pricing";
 
 function whatsappPayLink(planName: string, price: string) {
-  const text = `Hi Rajinikanth, I want to join the MLOps course – ${planName} (${price}). Please send me the payment link.`;
+  const text =
+    planName === "Live Cohort"
+      ? `Hi Rajinikanth, I want the January 2027 live cohort at ${price}. Please send the payment link.`
+      : `Hi Rajinikanth, I want ${planName} (${price}). Please send the payment link.`;
   return `${LINKS.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
 const AFTER_PAYMENT = [
   { step: "1", title: "Instant receipt", desc: "Razorpay emails your payment receipt straight away." },
   { step: "2", title: "Joining details", desc: "Class schedule, community and course access within 24 hours." },
-  { step: "3", title: "Start learning", desc: "Join the next live class, or start the recordings the same day." },
+  { step: "3", title: "Start learning", desc: "Your live seat is in the January 2027 cohort. Recordings buyers start the same day." },
 ];
 
 function PayButton({ plan, zone, primary }: { plan: CoursePlan; zone: VisitorZone; primary?: boolean }) {
@@ -58,7 +61,7 @@ export default function CoursePricing({ defaultZone }: { defaultZone?: VisitorZo
         <div className="grid lg:grid-cols-5 gap-6 items-start" style={{ visibility: ready ? "visible" : "hidden" }}>
           <div className="lg:col-span-3 relative bg-white rounded-xl border-2 border-blue-700 p-8 md:p-10">
             <span className="absolute -top-3 left-8 bg-orange-500 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded">
-              Most popular
+              {zone === "C" ? "January 2027" : "Most popular"}
             </span>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
@@ -67,7 +70,9 @@ export default function CoursePricing({ defaultZone }: { defaultZone?: VisitorZo
               </div>
               <div className="text-right">
                 <p className="text-5xl md:text-6xl font-bold text-slate-900 leading-none">{live.prices[zone]}</p>
-                <p className="text-xs text-slate-500 mt-2">One-time payment</p>
+                <p className="text-xs text-slate-500 mt-2">
+                  {zone === "C" ? `${LIVE_COHORT.startLabel} cohort · one-time fee` : "One-time payment"}
+                </p>
               </div>
             </div>
             <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 mb-8">
@@ -80,7 +85,7 @@ export default function CoursePricing({ defaultZone }: { defaultZone?: VisitorZo
             </ul>
             <PayButton plan={live} zone={zone} primary />
             <p className="mt-3 text-center text-xs text-slate-500">
-              🔒 Secure Razorpay checkout · {payMethods}
+              {COURSE_PAYMENT_PAGES[zone].live ? `Secure Razorpay checkout · ${payMethods}` : "WhatsApp checkout · I send the payment link"}
             </p>
             {zone !== "C" ? (
               <p className="mt-2 text-center text-xs text-slate-600">
@@ -92,11 +97,11 @@ export default function CoursePricing({ defaultZone }: { defaultZone?: VisitorZo
               </p>
             ) : (
               <p className="mt-2 text-center text-xs text-slate-600">
-                India: UPI / cards on Razorpay. Questions?{" "}
-                <a href={LINKS.whatsappSyllabus} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline">
-                  WhatsApp
+                India fee is ₹{COURSE_INR.live.toLocaleString("en-IN")}.{" "}
+                <a href={whatsappPayLink(live.name, live.prices[zone])} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline">
+                  WhatsApp for the payment link
                 </a>
-                .
+                . Classes start {LIVE_COHORT.startLabel}.
               </p>
             )}
           </div>

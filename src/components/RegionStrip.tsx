@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { MARKET_LABELS, TIMEZONE_TO_MARKET, liveClassTimes, type MarketSlug } from "@/lib/market-zones";
 
 const DISMISS_KEY = "rv-region-strip-dismissed";
-const HIDE_ON = [/^\/admin/, /^\/student-feedback/, /^\/enroll/, /^\/whiteboard/];
+// FDE is recorded/self-paced, so a live-class timezone strip would mislead.
+const HIDE_ON = [/^\/admin/, /^\/mlops-aiops-masterclass/, /^\/student-feedback/, /^\/enroll/, /^\/whiteboard/, /^\/courses\/fde/];
 
 /**
  * "In the UK? Live class is 2:30 PM your time" strip for visitors outside India.
@@ -49,8 +50,8 @@ export default function RegionStrip() {
       <p>
         <span aria-hidden>{label.flag}</span> In {label.name}? Live class is {when}
         {label.fee ? `, about ${label.fee}` : ""}.{" "}
-        <Link href={`/global-training/#${found.slug}`} className="region-strip-link" data-track={`Region strip: ${found.slug}`}>
-          Fees and class times for {label.name} →
+        <Link href="/mlops-aiops-masterclass/#class-times" className="region-strip-link" data-track={`Region strip: ${found.slug}`}>
+          AI Platform Engineering Masterclass for {label.name} →
         </Link>
       </p>
       <button type="button" className="region-strip-close" aria-label="Hide" onClick={dismiss}>

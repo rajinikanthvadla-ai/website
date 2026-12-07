@@ -46,6 +46,31 @@ h1, h2, h3, h4, .font-display {
   border-radius: 10px;
 }
 
+/* Courses board cards: locked theme (soft slate), ignore notion hard shadow */
+.course-board-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.course-board-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.notion-theme .course-board-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.notion-theme .course-board-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
 /* ── Sitewide Notion / Buck theme ── */
 .notion-theme {
   --notion-ink: #0f172a;
@@ -574,8 +599,13 @@ h1, h2, h3, h4, .font-display {
 }
 
 .notion-dash-card--blue {
-  --notion-accent: #60a5fa;
+  --notion-accent: #1d4ed8;
   --notion-accent-soft: #dbeafe;
+}
+
+.notion-dash-card--orange {
+  --notion-accent: #ea580c;
+  --notion-accent-soft: #ffedd5;
 }
 
 .notion-dash-sketch-frame {
@@ -2764,6 +2794,13 @@ body:has(.site-nav-menu) .activity-toast { display: none; }
 html[data-zone] .px-sep,
 html[data-zone="C"] .px-usd,
 html[data-zone="A"] .px-inr {
+  display: none;
+}
+
+/* Page copy that differs by region: .zone-in is India (data-zone C), .zone-gl is everywhere else (A). */
+html[data-zone="C"] .zone-gl,
+html[data-zone="A"] .zone-in,
+html:not([data-zone]) .zone-gl {
   display: none;
 }
 

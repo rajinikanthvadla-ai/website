@@ -17,7 +17,7 @@ export default function PricingHero() {
           </p>
           <p className="text-blue-200 text-sm mt-4">
             Pricing updated {new Date(PRICING_LAST_UPDATED).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
-            {" · "}Live ₹40,000 · Recordings ₹30,000 · AI Automation ₹20,000
+            {" · "}Live ₹50,000 · Recordings ₹35,000 · AI Automation ₹20,000
           </p>
         </div>
 
@@ -37,8 +37,8 @@ export default function PricingHero() {
 
             <div className="mb-8 pb-8 border-b-2 border-blue-100">
               <p className="text-slate-500 text-sm mb-2 uppercase tracking-widest font-bold">Investment</p>
-              <span className="text-5xl font-bold text-blue-700">₹40,000</span>
-              <p className="text-slate-700 text-sm font-semibold mt-2 text-center">🔴 Classes Already Started</p>
+              <span className="text-5xl font-bold text-blue-700">₹50,000</span>
+              <p className="text-slate-700 text-sm font-semibold mt-2 text-center">January 2027 cohort</p>
               <p className="text-slate-600 text-sm mt-2">One-time payment • Secure checkout</p>
             </div>
 
@@ -59,15 +59,14 @@ export default function PricingHero() {
             </ul>
 
             <a
-              href={LINKS.razorpayLiveCohort}
+              href={`${LINKS.whatsapp}?text=${encodeURIComponent("Hi Rajinikanth, I want the January 2027 live cohort at ₹50,000. Please send the payment link.")}`}
               target="_blank"
-              rel="noopener noreferrer external"
-              referrerPolicy="no-referrer"
+              rel="noopener noreferrer"
               className="block w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-lg transition-colors text-center mb-3"
             >
-              Pay ₹40,000 securely →
+              WhatsApp to pay ₹50,000 →
             </a>
-            <p className="text-xs text-slate-500 text-center">Secure Razorpay checkout</p>
+            <p className="text-xs text-slate-500 text-center">Payment link by WhatsApp. The old checkout is not ₹50,000.</p>
           </div>
 
           {/* Recordings Only */}
@@ -84,7 +83,7 @@ export default function PricingHero() {
 
             <div className="mb-8 pb-8 border-b-2 border-slate-700">
               <p className="text-slate-400 text-sm mb-2 uppercase tracking-widest font-bold">Investment</p>
-              <span className="text-5xl font-bold text-white">₹30,000</span>
+              <span className="text-5xl font-bold text-white">₹35,000</span>
               <p className="text-slate-400 text-sm mt-3">Lifetime access • Learn anytime</p>
             </div>
 
@@ -111,7 +110,7 @@ export default function PricingHero() {
               referrerPolicy="no-referrer"
               className="block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-4 rounded-lg transition-colors text-center mb-3"
             >
-              Pay ₹30,000 securely →
+              Pay ₹35,000 securely →
             </a>
             <p className="text-xs text-slate-400 text-center">Secure Razorpay checkout • Lifetime access</p>
           </div>

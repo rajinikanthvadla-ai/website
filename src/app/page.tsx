@@ -270,7 +270,9 @@ function PathLadderSection() {
 
 function ProgramsSection() {
   const programs = COURSES.filter(
-    (c) => c.href.startsWith("/courses") || c.href === "/mlops-aiops-masterclass" || c.href === "/mentorship",
+    (c) =>
+      c.showOnHome !== false &&
+      (c.href.startsWith("/courses") || c.href === "/mlops-aiops-masterclass" || c.href === "/mentorship"),
   );
 
   return (
