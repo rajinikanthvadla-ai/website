@@ -36,8 +36,8 @@ function ModuleAccordion({
         </span>
         <span className="flex-1 min-w-0">
           <span className="text-xs font-bold text-orange-600 uppercase tracking-wide">{mod.duration}</span>
-          <span className="block font-display font-bold text-slate-900 text-lg mt-1 leading-snug">{mod.title}</span>
-          <span className="block text-sm text-slate-500 mt-1.5 leading-relaxed">{mod.summary}</span>
+          <span className="block font-display font-bold text-slate-900 text-xl mt-1 leading-snug">{mod.title}</span>
+          <span className="block text-base text-slate-600 mt-1.5 leading-[1.6]">{mod.summary}</span>
           {!open && (
             <span className="inline-block mt-3 text-xs text-slate-400">
               {mod.sections.length} topics{labCount > 0 ? ` · ${labCount} labs` : ""}
@@ -57,7 +57,7 @@ function ModuleAccordion({
           <div className="space-y-5 mt-5">
             {mod.sections.map((section) => (
               <div key={section.title}>
-                <h4 className="text-sm font-semibold text-slate-900 mb-2 flex items-center gap-2 flex-wrap">
+                <h4 className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2 flex-wrap">
                   {section.title}
                   {section.lab && (
                     <span className="text-[10px] font-bold uppercase tracking-wide bg-orange-500 text-white px-2 py-0.5 rounded">
@@ -67,7 +67,7 @@ function ModuleAccordion({
                 </h4>
                 <ul className="space-y-1.5">
                   {section.items.map((item) => (
-                    <li key={item} className="text-sm text-slate-600 flex items-start gap-2 leading-relaxed">
+                    <li key={item} className="text-base text-slate-700 flex items-start gap-2 leading-[1.6]">
                       <span className="text-teal-600 shrink-0 mt-0.5">·</span>
                       {item}
                     </li>
@@ -93,13 +93,13 @@ function ModuleCompact({ mod }: { mod: MasterclassModule }) {
         </span>
         <div>
           <span className="text-xs font-bold text-orange-600">{mod.duration}</span>
-          <h3 className="font-display font-bold text-slate-900 text-lg leading-snug mt-1">{mod.title}</h3>
+          <h3 className="font-display font-bold text-slate-900 text-xl leading-snug mt-1">{mod.title}</h3>
         </div>
       </div>
-      <p className="text-sm text-slate-500 mb-4 leading-relaxed">{mod.summary}</p>
+      <p className="text-base text-slate-600 mb-4 leading-[1.6]">{mod.summary}</p>
       <ul className="space-y-1.5">
         {preview.map((s) => (
-          <li key={s.title} className="text-sm text-slate-600 flex items-center gap-2">
+          <li key={s.title} className="text-base text-slate-700 flex items-center gap-2">
             <span className="text-teal-600 font-bold shrink-0">·</span>
             <span className="truncate">{s.title}</span>
             {s.lab && <span className="text-[9px] font-bold text-orange-600 uppercase shrink-0">Lab</span>}

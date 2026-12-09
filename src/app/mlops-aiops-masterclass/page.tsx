@@ -1,33 +1,135 @@
 import type { Metadata } from "next";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import MasterclassPath from "@/components/masterclass/MasterclassPath";
+import MasterclassJobMatch from "@/components/masterclass/MasterclassJobMatch";
+import GlobalClassTimes from "@/components/masterclass/GlobalClassTimes";
+import CoursePricing from "@/components/CoursePricing";
+import LeadForm from "@/components/LeadForm";
+import { CoursePrice } from "@/components/LocalPrice";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
+import { fetchApprovedTestimonials } from "@/lib/student-testimonials";
+import { COURSE_VIDEOS } from "@/lib/course-videos";
+import {
+  COURSE_INR,
+  COURSE_PLANS,
+  COURSE_USD,
+  LIVE_COHORT,
+} from "@/lib/course-pricing";
 import {
   LINKS,
   STRUCTURED_DATA,
   MLOPS_CAPSTONE_PROJECTS,
   MLOPS_CAREER_ROLES,
   MLOPS_MASTERCLASS_DURATION,
-  MLOPS_MASTERCLASS_SYLLABUS,
   MLOPS_PROGRAM_OVERVIEW,
   MLOPS_PROGRAM_INCLUDES,
   MLOPS_PREREQUISITES,
   MLOPS_TARGET_AUDIENCE,
   YEARS_EXPERIENCE,
+  SITE,
 } from "@/lib/constants";
-import MasterclassTimeline from "@/components/masterclass/MasterclassTimeline";
-import MasterclassJobMatch from "@/components/masterclass/MasterclassJobMatch";
-import GlobalClassTimes from "@/components/masterclass/GlobalClassTimes";
-import SectionHeader from "@/components/SectionHeader";
-import CoursePricing from "@/components/CoursePricing";
-import { CoursePrice } from "@/components/LocalPrice";
-import SuccessStories from "@/components/SuccessStories";
-import CourseVideoSection from "@/components/CourseVideoSection";
-import { COURSE_VIDEOS } from "@/lib/course-videos";
+
+const PAGE_PATH = "/mlops-aiops-masterclass/";
+const PAGE_URL = `${SITE.url}${PAGE_PATH}`;
+const PREVIEW = COURSE_VIDEOS.masterclass[0];
+const LIVE_INCLUDES = COURSE_PLANS.find((p) => p.id === "live")!.includes;
+const SECTION_LINKS = [
+  { href: "#full-syllabus", label: "Syllabus" },
+  { href: "#hands-on-training", label: "Hands-on training" },
+  { href: "#job-skills", label: "Job skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#class-times", label: "Class times" },
+  { href: "#pricing", label: "Fees" },
+  { href: "#faq", label: "FAQ" },
+];
+
+const TRAINING_TOPICS = [
+  {
+    title: "Agentic AI training with LangGraph and MCP",
+    description: "Build agents that call tools, save their state, and pause for human approval. Scope MCP tool permissions and use evaluations to catch regressions before release.",
+    href: "#module-7",
+    link: "See the agent development module",
+  },
+  {
+    title: "AI platform engineering and GPU infrastructure",
+    description: "Set up the platform with Kubernetes, Terraform, and GitOps. Serve an open model with vLLM or KServe and explore GPU memory, quantization, and autoscaling.",
+    href: "#module-6",
+    link: "See the private LLM serving module",
+  },
+  {
+    title: "MLOps training with MLflow and Kubernetes",
+    description: "Track experiments, register a model in MLflow, deploy a prediction API, and add a drift alert. The MLOps capstone connects all four steps.",
+    href: "#module-2",
+    link: "See the cloud and MLOps module",
+  },
+  {
+    title: "AIOps training for DevOps and SRE",
+    description: "Start with Prometheus metrics and Grafana dashboards. In the AIOps project, triage an alert, propose a fix for human approval, and write the incident summary and runbook.",
+    href: "#module-9",
+    link: "See the AIOps module",
+  },
+  {
+    title: "LLMOps and production RAG",
+    description: "Build document Q&A with citations using hybrid search and reranking. Evaluate it against a set of expected answers, then trace requests and track latency and token cost.",
+    href: "#module-5",
+    link: "See the retrieval and RAG module",
+  },
+] as const;
+
+const FAQS = [
+  {
+    q: "What is the difference between MLOps, LLMOps, and AIOps?",
+    a: "MLOps keeps machine learning models running reliably, from experiment tracking to deployment and drift monitoring. LLMOps adds concerns such as prompt versioning, RAG evaluation, and token costs. AIOps uses AI to help operations teams make sense of alerts and incidents. The Masterclass includes a practical project for each area.",
+  },
+  {
+    q: "Who is this masterclass for?",
+    a: "Software engineers, DevOps engineers, data scientists, ML engineers, cloud engineers, and anyone wanting to master MLOps, LLMOps, AIOps, and AI agentic operations for production systems.",
+  },
+  {
+    q: "What are the prerequisites?",
+    a: "Basic programming (Python preferred) and Linux familiarity. We teach Docker, Kubernetes, and ML fundamentals from scratch inside the program.",
+  },
+  {
+    q: "Is this live or recorded?",
+    a: "Choose the live cohort for interactive classes, Q&A, mentorship, and lifetime access to recordings. Choose recordings only to study at your own pace with lifetime access to the course materials.",
+  },
+  {
+    q: "Can I try the labs before I enroll?",
+    a: "Yes. Start with the free LLM Labs or DevOps Labs on this site. The full Masterclass is a paid program with live and recordings-only options.",
+  },
+  {
+    q: "Do you provide job and placement assistance?",
+    a: "Yes. Resume optimization, LinkedIn review, mock interviews, salary negotiation guidance, and placement support until you land your target role.",
+  },
+  {
+    q: "How long is the complete job ready program?",
+    a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Nine modules, labs throughout, and 4 portfolio builds. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
+  },
+  {
+    q: "Is there a Masterclass completion certificate?",
+    a: "Yes. You get a course completion certificate with your name once you submit all 4 capstone projects. This applies to both the live cohort and recordings.",
+  },
+  {
+    q: "What if I cannot continue the batch?",
+    a: "There are no cash refunds, but you do not lose your fee. You can move to a later live batch or switch to recordings. Full details on the refund policy page: https://rajinikanthvadla.com/refund-policy/",
+  },
+  {
+    q: "Does the syllabus cover LLMOps and AI Agents?",
+    a: "Yes, and most of the time goes there. A short private LLM module, then GenAI and RAG, agent development with frameworks and MCP, evaluation and guardrails with AgentOps, and AIOps on the platform you built.",
+  },
+  {
+    q: "Can I join from outside India?",
+    a: "Yes. Training is live online. Students from USA, Europe, Middle East, and other regions regularly enroll. Fees are shown in your currency in the fees section, and you pay securely through Razorpay.",
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: { absolute: "AI Platform Engineering Masterclass – MLOps, LLMOps, AIOps & AI Agents" },
   description:
-    "Live MLOps, AIOps, LLMOps and Agentic AI course: 150+ hours, 4 capstone projects, 1:1 mentorship and job support. Online for engineers worldwide.",
+    "Live online AI platform engineering training. Build projects in MLOps, AIOps, production RAG, GPU model serving on Kubernetes, and AI agents with LangGraph and MCP.",
   keywords: [
     "MLOps course",
     "AIOps course",
@@ -36,398 +138,574 @@ export const metadata: Metadata = {
     "AI platform engineering course",
     "Rajinikanth Vadla MLOps",
   ],
-  alternates: { canonical: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "MLOps, AIOps, LLMOps & Agentic AI Live Course – GenAI, FDE, AI Platform",
-    description: "4-5 month live course with 150+ hours, 4 capstone projects, 1:1 mentorship and job support. Online worldwide.",
-    url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
+    description:
+      "4-5 month live course with 150+ hours, 4 capstone projects, 1:1 mentorship and job support. Online worldwide.",
+    url: PAGE_URL,
     type: "website",
+    siteName: SITE.name,
+    images: [{ url: SITE.image, width: 1200, height: 630, alt: "AI Platform Engineering Masterclass" }],
   },
 };
 
-export default function MasterclassPage() {
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+function Stars({ rating, size = "sm" }: { rating: number; size?: "sm" | "lg" }) {
+  const full = Math.min(5, Math.max(0, Math.round(rating)));
+  const cls = size === "lg" ? "text-xl tracking-tight" : "text-sm tracking-tight";
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
-      <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "MLOps, AIOps, LLMOps & Agentic AI Masterclass", path: "/mlops-aiops-masterclass/" }]} />
-      <HeroBanner />
-      <GlobalClassTimes />
-      <FullSyllabus />
-      <ProgramOverview />
-      <CapstoneProjects />
-      <CoursePricing />
-      <CareerRoles />
-      <InstructorSection />
-      <FAQSection />
-      <MentorConnect />
-      <FinalCTA />
-      <SuccessStories />
-      <CourseVideoSection
-        title="Watch the masterclass on YouTube"
-        subtitle="Live-class recordings from Rajinikanth Vadla's channel."
-        videos={[...COURSE_VIDEOS.masterclass]}
-        variant="white"
-      />
-    </>
+    <span className={`text-amber-500 ${cls}`} aria-hidden>
+      {"★".repeat(full)}
+      <span className="text-slate-300">{"★".repeat(5 - full)}</span>
+    </span>
   );
 }
 
-function HeroBanner() {
+function IncludeIcon({ type }: { type: "play" | "folder" | "doc" | "infinity" | "chat" | "clock" }) {
+  const common = "h-4 w-4 shrink-0 text-slate-700";
+  switch (type) {
+    case "play":
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "folder":
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+        </svg>
+      );
+    case "doc":
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
+          <path d="M14 3v5h5M9 13h6M9 17h6" />
+        </svg>
+      );
+    case "infinity":
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="M18.2 8.2a4 4 0 010 7.6L12 12l6.2-3.8zM5.8 8.2a4 4 0 000 7.6L12 12 5.8 8.2z" />
+        </svg>
+      );
+    case "chat":
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <path d="M4 5h16v11H8l-4 3V5z" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      );
+    default: {
+      const _exhaustive: never = type;
+      return _exhaustive;
+    }
+  }
+}
+
+const INCLUDE_ICONS = ["play", "clock", "folder", "chat", "doc", "infinity"] as const;
+
+function EnrollButton({ className, track, children }: { className: string; track: string; children?: ReactNode }) {
   return (
-    <section className="notion-hero">
-      <div className="notion-hero-inner !max-w-4xl !grid-cols-1 text-center">
-        <div>
-          <span className="notion-eyebrow justify-center">
-            <span className="notion-eyebrow-dot" />
-            <span className="zone-in">AI Platform Engineering · January 2027 cohort</span>
-            <span className="zone-gl">AI Platform Engineering · Live online worldwide · January 2027</span>
+    <a href="#pricing" className={className} data-track={track}>
+      {children ?? "See fees & enroll"}
+    </a>
+  );
+}
+
+function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingCount: number }) {
+  return (
+    <aside className="bg-white text-slate-900 rounded-lg border border-slate-200 overflow-hidden shadow-[0_2px_16px_rgba(15,23,42,0.12)]">
+      <div className="relative aspect-video bg-slate-900">
+        {PREVIEW ? (
+          <iframe
+            src={`https://www.youtube.com/embed/${PREVIEW.id}?rel=0`}
+            title={PREVIEW.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <>
+            <Image
+              src="/assets/rajinikanth-portrait.jpg"
+              alt=""
+              fill
+              className="object-cover opacity-45"
+              sizes="360px"
+              priority
+            />
+            <div className="absolute inset-0 bg-slate-950/35" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+              <p className="text-base font-bold text-white">AI Platform Engineering Masterclass</p>
+              <p className="text-[13px] text-slate-200 mt-1">Live cohort · 150+ hours · mentorship</p>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="p-5">
+        <p className="text-[13px] font-bold uppercase tracking-wide text-orange-600 mb-1">
+          Paid live cohort · {LIVE_COHORT.startLabel}
+        </p>
+        <p className="font-sans font-bold text-slate-900 leading-none text-[1.75rem] md:text-[2rem] tracking-tight">
+          <CoursePrice plan="live" />
+        </p>
+        <p className="text-[13px] text-slate-500 mt-2">
+          <span className="px-inr">
+            One-time India fee. Recordings ₹{COURSE_INR.recordings.toLocaleString("en-IN")}.
           </span>
+          <span className="px-usd">One-time USD fee. Recordings ${COURSE_USD.recordings}.</span>
+        </p>
+        {ratingAvg !== null ? (
+          <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-600">
+            <Stars rating={ratingAvg} />
+            <span className="font-bold text-amber-700">{ratingAvg.toFixed(1)}</span>
+            <span className="text-slate-400">({ratingCount} ratings)</span>
+          </p>
+        ) : (
+          <p className="mt-2 text-[13px] text-slate-600">
+            <span className="font-semibold text-slate-800">500+ engineers</span> trained · next cohort {LIVE_COHORT.startLabel}
+          </p>
+        )}
 
-          <h1 className="notion-hero-title !text-center">
-            AI Platform Engineering<br />
-            <span className="notion-hero-accent">Masterclass</span>
+        <EnrollButton
+          className="mt-4 block w-full text-center px-4 py-3.5 rounded-lg text-[15px] font-bold bg-orange-500 text-white hover:bg-orange-600"
+          track="Masterclass: sticky enroll"
+        />
+        <p className="mt-2 text-center text-[12px] text-slate-500">
+          Paid course · live seat or recordings ·{" "}
+          <Link href="/refund-policy/" className="underline hover:text-slate-700">
+            Refund policy
+          </Link>
+        </p>
+
+        <div className="mt-5 border-t border-slate-100 pt-4">
+          <p className="text-[13px] font-bold text-slate-900 mb-3">This course includes:</p>
+          <ul className="space-y-2.5">
+            {MLOPS_PROGRAM_INCLUDES.map((item, i) => (
+              <li key={item.label} className="flex gap-2.5 items-start text-[13px] text-slate-700 leading-snug">
+                <IncludeIcon type={INCLUDE_ICONS[i % INCLUDE_ICONS.length]} />
+                <span>
+                  <span className="font-semibold text-slate-900">{item.label}: </span>
+                  {item.value}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+export default async function MasterclassPage() {
+  // Only approved reviews submitted for the masterclass (separate feedback link).
+  const reviews = (await fetchApprovedTestimonials().catch(() => [])).filter((r) =>
+    /masterclass/i.test(r.course),
+  );
+  const ratingCount = reviews.length;
+  const ratingAvg =
+    ratingCount >= 3
+      ? Math.round((reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / ratingCount) * 10) / 10
+      : null;
+
+  return (
+    <div className="pb-24 lg:pb-0 bg-white relative">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Courses", path: "/courses/" },
+          { name: "MLOps, AIOps, LLMOps & Agentic AI Masterclass", path: PAGE_PATH },
+        ]}
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] gap-x-8 lg:gap-x-10">
+        <div className="relative bg-slate-900 text-white -mx-4 sm:-mx-6 lg:mx-0 lg:rounded-lg lg:mt-8 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <nav className="mb-4 text-sm text-blue-200" aria-label="Breadcrumb">
+            <Link href="/courses/" className="hover:underline">All courses</Link>
+          </nav>
+          <p className="mb-2 text-sm font-semibold text-orange-300">
+            {LIVE_COHORT.startLabel} live cohort
+          </p>
+          <h1 className="mb-3 max-w-3xl font-display text-[1.85rem] font-bold leading-tight sm:text-4xl xl:text-[2.65rem]">
+            AI Platform Engineering Masterclass
           </h1>
-          <p className="text-slate-800 font-semibold text-lg md:text-xl mb-2 text-center">
-            MLOps · AIOps · LLMOps · AI Agentic Operations
+          <p className="max-w-xl text-lg leading-snug text-slate-100">
+            Deploy ML models, serve private LLMs on Kubernetes, and ship RAG apps and agents with evaluation and monitoring.
           </p>
-          <p className="text-slate-500 text-base mb-2 text-center">
-            At the end of the day, you are an AI engineer. Apply for multiple AI jobs and solve real problems with what you learn here.
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+            For DevOps, SRE, infrastructure, platform, software and ML engineers. Covers MLOps, LLMOps, AIOps and AgentOps.
           </p>
-          <p className="notion-hero-lead !mx-auto text-center zone-gl">
-            Live online for engineers in the USA, UK, UAE, Singapore, Australia, and Canada. One mentor, one path: platform, MLOps, a private LLM, GenAI, RAG, agents, evaluation, guardrails, AgentOps, and AIOps. Fee in US dollars, and every class is recorded for your time zone.
-          </p>
-          <p className="notion-hero-lead !mx-auto text-center zone-in">
-            One mentor, one path. A short platform, MLOps, and private LLM base, then GenAI, RAG, agent development, evaluation, guardrails, AgentOps, and AIOps. Built so you can apply for several AI engineering roles.
-          </p>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto mb-8 mt-8">
-            {[
-              { value: "4-5 Months", label: "Duration" },
-              { value: "150+ Hours", label: "Hands-on" },
-              { value: `${MLOPS_MASTERCLASS_SYLLABUS.length} Modules`, label: "Curriculum" },
-              { value: "Job Ready", label: "Outcome" },
-            ].map((item) => (
-              <div key={item.label} className="panel px-4 py-5 text-center !shadow-[4px_4px_0_#0f172a]">
-                <div className="notion-stat-value text-xl">{item.value}</div>
-                <div className="notion-stat-label">{item.label}</div>
-              </div>
-            ))}
+          <div className="mt-5 flex flex-wrap gap-2">
+            <EnrollButton
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-700 px-4 text-sm font-bold text-white hover:bg-blue-800"
+              track="Masterclass: hero enroll"
+            >
+              View fees &amp; enroll
+            </EnrollButton>
+            <a href="#full-syllabus" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-400 px-4 text-sm font-bold text-white hover:border-white">
+              View syllabus
+            </a>
           </div>
+          <a href="#course-updates" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-blue-200 underline underline-offset-4">
+            Get course updates
+          </a>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-slate-200">
+            <li>{MLOPS_MASTERCLASS_DURATION}</li>
+            <li>150+ hours</li>
+            <li>4 portfolio projects</li>
+            <li>Live classes in English</li>
+          </ul>
+          <p className="mt-4 max-w-xl rounded-lg border border-slate-600 bg-slate-800/60 px-3 py-2 text-[15px] leading-relaxed text-slate-100">
+            Supportive trainers lead selected DevOps and cloud sessions.
+          </p>
+          <p className="mt-3 text-sm text-slate-300">
+            Led by <a href="#instructor" className="font-semibold text-blue-200 underline underline-offset-2">Rajinikanth Vadla</a>
+            {ratingAvg !== null && (
+              <> · <a href="#reviews" className="text-blue-200 underline underline-offset-2">{ratingAvg.toFixed(1)}/5 from {ratingCount} ratings</a></>
+            )}
+          </p>
+        </div>
 
-          <div className="panel p-5 max-w-md mx-auto mb-8 border-l-4 border-l-blue-700">
-            <div className="mb-4">
-              <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Live Course Option</div>
-              <p className="text-[#0f172a] font-bold text-2xl"><CoursePrice plan="live" /></p>
-              <p className="text-slate-600 text-xs mt-2">
-                <span className="px-inr">₹50,000 one-time. January 2027 cohort.</span>
-                <span className="px-usd">January 2027 cohort. One-time payment.</span>
+        <div className="hidden lg:block row-span-2 pt-6 md:pt-8 pb-16">
+          <div className="sticky top-24">
+            <BuyCard ratingAvg={ratingAvg} ratingCount={ratingCount} />
+          </div>
+        </div>
+
+        <div className="min-w-0 pb-12 md:pb-16">
+          <nav aria-label="On this page" className="my-5 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+            {SECTION_LINKS.map(({ href, label }) => (
+              <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-blue-700 hover:border-blue-700 hover:bg-blue-50">
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="space-y-10 md:space-y-12">
+            <section id="hands-on-training" className="scroll-mt-24" aria-labelledby="hands-on-training-title">
+              <h2 id="hands-on-training-title" className="mb-2 font-sans text-2xl font-bold text-slate-900">What you’ll build in the Masterclass</h2>
+              <p className="mb-4 text-sm text-slate-600">
+                Choose the skill you want to learn first and jump straight to the syllabus module.
               </p>
-            </div>
-            <div className="border-t border-slate-300 pt-4">
-              <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Recordings Only (Self-Learning)</div>
-              <p className="text-[#0f172a] font-bold text-2xl"><CoursePrice plan="recordings" /></p>
-              <p className="text-slate-600 text-xs mt-2">Lifetime access · no live class · no support</p>
-            </div>
-            <p className="text-slate-500 text-xs mt-4 zone-in">Mon-Fri, 8:00-9:45 PM IST (live cohort). Full recordings if the timing does not suit your time zone.</p>
-            <p className="text-slate-500 text-xs mt-4 zone-gl">Mon-Fri, 14:30-16:15 UTC (live cohort). Class time in your city is below. Every class is recorded.</p>
-          </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {TRAINING_TOPICS.map(({ title, description, href, link }) => (
+                  <article key={title} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
+                    <h3 className="font-sans text-base font-bold text-slate-900">{title}</h3>
+                    <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600">{description}</p>
+                    <a href={href} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline underline-offset-4">
+                      {link}
+                    </a>
+                  </article>
+                ))}
+                <article className="rounded-lg border border-blue-200 bg-blue-50 p-4">
+                  <h3 className="font-sans text-base font-bold text-slate-900">Try a free lab first</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    Use an LLM notebook in Colab, or practice Kubernetes commands in a browser simulator.
+                  </p>
+                  <div className="mt-1 flex flex-wrap gap-x-5">
+                    <Link href="/ai-labs/" className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline underline-offset-4">Free LLM Labs</Link>
+                    <Link href="/devops-labs/" className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline underline-offset-4">Free DevOps Labs</Link>
+                  </div>
+                </article>
+              </div>
+            </section>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-3 mb-4">
-            <a href="#pricing" className="notion-btn notion-btn--accent">
-              View Pricing & Enroll &rarr;
-            </a>
-            <a href="#course-videos" className="notion-btn notion-btn--ink">
-              Watch Course Videos &rarr;
-            </a>
-            <a href="#full-syllabus" className="notion-btn notion-btn--ghost">
-              View Syllabus
-            </a>
-          </div>
-          <p className="text-slate-500 text-sm zone-in">January 2027 cohort. Classes are Mon–Fri, 8:00–9:45 PM IST. Rajinikanth Vadla teaches every module.</p>
-          <p className="text-slate-500 text-sm zone-gl">January 2027 cohort. Classes are Mon–Fri, 14:30–16:15 UTC: 9:30 AM New York, 6:30 AM San Francisco, 2:30 PM London. Rajinikanth Vadla teaches every module.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
+            <section id="full-syllabus" className="scroll-mt-24">
+              <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">Full syllabus</h2>
+              <p className="text-sm text-slate-600 mb-4">
+                Start with cloud and MLOps, then build LLM apps, deploy private models, and operate agents in production. Open any module for its topics and build.
+              </p>
+              <MasterclassPath />
+              <p className="text-[13px] text-slate-600 mt-4">
+                Want the detailed PDF syllabus?{" "}
+                <a
+                  href={LINKS.whatsappSyllabus}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blue-700 hover:underline"
+                >
+                  WhatsApp for syllabus
+                </a>
+              </p>
+            </section>
 
-function ProgramOverview() {
-  return (
-    <section className="py-16 md:py-20 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-4xl mx-auto px-6 text-center">
-        <p className="text-xs font-medium uppercase tracking-widest text-slate-400 mb-3">Program overview</p>
-        <p className="text-slate-600 text-base md:text-lg leading-relaxed">{MLOPS_PROGRAM_OVERVIEW}</p>
-      </div>
+            <MasterclassJobMatch />
 
-      <div className="max-w-5xl mx-auto px-6 mt-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {MLOPS_PROGRAM_INCLUDES.map((item) => (
-            <div key={item.label} className="panel p-4 text-center bg-white">
-              <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-1">{item.label}</p>
-              <p className="text-sm text-slate-600 leading-snug">{item.value}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+            <section id="projects" className="scroll-mt-24">
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Capstone projects</h2>
+              <p className="text-[13px] text-slate-600 mb-4">
+                Four portfolio pieces you can walk through line by line in a technical interview.
+              </p>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {MLOPS_CAPSTONE_PROJECTS.map((p) => (
+                  <li key={p.title} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                    <p className="text-[14px] font-bold text-slate-900">{p.title}</p>
+                    <p className="text-[13px] text-slate-600 mt-1 leading-relaxed">{p.desc}</p>
+                    <p className="text-[13px] text-slate-500 mt-2">{p.stack.join(" · ")}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-      <div className="max-w-5xl mx-auto px-6 mt-10 grid md:grid-cols-2 gap-8">
-        <div>
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">Prerequisites</h3>
-          <ul className="space-y-2">
-            {MLOPS_PREREQUISITES.map((item) => (
-              <li key={item} className="text-sm text-slate-600 flex gap-2">
-                <span className="text-blue-600 shrink-0">·</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold text-slate-900 mb-3">Who this is for</h3>
-          <ul className="space-y-2">
-            {MLOPS_TARGET_AUDIENCE.map((item) => (
-              <li key={item} className="text-sm text-slate-600 flex gap-2">
-                <span className="text-blue-600 shrink-0">·</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
+            <GlobalClassTimes embedded />
 
-function FullSyllabus() {
-  return (
-    <section className="py-24 md:py-28 bg-white border-b border-slate-200" id="full-syllabus">
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionHeader
-          tag="Complete Syllabus"
-          title={`${MLOPS_MASTERCLASS_SYLLABUS.length} modules · 3 phases · ${MLOPS_MASTERCLASS_DURATION}`}
-          subtitle="Platform and MLOps are short on purpose. Most of your time goes to RAG, agents, evaluation, guardrails, and AIOps."
-        />
+            <section id="pricing" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Fees &amp; enrollment</h2>
+              <p className="text-[13px] text-slate-600 mb-5">
+                Live{" "}
+                <span className="font-semibold text-slate-800 zone-in">
+                  ₹{COURSE_INR.live.toLocaleString("en-IN")}
+                </span>
+                <span className="font-semibold text-slate-800 zone-gl">${COURSE_USD.live}</span>
+                {" "}· recordings{" "}
+                <span className="zone-in">₹{COURSE_INR.recordings.toLocaleString("en-IN")}</span>
+                <span className="zone-gl">${COURSE_USD.recordings}</span>
+                . {LIVE_COHORT.startLabel} cohort · 150+ hours · 4 capstones · mentorship.
+              </p>
+              <CoursePricing embedded />
+              <div className="mt-6">
+                <LeadForm
+                  variant="course-updates"
+                  title="Sign up for Masterclass updates"
+                  subtitle="Get early updates about batch dates and enrollment. I can also follow up if you have questions about joining."
+                  defaultInterest="AI Platform Engineering Masterclass Updates"
+                />
+              </div>
+            </section>
 
-        <MasterclassTimeline />
-        <MasterclassJobMatch />
+            <section>
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Requirements</h2>
+              <ul className="space-y-2 mb-6">
+                {MLOPS_PREREQUISITES.map((item) => (
+                  <li key={item} className="flex gap-2 text-[14px] text-slate-800">
+                    <span className="text-slate-400 shrink-0">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
 
-        <div className="text-center mt-14">
-          <div className="bg-blue-50 border border-blue-200 rounded-lg inline-block px-8 py-6 mb-8">
-            <p className="text-slate-800 text-lg font-semibold mb-1">Want the detailed PDF syllabus?</p>
-            <p className="text-slate-600 text-sm">Message on WhatsApp and I will share batch dates, timings, and payment options.</p>
-          </div>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <a href={LINKS.whatsappSyllabus} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center bg-emerald-600 text-white px-8 py-3 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors">
-              WhatsApp for Syllabus &rarr;
-            </a>
-            <a href="#pricing" className="inline-flex justify-center items-center bg-blue-700 text-white px-8 py-3 rounded-lg text-sm font-semibold hover:bg-blue-800 transition-colors">
-              See fees &amp; enroll
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Description</h2>
+              <p className="text-[14px] text-slate-700 leading-relaxed mb-3">{MLOPS_PROGRAM_OVERVIEW}</p>
+              <p className="text-[14px] text-slate-600 leading-relaxed mb-5">
+                Lead mentor: Rajinikanth Vadla. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions.
+                Mentorship is included for the live cohort.
+              </p>
 
-function CapstoneProjects() {
-  return (
-    <section className="py-24 md:py-28 bg-slate-900 text-white border-y border-slate-800">
-      <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader
-          tag="Hands-on"
-          title="Four capstone projects"
-          subtitle="Portfolio pieces you can walk through line by line in a technical interview."
-          light
-        />
-        <div className="grid md:grid-cols-2 gap-5">
-          {MLOPS_CAPSTONE_PROJECTS.map((p) => (
-            <div key={p.title} className="border border-slate-700 bg-slate-800 rounded-lg p-7 card-hover">
-              <h3 className="font-display font-bold text-white text-lg mb-3">{p.title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4">{p.desc}</p>
-              <div className="flex flex-wrap gap-2">
-                {p.stack.map((s) => (
-                  <span key={s} className="border border-slate-600 text-slate-300 px-2.5 py-1 rounded text-[11px] font-medium uppercase tracking-wide">
-                    {s}
-                  </span>
+              <h3 className="font-sans text-base font-bold text-slate-900 mb-2">Who this course is for:</h3>
+              <ul className="space-y-2 mb-6">
+                {MLOPS_TARGET_AUDIENCE.map((item) => (
+                  <li key={item} className="flex gap-2 text-[14px] text-slate-800">
+                    <span className="text-slate-400 shrink-0">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="font-sans text-base font-bold text-slate-900 mb-2">Roles this path prepares you for</h3>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                {MLOPS_CAREER_ROLES.map((r) => (
+                  <li
+                    key={r.title}
+                    className={`flex gap-2 text-[14px] text-slate-800${r.salaryGlobal ? "" : " zone-in"}`}
+                  >
+                    <span className="text-slate-400 shrink-0">•</span>
+                    <span>
+                      <span className="font-semibold">{r.title}</span>
+                      <span className="text-slate-500">
+                        {" "}
+                        · typical{" "}
+                        <span className="zone-in">{r.salary.replace("LPA", "lakh/year")}</span>
+                        {r.salaryGlobal ? <span className="zone-gl">{r.salaryGlobal}</span> : null}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[13px] text-slate-500 mt-3">
+                Market reference only, not a salary guarantee. Pay for the course is{" "}
+                <span className="zone-in">₹{COURSE_INR.live.toLocaleString("en-IN")}</span>
+                <span className="zone-gl">${COURSE_USD.live}</span>, separate from these ranges.
+              </p>
+            </section>
+
+            <section id="instructor" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Instructor</h2>
+              <div className="flex gap-4 items-start">
+                <Image
+                  src="/assets/rajinikanth-portrait.jpg"
+                  alt="Rajinikanth Vadla"
+                  width={96}
+                  height={96}
+                  className="rounded-full border border-slate-200 object-cover w-24 h-24 shrink-0"
+                />
+                <div className="min-w-0">
+                  <p className="font-sans text-lg font-bold text-blue-700">
+                    <Link href="/about/" className="hover:underline">
+                      Rajinikanth Vadla
+                    </Link>
+                  </p>
+                  <p className="text-[13px] text-slate-600 mt-0.5 mb-3">
+                    AI Platform Engineering · MLOps · AIOps · LLMOps · FDE
+                  </p>
+                  <dl className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-slate-700 mb-3">
+                    <div>
+                      <dt className="inline font-bold text-slate-900">{YEARS_EXPERIENCE.trim().replace(/\++$/, "")}+ </dt>
+                      <dd className="inline">years experience</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-bold text-slate-900">500+ </dt>
+                      <dd className="inline">engineers trained</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-bold text-slate-900">{LIVE_COHORT.startLabel} </dt>
+                      <dd className="inline">next live cohort</dd>
+                    </div>
+                  </dl>
+                  <p className="text-[14px] text-slate-700 leading-relaxed mb-3">
+                    Lead mentor for the whole path. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions.
+                    Focus is production delivery across MLOps, LLMOps, agents, and AIOps.
+                  </p>
+                  <ul className="space-y-1.5">
+                    {LIVE_INCLUDES.slice(0, 4).map((point) => (
+                      <li key={point} className="flex gap-2 text-[13px] text-slate-700">
+                        <span className="text-slate-900 font-bold shrink-0">✓</span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {ratingCount > 0 ? (
+              <section id="reviews" className="scroll-mt-24 border-t border-slate-200 pt-10">
+                <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-5">Student reviews</h2>
+                <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 mb-6">
+                  {ratingAvg !== null ? (
+                    <div className="shrink-0 text-center sm:text-left">
+                      <p className="text-5xl font-bold text-amber-700 leading-none">{ratingAvg.toFixed(1)}</p>
+                      <div className="mt-2">
+                        <Stars rating={ratingAvg} size="lg" />
+                      </div>
+                      <p className="text-[13px] text-slate-600 mt-1">Course Rating</p>
+                    </div>
+                  ) : null}
+                  <p className="text-[13px] text-slate-600 self-end">
+                    {ratingCount} approved student {ratingCount === 1 ? "review" : "reviews"}
+                  </p>
+                </div>
+                <div className="space-y-4">
+                  {reviews.slice(0, 4).map((t) => (
+                    <figure key={t.id} className="border-t border-slate-200 pt-4">
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-white text-sm font-bold">
+                          {t.name.slice(0, 1).toUpperCase()}
+                        </span>
+                        <div>
+                          <figcaption className="text-[14px] font-bold text-slate-900">{t.name}</figcaption>
+                          <p className="text-[13px] text-slate-500">
+                            {t.roleTitle}
+                            {t.city ? ` · ${t.city}` : ""}
+                          </p>
+                        </div>
+                      </div>
+                      <Stars rating={t.rating || 5} />
+                      <blockquote className="mt-2 text-[14px] text-slate-700 leading-relaxed">{t.quote}</blockquote>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            <section id="course-videos" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course videos</h2>
+              <p className="text-[13px] text-slate-600 mb-5">
+                Live-class recordings from Rajinikanth Vadla&apos;s YouTube channel.
+              </p>
+              <div className="space-y-6">
+                {COURSE_VIDEOS.masterclass.slice(0, 3).map((video) => (
+                  <YouTubeEmbed key={video.id} video={video} schema={false} />
                 ))}
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CareerRoles() {
-  return (
-    <section className="py-24 md:py-28 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader tag="Career" title="Roles you will be ready for" subtitle="High-demand roles with competitive salaries" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          {MLOPS_CAREER_ROLES.map((r) => (
-            <div key={r.title} className={`panel p-5 text-center card-hover${r.salaryGlobal ? "" : " zone-in"}`}>
-              <h4 className="font-display font-bold text-slate-900 mb-2 text-sm leading-snug">{r.title}</h4>
-              <p className="text-orange-600 font-bold text-sm">
-                <span className="zone-in">{r.salary}</span>
-                <span className="zone-gl">{r.salaryGlobal} US</span>
+              <p className="text-[13px] text-slate-600 mt-4">
+                More on{" "}
+                <a
+                  href={LINKS.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blue-700 hover:underline"
+                >
+                  YouTube
+                </a>
               </p>
-            </div>
-          ))}
-        </div>
-        <p className="text-center text-xs text-slate-400">Reference ranges only (India in LPA, elsewhere US pay in USD). Markets vary by geography and experience level.</p>
-      </div>
-    </section>
-  );
-}
+            </section>
 
-function InstructorSection() {
-  return (
-    <section className="py-24 md:py-28 bg-white border-b border-slate-200">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="grid md:grid-cols-[300px_1fr] gap-12 items-center">
-          <div className="panel p-2">
-            <Image src="/assets/pic-1.webp" alt="Rajinikanth Vadla - MLOps AIOps LLMOps Trainer" width={300} height={380} className="w-full object-cover rounded-lg" />
-          </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-3 block">Instructor</span>
-            <h2 className="font-display text-3xl font-bold text-slate-900 mb-4">Rajinikanth Vadla</h2>
-            <p className="text-slate-600 leading-relaxed mb-6">
-              MLOps, AIOps, LLMOps, and AI Agents trainer with {YEARS_EXPERIENCE} years of enterprise experience building production AI systems.
-              500+ engineers trained with 95% positive outcomes and 60% average salary increase reported by alumni.
-              Known for hands-on, real-world training that bridges the gap between theory and production.
-            </p>
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                { value: YEARS_EXPERIENCE, label: "Years Experience" },
-                { value: "500+", label: "Engineers Trained" },
-                { value: "4.9★", label: "Average Rating" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <div className="font-display text-2xl font-bold text-blue-700 stat-number">{s.value}</div>
-                  <div className="text-xs text-slate-500 font-medium mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQSection() {
-  const faqs = [
-    {
-      q: "Who is this masterclass for?",
-      a: "Software engineers, DevOps engineers, data scientists, ML engineers, cloud engineers, and anyone wanting to master MLOps, LLMOps, AIOps, and AI agentic operations for production systems.",
-    },
-    {
-      q: "What are the prerequisites?",
-      a: "Basic programming (Python preferred) and Linux familiarity. We teach Docker, Kubernetes, and ML fundamentals from scratch inside the program.",
-    },
-    {
-      q: "Is this live or recorded?",
-      a: "All sessions are live with interactive Q&A. Recordings and daily notes are provided. You get lifetime access to all materials.",
-    },
-    {
-      q: "What makes this different from Udemy or Coursera?",
-      a: "Real production experience, hands-on enterprise projects, personal mentorship from Rajinikanth Vadla, small batch sizes, and active job support. Not pre-recorded videos alone.",
-    },
-    {
-      q: "Do you provide job and placement assistance?",
-      a: "Yes. Resume optimization, LinkedIn review, mock interviews, salary negotiation guidance, and placement support until you land your target role.",
-    },
-    {
-      q: "How long is the complete job ready program?",
-      a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Nine modules, one mentor, labs throughout, and 4 portfolio builds. The fee is ₹50,000 in India and $599 elsewhere.",
-    },
-    {
-      q: "Do I get a certificate?",
-      a: "Yes. You get a course completion certificate with your name once you submit all 4 capstone projects. This applies to both the live cohort and recordings.",
-    },
-    {
-      q: "What if I cannot continue the batch?",
-      a: "There are no cash refunds, but you do not lose your fee. You can move to a later live batch or switch to recordings. Full details on the refund policy page: https://rajinikanthvadla.com/refund-policy/",
-    },
-    {
-      q: "Does the syllabus cover LLMOps and AI Agents?",
-      a: "Yes, and most of the time goes there. A short private LLM module, then GenAI and RAG, agent development with frameworks and MCP, evaluation and guardrails with AgentOps, and AIOps on the platform you built.",
-    },
-    {
-      q: "Can I join from outside India?",
-      a: `Yes. Training is live online. Students from USA, Europe, Middle East, and other regions regularly enroll. Fees are shown in your currency in the fees section, and you pay securely through Razorpay.`,
-    },
-  ];
-
-  return (
-    <section className="py-20 md:py-24 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-4xl mx-auto px-6">
-        <SectionHeader tag="FAQ" title="Frequently asked questions" />
-        <div className="space-y-3">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="panel group bg-white">
-              <summary className="flex items-start justify-between gap-4 p-5 cursor-pointer list-none font-display font-bold text-slate-900 text-base leading-snug hover:text-blue-700 transition-colors">
-                {faq.q}
-                <span className="text-slate-400 text-xl shrink-0 group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <div className="px-5 pb-5 -mt-1">
-                <p className="text-slate-600 text-sm leading-relaxed">{faq.a}</p>
+            <section id="faq" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Frequently asked questions</h2>
+              <div className="divide-y divide-slate-200 border border-slate-200">
+                {FAQS.map((f) => (
+                  <details key={f.q} className="group px-4 py-3.5">
+                    <summary className="font-semibold text-slate-900 cursor-pointer list-none flex justify-between gap-4 text-[14px]">
+                      {f.q}
+                      <span className="text-slate-400 group-open:rotate-45 transition-transform shrink-0 text-lg leading-none">
+                        +
+                      </span>
+                    </summary>
+                    <p className="text-[14px] text-slate-600 leading-relaxed mt-2.5 pr-6">{f.a}</p>
+                  </details>
+                ))}
               </div>
-            </details>
-          ))}
+              <p className="text-[13px] text-slate-600 mt-5">
+                Questions before paying, or want to talk as a mentee?{" "}
+                <a
+                  href={LINKS.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blue-700 hover:underline"
+                >
+                  WhatsApp +91 91000 28801
+                </a>
+              </p>
+            </section>
+          </div>
         </div>
       </div>
-    </section>
-  );
-}
 
-function MentorConnect() {
-  return (
-    <section className="py-20 md:py-24 bg-white border-b border-slate-200">
-      <div className="max-w-3xl mx-auto px-6 text-center">
-        <span className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-3 block">Mentorship</span>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-4 leading-tight">
-          Become my mentee. I am your mentor.
-        </h2>
-        <p className="text-slate-600 text-lg leading-relaxed mb-8">
-          Reach out for any technical discussion, not only about buying the course. Ask about a project, an architecture
-          choice, a tool you are stuck on, or your career. Suggestions are welcome too.
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-3">
-          <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center items-center bg-emerald-600 text-white px-8 py-3 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors">
-            Message me on WhatsApp &rarr;
-          </a>
-          <a href="/contact" className="inline-flex justify-center items-center border border-slate-300 text-slate-800 px-8 py-3 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
-            Contact page
-          </a>
+      <div data-sticky-cta="lg" className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+        <div className="min-w-0">
+          <p className="font-bold text-slate-900 text-sm leading-none">
+            <CoursePrice plan="live" />
+          </p>
+          <p className="text-[12px] text-slate-500 mt-1 truncate">Paid · {LIVE_COHORT.startLabel} cohort</p>
         </div>
+        <EnrollButton
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-blue-700 px-3 text-sm font-bold text-white hover:bg-blue-800"
+          track="Masterclass: mobile sticky enroll"
+        >
+          Fees &amp; enroll
+        </EnrollButton>
       </div>
-    </section>
-  );
-}
-
-function FinalCTA() {
-  return (
-    <section className="py-20 md:py-24 bg-blue-700 text-white">
-      <div className="max-w-3xl mx-auto px-6 text-center">
-        <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 leading-tight">
-          Ready to master MLOps, LLMOps, AIOps &amp; AI Agents?
-        </h2>
-        <p className="text-blue-100 text-lg mb-8 leading-relaxed">
-          Join 500+ engineers who accelerated their careers. Limited seats per batch for personal attention.
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-3 mb-4">
-          <a href="#pricing" className="inline-flex justify-center bg-orange-500 text-white px-10 py-4 rounded-lg text-base font-bold hover:bg-orange-600 transition-colors">
-            Enroll now &rarr;
-          </a>
-          <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center bg-emerald-600 text-white px-10 py-4 rounded-lg text-base font-semibold hover:bg-emerald-700 transition-colors">
-            WhatsApp
-          </a>
-        </div>
-        <p className="text-blue-300 text-sm">Free demo class · Reply within 24 hours<span className="zone-in"> · EMI available</span></p>
-      </div>
-    </section>
+    </div>
   );
 }

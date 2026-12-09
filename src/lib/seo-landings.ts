@@ -89,19 +89,19 @@ export const SEO_LANDINGS: Record<string, SeoLanding> = {
   "aiops-training": {
     slug: "aiops-training",
     title: "AIOps Training",
-    metaTitle: "AIOps Training Online – Anomaly Detection, Self-Healing, LLMOps",
+    metaTitle: "AIOps Training Online – Alert Triage, Monitoring and Runbooks",
     metaDescription:
-      "AIOps training with Prometheus, Grafana, anomaly detection and automated remediation. Live online course by Rajinikanth Vadla. Module 4 of the MLOps masterclass.",
+      "Hands-on online AIOps training for DevOps and SRE engineers. Learn Prometheus and Grafana, triage incidents, and propose fixes with human approval.",
     keywords: ["AIOps training", "AIOps course India", "AIOps engineer training", "intelligent operations course"],
     h1: "AIOps training for intelligent IT operations",
     intro:
       "AIOps applies machine learning to IT operations: anomaly detection, predictive maintenance, root cause analysis and self-healing infrastructure.",
     paragraphs: [
-      "In the masterclass, AIOps is Module 4 with labs on telemetry pipelines, time-series models, cloud-native observability and automated remediation workflows.",
+      "Start with Prometheus and Grafana in Module 1. In the Module 9 AIOps lab, triage a platform alert, propose a fix for human approval, and write an incident summary and runbook.",
       "This training suits DevOps and SRE engineers expanding into AI-driven operations, and MLOps engineers who need to understand production signals.",
     ],
-    highlights: ["Anomaly detection labs", "Prometheus and Grafana", "Predictive analytics", "Self-healing patterns", "Cloud-native AIOps"],
-    courseHref: "/mlops-aiops-masterclass/",
+    highlights: ["Alert triage", "Prometheus and Grafana", "Human approval before remediation", "Incident summaries", "Operational runbooks"],
+    courseHref: "/mlops-aiops-masterclass/#module-9",
     cta: "View AIOps in masterclass",
     canonical: "https://rajinikanthvadla.com/aiops-training/",
     videos: [...COURSE_VIDEOS.aiops],
