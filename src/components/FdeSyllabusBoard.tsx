@@ -12,7 +12,6 @@ export default function FdeSyllabusBoard() {
     [],
   );
   const [openIds, setOpenIds] = useState<Set<number>>(() => new Set([1]));
-  const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
 
   function toggleModule(id: number) {
     setOpenIds((prev) => {
@@ -34,21 +33,21 @@ export default function FdeSyllabusBoard() {
   return (
     <div className="border border-slate-300 bg-white overflow-hidden font-sans">
       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-slate-300 bg-slate-50">
-        <p className="text-[13px] text-slate-700 leading-none">
-          <span className="font-semibold text-slate-900">{FDE_MODULES.length} sections</span>
+        <p className="text-[15px] text-slate-700 leading-snug">
+          <span className="font-semibold text-slate-900">{FDE_MODULES.length} modules</span>
           <span className="text-slate-400"> · </span>
-          <span className="font-semibold text-slate-900">{lessonTotal} lectures</span>
+          <span className="font-semibold text-slate-900">{lessonTotal} lessons</span>
           <span className="text-slate-400"> · </span>
-          recorded · self-paced
+          {FDE_MODULES.length} labs · recorded · self-paced
         </p>
-        <div className="flex items-center gap-2.5 text-[12px] font-semibold">
-          <button type="button" onClick={expandAll} className="text-blue-700 hover:underline">
+        <div className="flex items-center gap-2.5 text-[13px] font-semibold">
+          <button type="button" onClick={expandAll} className="inline-flex min-h-11 items-center px-1 text-blue-700 hover:underline">
             Expand all sections
           </button>
           <span className="text-slate-300" aria-hidden>
             |
           </span>
-          <button type="button" onClick={collapseAll} className="text-blue-700 hover:underline">
+          <button type="button" onClick={collapseAll} className="inline-flex min-h-11 items-center px-1 text-blue-700 hover:underline">
             Collapse all
           </button>
         </div>
@@ -66,7 +65,7 @@ export default function FdeSyllabusBoard() {
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => toggleModule(mod.module)}
-                  className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-left bg-slate-50 hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-3.5 text-left bg-slate-50 hover:bg-slate-100 transition-colors"
                 >
                   <span
                     className={`inline-flex h-4 w-4 shrink-0 items-center justify-center text-slate-700 text-sm leading-none transition-transform ${
@@ -77,11 +76,11 @@ export default function FdeSyllabusBoard() {
                     ›
                   </span>
                   <span className="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <span className="text-[13px] font-bold text-slate-900 leading-snug">
-                      Section {mod.module}: {mod.title}
+                    <span className="text-[17px] md:text-[18px] font-bold text-slate-900 leading-snug">
+                      Module {mod.module}: {mod.title}
                     </span>
-                    <span className="text-[11px] text-slate-500 shrink-0">
-                      {mod.duration} · {mod.lessons.length} lectures
+                    <span className="text-[14px] text-slate-500 shrink-0">
+                      {mod.duration} · {mod.lessons.length} lessons
                     </span>
                   </span>
                 </button>
@@ -91,44 +90,36 @@ export default function FdeSyllabusBoard() {
                 <ul id={panelId} className="m-0 p-0 list-none border-t border-slate-200">
                   {mod.lessons.map((lesson) => {
                     const key = `${mod.module}:${lesson}`;
-                    const isOpen = expandedLesson === key;
                     return (
                       <li key={key} className="border-b border-slate-100 last:border-b-0">
-                        <button
-                          type="button"
-                          onClick={() => setExpandedLesson(isOpen ? null : key)}
-                          className="w-full flex items-start gap-2.5 px-3.5 py-2 pl-10 text-left hover:bg-slate-50 transition-colors"
-                        >
+                        <div className="w-full flex items-start gap-3 px-4 py-3 pl-10 text-left">
                           <span
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-[2px] border border-slate-400 bg-white"
+                            className="mt-1 h-3.5 w-3.5 shrink-0 rounded-[2px] border border-slate-400 bg-white"
                             aria-hidden
                           />
                           <span className="flex-1 min-w-0">
                             <span className="flex items-baseline justify-between gap-3">
-                              <span className="text-[13px] font-medium text-slate-800 leading-snug text-left">
+                              <span className="text-[16px] font-medium text-slate-800 leading-[1.5] text-left">
                                 {lesson}
                               </span>
-                              <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 shrink-0">
-                                Lecture
+                              <span className="text-[12px] font-semibold uppercase tracking-wide text-slate-500 shrink-0">
+                                Video
                               </span>
                             </span>
-                            {isOpen ? (
-                              <span className="mt-1.5 block text-left">
-                                <span className="inline-flex text-[11px] font-semibold text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5">
-                                  Module ship: {mod.output}
-                                </span>
-                              </span>
-                            ) : null}
                           </span>
-                        </button>
+                        </div>
                       </li>
                     );
                   })}
-                  <li className="px-3.5 py-2 pl-10 bg-orange-50/50 border-t border-orange-100">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-orange-700 mb-0.5">
-                      You ship this module
-                    </p>
-                    <p className="text-[13px] font-semibold text-slate-900 leading-snug">{mod.output}</p>
+                  <li className="grid sm:grid-cols-2 gap-px bg-slate-200 border-t border-slate-200">
+                    <div className="px-4 py-3 pl-10 bg-white">
+                      <p className="text-[12px] font-bold uppercase tracking-wide text-blue-700 mb-0.5">Hands-on lab</p>
+                      <p className="text-[15px] text-slate-800 leading-[1.55]">{mod.lab}</p>
+                    </div>
+                    <div className="px-4 py-3 pl-10 sm:pl-4 bg-orange-50/60">
+                      <p className="text-[12px] font-bold uppercase tracking-wide text-orange-700 mb-0.5">You ship</p>
+                      <p className="text-[15px] font-semibold text-slate-900 leading-[1.55]">{mod.output}</p>
+                    </div>
                   </li>
                 </ul>
               ) : null}

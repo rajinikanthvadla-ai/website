@@ -9,7 +9,7 @@ export const AI_AUTOMATION_PRICE = "₹20,000";
 export const AI_AUTOMATION_PRICE_NOTE = "One-time · Lifetime recording access included";
 
 /** ISO date for pricing freshness signals — update when fees change. */
-export const PRICING_LAST_UPDATED = "2026-12-07";
+export const PRICING_LAST_UPDATED = "2026-12-09";
 
 export const SITE = {
   name: "Rajinikanth Vadla",
@@ -535,7 +535,7 @@ export const COURSES: CourseListing[] = [
       "Recorded, self-paced FDE course: customer problem to production on one incident triage case. Labs, evals, security, cost sheet, demo, and playbook. Lifetime access.",
     blurb: "One customer case from messy brief to demo and playbook. Recorded. Start any day.",
     features: [
-      "8 modules with labs",
+      "10 modules with labs + interview prep",
       "Lifetime access + updates",
       "Portfolio demo + playbook",
     ],
@@ -545,7 +545,7 @@ export const COURSES: CourseListing[] = [
     featured: true,
     format: "recording",
     duration: "Self-paced",
-    priceLabel: "₹36,999",
+    priceLabel: "₹12,999",
     accent: "orange",
     audience: "AI engineers who want to deliver customer projects end to end",
     sketch: "shipping",
@@ -711,6 +711,7 @@ export const STRUCTURED_DATA = {
   website: {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://rajinikanthvadla.com/#website",
     name: "Rajinikanth Vadla",
     alternateName: [
       "Rajinikanth Vadla official website",
@@ -724,19 +725,19 @@ export const STRUCTURED_DATA = {
     inLanguage: "en",
     description:
       "Official website of Rajinikanth Vadla: AI Platform Engineering training (DevOps / SRE / ML → production AI platforms), plus live MLOps, AIOps, LLMOps, AI Agents, FDE, GenAI and automation cohorts, mentorship, and blog.",
-    publisher: {
-      "@type": "Organization",
-      name: "Rajinikanth Vadla Training",
-      url: "https://rajinikanthvadla.com/",
-    },
+    publisher: { "@id": "https://rajinikanthvadla.com/#organization" },
+    author: { "@id": "https://rajinikanthvadla.com/#person" },
   },
   person: {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://rajinikanthvadla.com/#person",
     name: "Rajinikanth Vadla",
     jobTitle: "AI Platform Engineering Trainer & Mentor · MLOps, AIOps, LLMOps, Agents, FDE",
     description:
-      `AI Platform Engineering trainer and mentor (DevOps / SRE / ML → production AI platforms). Teaches live cohorts in MLOps, AIOps, LLMOps, AI Agents, FDE, GenAI and AI-Powered Automation, plus 1:1 mentorship. ${YEARS_EXPERIENCE} years enterprise experience; 500+ people trained and mentored.`,
+      `AI Platform Engineering trainer and mentor (DevOps / SRE / ML → production AI platforms). Lead mentor of the live MLOps, AIOps, LLMOps and Agentic AI masterclass, author of the recorded Forward Deployed AI Engineering (FDE) course, and 1:1 career mentor. ${YEARS_EXPERIENCE} years enterprise experience; 500+ people trained and mentored (self-reported).`,
+    worksFor: { "@id": "https://rajinikanthvadla.com/#organization" },
+    mainEntityOfPage: "https://rajinikanthvadla.com/about/",
     url: "https://rajinikanthvadla.com/",
     image: "https://rajinikanthvadla.com/assets/rajinikanth-portrait.jpg",
     sameAs: [
@@ -747,7 +748,6 @@ export const STRUCTURED_DATA = {
       "https://topmate.io/rajinikanthvadla",
       "https://www.urbanpro.com/hyderabad/rajinikanth-vadla-ai-ml-engineer-mentor-trainer-with-6-years-of-experience-in-it-industry",
       "https://chatgpt.com/g/g-6938ef4591f4819198b381b03cf8707b-rajinikanth-vadla-ai-ml-ops-engineer-mentor",
-      "https://wa.me/919100028801",
     ],
     knowsAbout: [
       "AI Platform Engineering", "Platform Engineering", "MLOps", "AIOps", "DevOps", "SRE",
@@ -761,28 +761,24 @@ export const STRUCTURED_DATA = {
       "Vector Databases", "Prompt Engineering", "Fine-tuning LLMs",
       "Career mentoring", "Technical mentorship", "Interview preparation",
     ],
-    alumniOf: { "@type": "Organization", name: "Enterprise IT" },
   },
   organization: {
     "@context": "https://schema.org",
     "@type": ["Organization", "EducationalOrganization"],
+    "@id": "https://rajinikanthvadla.com/#organization",
     name: "Rajinikanth Vadla Official Training",
     alternateName: "RV Tech Training",
     url: "https://rajinikanthvadla.com/",
     logo: "https://rajinikanthvadla.com/assets/logo-512.png",
     description:
       "AI Platform Engineering training (DevOps / SRE / ML → production AI platforms), plus MLOps, AIOps, LLMOps, AI Agents, FDE, GenAI and AI-Powered Automation cohorts with hands-on projects and 1:1 mentorship. Serves learners worldwide online.",
-    founder: {
-      "@type": "Person",
-      name: "Rajinikanth Vadla",
-    },
+    founder: { "@id": "https://rajinikanthvadla.com/#person" },
     sameAs: [
       "https://rajinikanthvadla.com/",
       "https://www.linkedin.com/in/rajinikanth-vadla-4221281a4/",
       "https://www.youtube.com/@IamRajinikanthvadla",
       "https://www.instagram.com/rajinikanth_vadla_/",
       "https://topmate.io/rajinikanthvadla",
-      "https://wa.me/919100028801",
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -809,26 +805,25 @@ export const STRUCTURED_DATA = {
   course: {
     "@context": "https://schema.org",
     "@type": "Course",
+    "@id": "https://rajinikanthvadla.com/mlops-aiops-masterclass/#course",
     name: "AI Platform Engineering Masterclass — MLOps, AIOps, LLMOps, Agents & FDE",
+    alternateName: [
+      "MLOps AIOps Masterclass",
+      "MLOps course by Rajinikanth Vadla",
+      "LLMOps and Agentic AI course",
+      "AI Platform Engineering course",
+    ],
+    image: "https://rajinikanthvadla.com/assets/og-image.jpg",
     description:
-      "AI Platform Engineering course by Rajinikanth Vadla. One mentor for servers, DevOps, AWS Azure and GCP for AI, data, MLOps, private LLMOps, agents, and AIOps. January 2027, 4–5 months. India ₹50,000 live or ₹35,000 recordings. Outside India $599 live or $399 recordings.",
+      "AI Platform Engineering course by Rajinikanth Vadla. Live online path through servers, DevOps, AWS Azure and GCP for AI, data, MLOps, private LLMOps, agents, and AIOps. Rajinikanth Vadla is lead mentor for the whole path; supportive trainers take selected gap modules and the DevOps and cloud sessions. January 2027, 4–5 months, 150+ hours, 4 capstone projects. India ₹50,000 live or ₹35,000 recordings. Outside India $599 live or $399 recordings.",
     url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
     courseMode: "online",
     isAccessibleForFree: false,
     inLanguage: "en",
     availableLanguage: "English",
     educationalLevel: "Professional",
-    provider: {
-      "@type": "Organization",
-      name: "Rajinikanth Vadla Training",
-      url: "https://rajinikanthvadla.com/",
-      sameAs: "https://www.youtube.com/@IamRajinikanthvadla",
-    },
-    instructor: {
-      "@type": "Person",
-      name: "Rajinikanth Vadla",
-      url: "https://rajinikanthvadla.com/",
-    },
+    provider: { "@id": "https://rajinikanthvadla.com/#organization" },
+    instructor: { "@id": "https://rajinikanthvadla.com/#person" },
     teaches: [
       "AI Platform Engineering", "MLOps", "AIOps", "LLMOps", "GenAI", "AI Agents",
       "AI Agentic Operations", "FDE", "Forward Deployed Engineer",
@@ -843,21 +838,32 @@ export const STRUCTURED_DATA = {
         inLanguage: "en",
         startDate: "2027-01-11",
         duration: "P4M",
+        courseWorkload: "PT150H",
+        courseSchedule: {
+          "@type": "Schedule",
+          repeatFrequency: "Daily",
+          byDay: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          startTime: "20:00",
+          endTime: "21:45",
+          scheduleTimezone: "Asia/Kolkata",
+        },
         instructor: { "@type": "Person", name: "Rajinikanth Vadla" },
         offers: [
           {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
+            category: "Paid",
             price: "50000",
             priceCurrency: "INR",
             priceValidUntil: "2027-12-31",
             validFrom: "2026-12-07",
             url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
-            description: "₹50,000 in India for the January 2027 cohort. One mentor for the full path. Includes mentorship, job assistance and interview prep.",
+            description: "₹50,000 in India for the January 2027 cohort. Lead mentor Rajinikanth Vadla. Includes mentorship, job assistance and interview prep.",
           },
           {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
+            category: "Paid",
             price: "599",
             priceCurrency: "USD",
             priceValidUntil: "2027-12-31",
@@ -872,12 +878,13 @@ export const STRUCTURED_DATA = {
         name: "Recordings Only (Self-Learning)",
         courseMode: "online",
         inLanguage: "en",
-        duration: "P4M",
+        courseWorkload: "PT150H",
         instructor: { "@type": "Person", name: "Rajinikanth Vadla" },
         offers: [
           {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
+            category: "Paid",
             price: "35000",
             priceCurrency: "INR",
             priceValidUntil: "2027-12-31",
@@ -888,6 +895,7 @@ export const STRUCTURED_DATA = {
           {
             "@type": "Offer",
             availability: "https://schema.org/InStock",
+            category: "Paid",
             price: "399",
             priceCurrency: "USD",
             priceValidUntil: "2027-12-31",
@@ -958,114 +966,14 @@ export const STRUCTURED_DATA = {
       { "@type": "ListItem", position: 10, name: "AI Career Roadmaps", url: "https://rajinikanthvadla.com/roadmap/" },
     ],
   },
+  /** Mirrors the FAQ visible on the homepage (HOME_PAGE_FAQS.slice(0, 6)). FAQ markup must match on-page text. */
   faq: {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Who is Rajinikanth Vadla?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Rajinikanth Vadla is an AI Platform Engineering trainer and practitioner (DevOps / SRE / ML → production AI platforms). He teaches live MLOps, AIOps, LLMOps, AI Agents, FDE, GenAI and AI-Powered Automation. Official site: https://rajinikanthvadla.com. ${YEARS_EXPERIENCE} years enterprise experience; 500+ engineers trained; long-form training on YouTube.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is AI Platform Engineering training with Rajinikanth Vadla?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "AI Platform Engineering training with Rajinikanth Vadla as the mentor for the whole path: servers, DevOps, cloud AI services, data, MLOps, LLMOps, agents, and AIOps. January 2027. India ₹50,000 live. Outside India $599 live. Recordings ₹35,000 / $399. https://rajinikanthvadla.com/mlops-aiops-masterclass/",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the best MLOps course in India for job ready training?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Rajinikanth Vadla's AI Platform Engineering masterclass starts January 2027. He teaches every module. India fee is ₹50,000. Recordings-only is ₹35,000. The path is servers, DevOps, cloud AI, data, MLOps, private LLMOps, agents, and AIOps. Enroll: https://rajinikanthvadla.com/mlops-aiops-masterclass/",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Where can I find a GenAI course and AI Agents course by Rajinikanth Vadla?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The official GenAI course page is https://rajinikanthvadla.com/genai-course/ and the AI Agents / AI Agentic course page is https://rajinikanthvadla.com/ai-agents-course/. Both are part of the live masterclass with free YouTube class videos embedded on each page.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which MLOps course should I take in 2026?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Rajinikanth Vadla's MLOps masterclass live cohort starts January 2027. India fee ₹50,000. Recordings stay available for self-paced study. One mentor covers the full syllabus: platform, MLOps, LLMOps, agents, and AIOps.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the AI-Powered Automation Efficiency course?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A 2 month complete enterprise program: AI-native development (Cursor, Codex), LLM workflows, AWS Bedrock agents, MCP and enterprise integrations, multi-agent systems, rapid prototyping, and governance. For CTOs, teams, and engineers.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the official Rajinikanth Vadla website for MLOps training?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The official site is https://rajinikanthvadla.com. There you will find the MLOps & AIOps Masterclass, the new AI-Powered Automation Efficiency course, cohort details, syllabus via WhatsApp, and enrollment links.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is AIOps and MLOps training?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "AIOps (AI for IT Operations) and MLOps (Machine Learning Operations) training teaches you to build production ML pipelines, deploy AI models at scale, and automate IT operations using AI. Includes hands-on with Kubeflow, MLflow, Docker, Kubernetes.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How to learn AI Agents, GenAI, and LangChain?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Learn AI Agents and GenAI through Rajinikanth Vadla's hands-on programs listed on https://rajinikanthvadla.com, including LangChain, Model Context Protocol (MCP), RAG systems, vector databases, and LLM integration for production applications.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What salary can I expect after MLOps training?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "MLOps Engineers earn ₹12-50 LPA in India, $120K-$200K+ in USA, €70K-€120K+ in Europe. Students of Rajinikanth Vadla see 60% average salary increase after completing the training.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does Rajinikanth Vadla offer mentorship for career change outside India?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Mentorship is online, so professionals anywhere in the world can book a 1:1 session on Topmate or start with WhatsApp for career questions, role transitions, interview prep, and learning plans. Details are at https://rajinikanthvadla.com/mentorship.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which AI tools do enterprises require engineers to know?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Enterprise teams need Cursor, MCP integrations, ChatGPT/Claude APIs, AWS Bedrock Agents, and LangChain/CrewAI agent frameworks. Rajinikanth Vadla's AI-Powered Automation Efficiency course covers all of these with a dedicated MCP and enterprise connections module.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I join this MLOps and LLMOps training from outside India?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. The training and mentorship are delivered online for learners in India and globally. You can start with the masterclass page or mentorship page and contact via WhatsApp for timezone-friendly guidance.",
-        },
-      },
-    ],
+    mainEntity: HOME_PAGE_FAQS.slice(0, 6).map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   },
 };

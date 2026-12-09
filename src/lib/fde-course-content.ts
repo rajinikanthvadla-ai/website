@@ -8,16 +8,16 @@ export const FDE_COURSE = {
   eyebrow: "Recorded course · Self-paced · Lifetime access",
   tagline: "Own a customer AI outcome, from a messy brief to a production handover.",
   heroSub:
-    "A recorded course by Rajinikanth Vadla. Take one incomplete customer brief (enterprise incident triage) through discovery, build, messy integrations, evals, security and cost, then ship a demo, runbook, and reusable playbook you can walk through in interviews.",
+    "A recorded course by Rajinikanth Vadla, built from what real FDE job posts ask for. Take one incomplete customer brief (enterprise incident triage) through discovery, a full-stack build, RAG, agents and MCP, enterprise integrations, evals, security, cost, and cloud deployment. Then ship a demo, runbook, and reusable playbook, and practise FDE interviews on it.",
   format: "Recorded video lessons + hands-on labs",
   pace: "Self-paced. Start any day.",
   /** Optional. Empty hides the runtime line. */
   totalRuntime: "",
-  /** One-time recorded course price (locked Nov 2026). */
-  priceInr: 36999 as number | null,
-  priceDisplay: "₹36,999",
-  priceUsdDisplay: "$449",
-  builtFor: "For backend, ML, DevOps, and solutions engineers moving into Forward Deployed Engineer work.",
+  /** One-time recorded course price (set 9 Dec 2026: lower price, higher volume). */
+  priceInr: 12999 as number | null,
+  priceDisplay: "₹12,999",
+  priceUsdDisplay: "$299",
+  builtFor: "For backend, ML, DevOps, and solutions engineers moving into Forward Deployed Engineer work, in India or abroad.",
   /**
    * Free preview on YouTube. Leave id empty until uploaded.
    * When empty, the buy card shows a clean course poster (no fill-in junk).
@@ -29,9 +29,6 @@ export const FDE_COURSE = {
     uploadDate: "",
   },
   priceNote: "One-time payment. Lifetime access. Free updates.",
-  /** Quiet Udemy-style social proof (students who bought early access). */
-  studentsEnrolled: 40,
-  studentsEnrolledLabel: "40 students",
   language: "English",
   level: "Intermediate",
   lastUpdatedLabel: "12/2026",
@@ -40,7 +37,7 @@ export const FDE_COURSE = {
   checkoutUrl: "",
   prerequisite: "Python and API basics. You already know how to code.",
   positioning:
-    "Hands-on FDE project training for engineers who already code. Not a guarantee for every OpenAI or Palantir FDE posting. Those roles still expect serious engineering experience. You leave with a full delivery loop on one realistic case, a working demo, and a playbook.",
+    "Designed for engineers who already code and want to practise customer discovery, delivery, and handover. You finish with a working demo and a playbook that you can explain in an FDE interview.",
   caseStudyTitle: "Course project: enterprise incident triage assistant",
   caseStudy:
     "Module 1 gives you a short, incomplete customer brief for an internal incident triage workflow. Requirements are missing on purpose. You run discovery, map the workflow, scope a small v1, build against messy sample data and flaky APIs, evaluate quality, defend cost and security, then prepare the demo and handover.",
@@ -50,7 +47,7 @@ export const FDE_COURSE = {
 export const FDE_PROOF = [
   { label: "Format", value: "Recorded, self-paced" },
   { label: "Access", value: "Lifetime" },
-  { label: "Modules", value: "8, with labs" },
+  { label: "Modules", value: "10, with labs" },
   { label: "You ship", value: "Demo + playbook" },
 ] as const;
 
@@ -61,6 +58,7 @@ export const FDE_INCLUDES = [
   { label: "Labs", value: "Code + datasets" },
   { label: "Access", value: "Lifetime" },
   { label: "Updates", value: "Included free" },
+  { label: "Support", value: "WhatsApp group" },
   { label: "Portfolio", value: "Demo + playbook" },
 ] as const;
 
@@ -87,8 +85,8 @@ export const FDE_WHATS_INCLUDED = [
     body: "One case built end to end: working demo, architecture, eval evidence, and handover pack to show in interviews.",
   },
   {
-    title: "Doubt support",
-    body: "Enrolled students get WhatsApp access to ask implementation questions while they build the project.",
+    title: "Ask Rajinikanth on WhatsApp",
+    body: "Recorded lessons, real answers. Enrolled students join the course WhatsApp group and Rajinikanth answers questions on the labs and project there, so every answer helps the whole group.",
   },
 ] as const;
 
@@ -98,11 +96,13 @@ export const FDE_WHAT_IS = {
   points: [
     "Talk to messy stakeholders and write a measurable success definition",
     "Scope a small first release under constraints, not a fantasy roadmap",
-    "Ship working software with LLMs, RAG, tools, or agents as needed",
+    "Ship full-stack software with LLMs, RAG, agents, and MCP tools",
     "Integrate auth, permissions, audit trails, and enterprise data paths",
     "Evaluate quality with a real test set and human review",
     "Defend latency, cost, security, fallback, and incident handling",
+    "Deploy with CI/CD, tracing, fallbacks, and rollback",
     "Handover with a runbook and a playbook the next team can reuse",
+    "Pass FDE interviews: case, system design, and take-home",
   ],
 } as const;
 
@@ -139,92 +139,193 @@ export const FDE_MODULES = [
   {
     module: 1,
     title: "The FDE role and customer discovery",
-    duration: "~3 h",
+    duration: "~2.5 h",
     lessons: [
-      "What FDEs do in the field, with real job posts",
-      "Reading an incomplete customer brief",
-      "Mapping the incident triage workflow",
-      "Writing a measurable success metric",
+      "What an FDE does: real job posts from OpenAI, Anthropic, Palantir and Indian AI startups",
+      "FDE vs solutions engineer vs ML engineer vs consultant",
+      "The FDE loop: discover, scope, build, evaluate, ship, hand over, reuse",
+      "Reading the incomplete customer brief: what is missing and why",
+      "Running a discovery call (role-play)",
+      "Mapping today's incident triage workflow",
+      "Turning pain into a measurable success metric",
+      "Stakeholder map: who approves, who blocks, who uses",
     ],
-    output: "Customer brief, workflow map, and success measure",
+    lab: "Run discovery on the brief using a real-style customer transcript",
+    output: "Customer brief v2, workflow map, success metric, stakeholder map",
   },
   {
     module: 2,
     title: "Scoping the first release",
-    duration: "~3 h",
+    duration: "~2.5 h",
     lessons: [
-      "Data and system discovery",
-      "Architecture choices and risks",
-      "What is in and out of scope for v1",
+      "Data and system discovery: what exists, who owns it, access rules",
+      "Is AI the right tool? Rules, search, LLM, or agent",
+      "Architecture options and trade-offs for v1",
+      "Risk list: data, security, adoption, model failure",
+      "In scope, out of scope, and a one-page scope doc",
+      "Getting customer sign-off on success criteria",
+      "Planning a two-week first release",
     ],
-    output: "Technical plan, risk list, and system diagram",
+    lab: "Write the scope doc and architecture for the triage assistant",
+    output: "Scope doc, risk list, architecture diagram, two-week plan",
   },
   {
     module: 3,
-    title: "Building the foundation on messy inputs",
+    title: "Full-stack foundation on messy inputs",
     duration: "~4 h",
     lessons: [
-      "Python, APIs, and a simple UI",
-      "Working with incomplete fixtures",
-      "Handling a flaky sample API",
+      "Project setup: repo, config, and secrets kept out of code",
+      "Using Claude Code and Cursor safely: plan, review every diff, test first",
+      "FastAPI backend: endpoints, validation, errors, health check",
+      "Loading messy ticket and log data with SQL",
+      "Calling a flaky API: timeouts, retries with backoff, idempotency",
+      "A small React / Next.js front end for the triage queue",
+      "Logging and tests from day one",
     ],
-    output: "Working application skeleton on messy inputs",
+    lab: "Build the app skeleton against messy data and a flaky mock API",
+    output: "Running full-stack skeleton with tests",
   },
   {
     module: 4,
-    title: "The LLM workflow",
+    title: "LLM workflow and RAG",
     duration: "~4 h",
     lessons: [
-      "Prompting for incident triage",
-      "Retrieval, tools, or a light agent path",
-      "Keeping the customer outcome ahead of framework hopping",
+      "Choosing a model: quality, cost, latency, data rules",
+      "Prompting for triage with structured JSON output",
+      "Embeddings and vector search over runbooks and past incidents",
+      "Chunking and metadata that actually help retrieval",
+      "Hybrid search and re-ranking when vector search fails",
+      "Context engineering: what goes into the prompt and what stays out",
+      "Citations and \"I don't know\" answers to cut hallucination",
+      "Wiring the LLM into the app end to end",
     ],
+    lab: "Triage suggestion with severity, owner team, and cited runbook steps",
     output: "End-to-end AI prototype for the case",
   },
   {
     module: 5,
-    title: "Enterprise integration and security",
+    title: "Agents, tools, and MCP",
     duration: "~4 h",
     lessons: [
-      "Authentication, permissions, and audit trail",
-      "PII handling and prompt injection risks",
-      "Drafting the security and compliance checklist",
+      "When an agent helps and when a fixed workflow is safer",
+      "Tool calling from scratch with the plain SDK",
+      "Building an MCP server for the ticketing and log tools",
+      "Using the MCP server from an agent client",
+      "LangGraph workflow: states, branches, retries",
+      "Guardrails: read vs write tools, human approval before any change",
+      "Limits: max steps, timeouts, spend caps, kill switch",
+      "Debugging agent failures from traces",
     ],
-    output: "Integrated build + security checklist",
+    lab: "Agent that reads logs, drafts a triage, and updates the ticket only after approval",
+    output: "MCP server and a guarded triage agent",
   },
   {
     module: 6,
-    title: "Evaluation, cost, and latency",
+    title: "Enterprise integration and security",
     duration: "~4 h",
     lessons: [
-      "Building a representative test set",
-      "Quality measures, failure cases, human review",
-      "Model choice, tokens, caching, and when not to call an LLM",
+      "OAuth2 and JWT: users, tokens, and calling APIs on their behalf",
+      "Permissions: the assistant only sees what the user may see",
+      "Webhooks from a ticketing system (Jira / ServiceNow style)",
+      "Writing back to a ticket or CRM safely",
+      "Queue-based background jobs for slow work",
+      "Audit trail: who asked, what the model saw, what changed",
+      "PII masking before data reaches the model",
+      "Prompt injection through tickets and documents: attacks and defences",
+      "Regulated customers: HIPAA, India DPDP, BFSI, VPC and on-prem",
+      "Completing the security and compliance checklist",
     ],
-    output: "Evaluation report + cost and latency sheet",
+    lab: "Connect the assistant to mock SSO, ticketing and CRM services",
+    output: "Integrated build and a security and compliance checklist",
   },
   {
     module: 7,
-    title: "Production readiness",
-    duration: "~3 h",
+    title: "Evaluation, cost, and latency",
+    duration: "~4 h",
     lessons: [
-      "Deployment plan and observability",
-      "Fallback and incident handling",
-      "Kubernetes and cloud as supporting topics",
+      "Building a representative test set from real tickets",
+      "Measures the customer cares about vs model metrics",
+      "Error analysis: reading and grouping failures",
+      "LLM-as-judge, checked against human labels",
+      "Retrieval evals and agent tool-call evals",
+      "Regression evals in CI so quality never breaks silently",
+      "Cost per request: tokens, caching, smaller models",
+      "Latency budget and when not to call an LLM",
+      "Launch criteria and human review workflow",
     ],
-    output: "Deployable release plan with monitoring notes",
+    lab: "Evaluate the assistant and cut cost without losing quality",
+    output: "Evaluation report, cost and latency sheet, launch criteria",
   },
   {
     module: 8,
+    title: "Production readiness",
+    duration: "~3.5 h",
+    lessons: [
+      "A clean Docker image: no secrets, small, non-root",
+      "CI/CD pipeline: tests, evals, build, deploy",
+      "Deploying to one cloud with managed secrets",
+      "Tracing and dashboards for LLM apps",
+      "Fallbacks for model outages, bad output, and slow APIs",
+      "Rollback and versioning of prompts and models",
+      "Incident handling and the on-call runbook",
+      "Where Kubernetes fits (short overview)",
+    ],
+    lab: "Ship the assistant to the cloud with monitoring and a rollback path",
+    output: "Deployed release, monitoring, and rollback plan",
+  },
+  {
+    module: 9,
     title: "Demo, review, and handover",
     duration: "~3 h",
     lessons: [
-      "Running a customer demo",
-      "Surviving a stakeholder and security review",
-      "Handover pack and a reusable delivery playbook",
+      "Running a customer demo that shows the outcome, not the tech",
+      "Presenting impact against the success metric",
+      "Surviving the security review (role-play)",
+      "Handling stakeholder pushback and scope creep",
+      "Training the customer team and driving adoption",
+      "Handover pack and runbook",
+      "Reusable playbook and feeding lessons back to product",
     ],
+    lab: "Record your own demo and run the handover",
     output: "Final demo, runbook, playbook, and review notes",
   },
+  {
+    module: 10,
+    title: "FDE interview preparation",
+    duration: "~3 h",
+    lessons: [
+      "How FDE hiring works at AI labs, Palantir-style companies, and startups",
+      "Case interview: solving a vague customer problem out loud",
+      "AI system design for FDE roles",
+      "Timed take-home: a new brief built and presented in four hours",
+      "Customer role-play interview",
+      "Turning this project into resume bullets and interview stories",
+      "Portfolio: GitHub, demo video, and write-up",
+      "Top FDE interview questions with model answers",
+    ],
+    lab: "Complete a timed take-home on a fresh customer brief",
+    output: "Resume bullets, portfolio page, practice take-home",
+  },
+] as const;
+
+/**
+ * Skills that show up again and again in FDE job posts (OpenAI, Anthropic, Palantir, Scale,
+ * Decagon, Mistral, Salesforce, Google and Indian AI startups; 20 posts reviewed Dec 2026),
+ * and the module that covers each one.
+ */
+export const FDE_JOB_SKILLS = [
+  { skill: "Customer discovery, scoping, and stakeholder communication", modules: "1, 2, 9" },
+  { skill: "Production Python and full-stack apps (FastAPI, React)", modules: "3" },
+  { skill: "LLM apps: prompting, RAG, embeddings, structured outputs", modules: "4" },
+  { skill: "Agents, tool calling, and MCP servers", modules: "5" },
+  { skill: "Enterprise integrations: OAuth2, webhooks, ticketing and CRM", modules: "6" },
+  { skill: "Security, PII, prompt injection, regulated deployments", modules: "6" },
+  { skill: "Evaluations, error analysis, and launch criteria", modules: "7" },
+  { skill: "Cost, latency, and reliability trade-offs", modules: "7, 8" },
+  { skill: "Cloud deploy, CI/CD, tracing, and rollback", modules: "8" },
+  { skill: "Demos, adoption, handover, and reusable playbooks", modules: "9" },
+  { skill: "AI coding tools used with review (Claude Code, Cursor)", modules: "3" },
+  { skill: "FDE interviews: case, system design, take-home", modules: "10" },
 ] as const;
 
 export const FDE_CAPS = [
@@ -252,13 +353,15 @@ export const FDE_CAPS = [
 
 export const FDE_FINAL_REQUIREMENTS = [
   "Working demo of the incident triage use case",
+  "MCP server and a guarded triage agent",
   "Architecture diagram and delivery notes",
   "Evaluation evidence (test set and quality notes)",
   "Security and compliance checklist",
   "Cost and latency tradeoff sheet",
-  "Deployment and monitoring plan",
+  "Deployed release with CI/CD, monitoring, and rollback",
   "Handover runbook for the customer",
   "Reusable delivery playbook for the next engagement",
+  "Resume bullets and a practice FDE take-home",
 ] as const;
 
 export const FDE_TEACHING = [
@@ -285,7 +388,7 @@ export const FDE_INSTRUCTOR_POINTS = [
 export const FDE_COMPARE = [
   {
     title: "Vs random YouTube agent tutorials",
-    body: "Tutorials show tools. This course covers discovery, evals, security, cost, handover, and a playbook on one continuous case.",
+    body: "Tutorials show tools. This course covers discovery, agents and MCP, integrations, evals, security, cost, deployment, handover, and FDE interviews on one continuous case.",
   },
   {
     title: "Vs the AI Automation course",
@@ -318,7 +421,7 @@ export const FDE_FAQS = [
   },
   {
     q: "What if I get stuck?",
-    a: "Message on WhatsApp after enrollment. You get help on the labs and project while you are building.",
+    a: "Ask in the course WhatsApp group. Rajinikanth answers questions on the labs and the project there. The course itself is recorded; there are no scheduled live classes.",
   },
   {
     q: "What if the course is not for me?",
@@ -333,12 +436,32 @@ export const FDE_FAQS = [
     a: "No. Many FDE postings still ask for substantial engineering experience plus customer-facing delivery. This course is project training for engineers who already code. Use the portfolio demo, evals, and playbook in interviews. Do not treat a certificate alone as a job guarantee.",
   },
   {
+    q: "Does the syllabus match what FDE jobs ask for?",
+    a: "The syllabus covers the work an FDE portfolio should demonstrate: customer discovery, full-stack Python, RAG, agents and MCP, enterprise integrations, evaluation, security, cost, cloud deployment, and handover.",
+  },
+  {
+    q: "Does it cover AI agents and MCP?",
+    a: "Yes. Module 5 builds tool calling from scratch, an MCP server for the ticketing and log tools, a LangGraph workflow, and guardrails such as human approval before any change, step limits, timeouts, and a kill switch.",
+  },
+  {
+    q: "Is there FDE interview preparation?",
+    a: "Yes. Module 10 covers how FDE hiring works, case interviews, AI system design for FDE roles, a timed take-home on a fresh brief, a customer role-play, and turning the course project into resume bullets and interview stories.",
+  },
+  {
+    q: "Why is the price ₹12,999 / $299?",
+    a: "It is a recorded course, so it is priced for many engineers to afford, not like a live six-month program. You still get the full ten-module project, the templates, lifetime access, free updates, and answers from Rajinikanth in the course WhatsApp group.",
+  },
+  {
+    q: "Can I buy from outside India?",
+    a: "Yes. The international price is $299, one-time. The course is in English and fully online, so you can start from any country.",
+  },
+  {
     q: "What are the prerequisites?",
-    a: "Python and API basics. You should be comfortable writing and debugging code. We do not teach programming from zero.",
+    a: "Python and API basics. You should be comfortable writing and debugging code. We do not teach programming from zero. React and cloud are taught as far as the project needs.",
   },
   {
     q: "What do I get at the end?",
-    a: "A complete project package: working demo, architecture, evaluation evidence, security checklist, cost sheet, deployment plan, handover runbook, and reusable playbook.",
+    a: "A complete project package: working demo, architecture, MCP server and guarded agent, evaluation evidence, security checklist, cost sheet, deployed release with monitoring, handover runbook, reusable playbook, and interview-ready resume bullets.",
   },
   {
     q: "Who teaches the course?",
@@ -356,16 +479,9 @@ export const FDE_RELATED_LINKS = [
   { href: "/enroll/", label: "All enroll options" },
 ] as const;
 
-export const FDE_SEO_BLOCK = {
-  heading: "FDE course in India: what you are buying",
-  paragraphs: [
-    "If you searched for an FDE course, Forward Deployed Engineering course, or Forward Deployed AI Engineer training in India, this page is the recorded, self-paced course from Rajinikanth Vadla.",
-    "You work one incomplete customer brief for an enterprise incident triage assistant across eight modules, from discovery through production readiness, including security and cost tradeoffs, a stakeholder review, and a reusable delivery playbook. Start any day, keep lifetime access, and get updates free.",
-    "Prerequisite is Python and API basics. For the free FDE career map, see the Forward Deployed Engineer roadmap. For a longer MLOps through FDE path, see the masterclass.",
-  ],
-} as const;
-
 const SITE_URL = "https://rajinikanthvadla.com";
+/** Numeric USD price for schema, read from the display string so there is one source of truth. */
+const FDE_PRICE_USD = Number(String(FDE_COURSE.priceUsdDisplay ?? "").replace(/[^0-9.]/g, "")) || null;
 
 export const FDE_SCHEMA = {
   "@context": "https://schema.org",
@@ -379,7 +495,7 @@ export const FDE_SCHEMA = {
     "FDE Training India",
   ],
   description:
-    "Recorded, self-paced Forward Deployed AI Engineering course by Rajinikanth Vadla. Eight modules from customer discovery to production on an incident triage case, with labs, evals, security, cost, and a reusable playbook. Lifetime access.",
+    "Recorded, self-paced Forward Deployed AI Engineering course by Rajinikanth Vadla. Ten modules from customer discovery to production on an incident triage case: full-stack build, RAG, agents and MCP, enterprise integration, evals, security, cost, cloud deployment, handover, and FDE interview prep. Lifetime access.",
   url: `${SITE_URL}${FDE_COURSE.path}`,
   image: `${SITE_URL}/assets/og-image.jpg`,
   courseMode: "online",
@@ -393,6 +509,12 @@ export const FDE_SCHEMA = {
     "Incident triage AI",
     "RAG",
     "AI agents",
+    "Model Context Protocol (MCP)",
+    "LangGraph",
+    "FastAPI",
+    "CI/CD for LLM applications",
+    "LLM observability",
+    "FDE interview preparation",
     "LLM evaluation",
     "Enterprise integration",
     "AI security checklist",
@@ -401,28 +523,41 @@ export const FDE_SCHEMA = {
     "AI handover and runbooks",
     "Reusable delivery playbooks",
   ],
-  provider: {
-    "@type": "Organization",
-    name: "Rajinikanth Vadla Training",
-    url: `${SITE_URL}/`,
-    sameAs: [
-      "https://www.youtube.com/@IamRajinikanthvadla",
-      "https://www.linkedin.com/in/rajinikanth-vadla-4221281a4/",
-    ],
-  },
-  instructor: { "@type": "Person", name: "Rajinikanth Vadla", url: `${SITE_URL}/` },
+  provider: { "@id": `${SITE_URL}/#organization` },
+  instructor: { "@id": `${SITE_URL}/#person` },
   // Add courseWorkload (e.g. "PT28H") once the final video hours are known.
-  hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    name: "Recorded, self-paced (start any day)",
+    courseMode: "online",
+    instructor: { "@id": `${SITE_URL}/#person` },
+  },
   ...(FDE_COURSE.priceInr
     ? {
-        offers: {
-          "@type": "Offer",
-          category: "Paid",
-          price: String(FDE_COURSE.priceInr),
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-          url: `${SITE_URL}${FDE_COURSE.path}`,
-        },
+        offers: [
+          {
+            "@type": "Offer",
+            category: "Paid",
+            price: String(FDE_COURSE.priceInr),
+            priceCurrency: "INR",
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}${FDE_COURSE.path}`,
+            description: "India price, one-time, lifetime access.",
+          },
+          ...(FDE_PRICE_USD
+            ? [
+                {
+                  "@type": "Offer",
+                  category: "Paid",
+                  price: String(FDE_PRICE_USD),
+                  priceCurrency: "USD",
+                  availability: "https://schema.org/InStock",
+                  url: `${SITE_URL}${FDE_COURSE.path}`,
+                  description: "International price, one-time, lifetime access.",
+                },
+              ]
+            : []),
+        ],
       }
     : {}),
 };
@@ -432,10 +567,11 @@ export const FDE_WEBPAGE_SCHEMA = {
   "@type": "WebPage",
   "@id": `${SITE_URL}${FDE_COURSE.path}#webpage`,
   url: `${SITE_URL}${FDE_COURSE.path}`,
-  name: "Forward Deployed AI Engineering Course (FDE) | Rajinikanth Vadla",
+  name: "Forward Deployed Engineer (FDE) Course | Rajinikanth Vadla",
   description:
-    "Recorded, self-paced FDE course by Rajinikanth Vadla. Eight modules from customer problem to production, hands-on labs, lifetime access.",
-  isPartOf: { "@type": "WebSite", name: "Rajinikanth Vadla", url: `${SITE_URL}/` },
+    "Recorded, self-paced Forward Deployed Engineer (FDE) course by Rajinikanth Vadla. Ten modules from customer problem to production, agents and MCP, evals, deployment, and FDE interview prep. ₹12,999 / $299.",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  author: { "@id": `${SITE_URL}/#person` },
   about: { "@id": `${SITE_URL}${FDE_COURSE.path}#course` },
   primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/assets/og-image.jpg` },
   inLanguage: "en",

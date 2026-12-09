@@ -59,10 +59,10 @@ export default function EnrollPage() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="panel p-6 border-l-4 border-l-orange-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wide text-orange-600">New cohort</span>
+              <span className="text-[11px] font-bold uppercase tracking-wide text-orange-600">Recorded course</span>
               <h2 className="font-display font-bold text-xl text-slate-900 mt-1">Forward Deployed AI Engineering</h2>
               <p className="text-sm text-slate-600 mt-1">
-                Starts 7 Dec 2026, 7:00-8:30 AM IST (Mon/Wed/Fri). Early bird ₹32,000 · regular ₹36,999.
+                Recorded and self-paced. Start any day. ₹12,999 / $299 one-time, lifetime access.
               </p>
             </div>
             <Link
@@ -171,7 +171,7 @@ export default function EnrollPage() {
               },
               {
                 q: "When does the live cohort start?",
-                a: "The next live cohort starts in January 2027. The India fee is ₹50,000. Message WhatsApp for the payment link.",
+                a: "The next live cohort starts in January 2027. The India fee is ₹50,000. Use the Live Cohort payment button above to pay through Razorpay.",
               },
               {
                 q: "Do I get a certificate?",

@@ -11,6 +11,7 @@ import {
   FDE_FAQS,
   FDE_FOR_YOU,
   FDE_INSTRUCTOR_POINTS,
+  FDE_JOB_SKILLS,
   FDE_NOT_FOR,
   FDE_SCHEMA,
   FDE_WEBPAGE_SCHEMA,
@@ -19,26 +20,33 @@ import {
 
 const PAGE_URL = `${SITE.url}${FDE_COURSE.path}`;
 const BUY_HREF = FDE_COURSE.checkoutUrl || LINKS.whatsappFde;
-const BUY_LABEL = "Buy Course";
+const BUY_LABEL = FDE_COURSE.checkoutUrl ? "Buy course" : "Enroll on WhatsApp";
+const SEO_TITLE = "Forward Deployed Engineer (FDE) Course | Rajinikanth Vadla";
+const SEO_DESCRIPTION = "Self-paced Forward Deployed Engineer training. Build and deploy an agentic AI incident triage assistant with RAG and MCP in 10 hands-on labs.";
 
 const COURSE_INCLUDES = [
-  { label: "8 recorded modules with labs", icon: "play" },
-  { label: "Portfolio demo and playbook", icon: "folder" },
+  { label: "10 recorded modules, 10 hands-on labs", icon: "play" },
+  { label: "Agents and MCP, evals, cloud deploy", icon: "folder" },
+  { label: "FDE interview prep module", icon: "doc" },
   { label: "Brief, security, cost, runbook templates", icon: "doc" },
   { label: "Lifetime access and free updates", icon: "infinity" },
-  { label: "WhatsApp doubt support while you build", icon: "chat" },
+  { label: "Ask Rajinikanth in the course WhatsApp group", icon: "chat" },
   { label: "Self-paced. Start any day", icon: "clock" },
 ] as const;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "FDE Course India | Forward Deployed AI Engineering (Self-Paced) | Rajinikanth Vadla",
+    absolute: SEO_TITLE,
   },
-  description:
-    "Recorded, self-paced Forward Deployed AI Engineering course by Rajinikanth Vadla. Eight modules from customer problem to production, hands-on labs, lifetime access, free updates.",
+  description: SEO_DESCRIPTION,
   keywords: [
     "FDE course",
     "FDE course India",
+    "FDE course online",
+    "Forward Deployed Engineer training",
+    "Forward Deployed Engineer interview preparation",
+    "how to become a Forward Deployed Engineer",
+    "MCP agents course",
     "Forward Deployed Engineering course",
     "Forward Deployed Engineer course",
     "Forward Deployed AI Engineering",
@@ -51,9 +59,8 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   openGraph: {
-    title: "FDE Course | Forward Deployed AI Engineering, self-paced",
-    description:
-      "Recorded FDE course with Rajinikanth Vadla. Discovery to production on one incident triage case. Labs, evals, security, cost sheet, and playbook. Lifetime access.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     url: PAGE_URL,
     type: "website",
     siteName: SITE.name,
@@ -61,8 +68,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FDE Course | Forward Deployed AI Engineering, self-paced",
-    description: "Recorded FDE course. Start any day. Labs, portfolio demo, and playbook. Rajinikanth Vadla.",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
   },
 };
 
@@ -184,11 +191,8 @@ function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingC
             />
             <div className="absolute inset-0 bg-slate-950/35" />
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-slate-900 text-xl font-bold shadow-md">
-                ▶
-              </span>
-              <p className="mt-3 text-sm font-semibold text-white">Preview this course</p>
-              <p className="text-xs text-slate-200 mt-1">8 modules · labs · lifetime access</p>
+              <p className="text-base font-bold text-white">Forward Deployed AI Engineering</p>
+              <p className="text-[13px] text-slate-200 mt-1">10 modules · 10 labs · lifetime access</p>
             </div>
           </>
         )}
@@ -198,25 +202,20 @@ function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingC
         <p className="font-sans font-bold text-slate-900 leading-none">
           <Price />
         </p>
-        <p className="text-[12px] text-slate-500 mt-2">{FDE_COURSE.priceNote}</p>
+        <p className="text-[13px] text-slate-500 mt-2">{FDE_COURSE.priceNote}</p>
         {ratingAvg !== null ? (
           <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-600">
             <Stars rating={ratingAvg} />
             <span className="font-bold text-amber-700">{ratingAvg.toFixed(1)}</span>
             <span className="text-slate-400">({ratingCount} ratings)</span>
           </p>
-        ) : (
-          <p className="mt-2 text-[13px] text-slate-600">
-            <span className="font-semibold text-slate-800">{FDE_COURSE.studentsEnrolledLabel}</span>
-            {" "}enrolled · early bird
-          </p>
-        )}
+        ) : null}
 
         <BuyButton
           className="mt-4 block w-full text-center px-4 py-3.5 rounded-lg text-[15px] font-bold bg-orange-500 text-white hover:bg-orange-600"
           track="FDE course: sticky enroll"
         />
-        <p className="mt-2 text-center text-[11px] text-slate-500">
+        <p className="mt-2 text-center text-[12px] text-slate-500">
           Full lifetime access ·{" "}
           <Link href="/refund-policy/" className="underline hover:text-slate-700">
             Refund policy
@@ -246,7 +245,9 @@ function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingC
 }
 
 export default async function FdeCoursePage() {
-  const reviews = await fetchApprovedTestimonials().catch(() => []);
+  const reviews = (await fetchApprovedTestimonials().catch(() => [])).filter(({ course }) =>
+    /\bfde\b|forward deployed/i.test(course),
+  );
   const ratingCount = reviews.length;
   const ratingAvg =
     ratingCount >= 3
@@ -273,7 +274,7 @@ export default async function FdeCoursePage() {
             aria-hidden
           />
           <div className="relative">
-            <nav className="text-[12px] text-slate-400 mb-4 flex flex-wrap gap-1.5" aria-label="Breadcrumb">
+            <nav className="text-[13px] text-slate-400 mb-4 flex flex-wrap gap-1.5" aria-label="Breadcrumb">
               <Link href="/courses/" className="hover:text-white">
                 Courses
               </Link>
@@ -303,14 +304,10 @@ export default async function FdeCoursePage() {
                   </span>
                 </>
               ) : (
-                <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide bg-orange-500 text-white">
+                <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide bg-orange-500 text-white">
                   New
                 </span>
               )}
-              <span>
-                <span className="font-semibold text-white">{FDE_COURSE.studentsEnrolled.toLocaleString("en-IN")}</span>
-                <span className="text-slate-300"> students</span>
-              </span>
             </div>
 
             <p className="text-[13px] text-slate-300 mb-2">
@@ -319,7 +316,7 @@ export default async function FdeCoursePage() {
                 {FDE_COURSE.instructorName}
               </a>
             </p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-400">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-400">
               <span>Last updated {FDE_COURSE.lastUpdatedLabel}</span>
               <span className="text-slate-600" aria-hidden>
                 ·
@@ -346,7 +343,7 @@ export default async function FdeCoursePage() {
 
         {/* Body */}
         <div className="min-w-0 pb-12 md:pb-16">
-          <div className="lg:hidden mb-8 -mt-2">
+          <div className="lg:hidden mb-8 -mt-2 mx-auto w-full max-w-md">
             <BuyCard ratingAvg={ratingAvg} ratingCount={ratingCount} />
           </div>
 
@@ -356,7 +353,7 @@ export default async function FdeCoursePage() {
                 <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">What you&apos;ll learn</h2>
                 <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
                   {FDE_WHAT_IS.points.map((point) => (
-                    <li key={point} className="flex gap-2.5 text-[14px] text-slate-800 leading-snug">
+                    <li key={point} className="flex gap-2.5 text-[16px] text-slate-800 leading-[1.5]">
                       <span className="text-slate-900 font-bold shrink-0" aria-hidden>
                         ✓
                       </span>
@@ -367,10 +364,53 @@ export default async function FdeCoursePage() {
               </div>
             </section>
 
+            <section aria-labelledby="fde-job-skills">
+              <h2 id="fde-job-skills" className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">
+                Built from real FDE job posts
+              </h2>
+              <p className="text-[15px] text-slate-600 leading-[1.6] mb-4">
+                We reviewed 20 Forward Deployed Engineer job posts from OpenAI, Anthropic, Palantir, Scale, Decagon,
+                Mistral, Salesforce, Google, and Indian AI startups (December 2026). These are the skills they repeat
+                most, and where this course teaches each one.
+              </p>
+              <div className="border border-slate-300 overflow-hidden">
+                <table className="w-full text-left border-collapse">
+                  <thead className="bg-slate-50">
+                    <tr>
+                      <th scope="col" className="px-4 py-2.5 text-[13px] font-bold text-slate-700 border-b border-slate-300">
+                        Skill employers ask for
+                      </th>
+                      <th scope="col" className="px-4 py-2.5 text-[13px] font-bold text-slate-700 border-b border-slate-300 w-28 text-right">
+                        Module
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {FDE_JOB_SKILLS.map((row) => (
+                      <tr key={row.skill} className="border-b border-slate-100 last:border-b-0">
+                        <td className="px-4 py-2.5 text-[15px] text-slate-800 leading-[1.5]">
+                          <span className="text-slate-900 font-bold mr-2" aria-hidden>
+                            ✓
+                          </span>
+                          {row.skill}
+                        </td>
+                        <td className="px-4 py-2.5 text-[14px] font-semibold text-slate-700 text-right whitespace-nowrap">
+                          {row.modules}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[13px] text-slate-500 mt-2">
+                Company names describe the job posts reviewed. This course is not affiliated with or endorsed by them.
+              </p>
+            </section>
+
             <section id="curriculum" className="scroll-mt-24">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course content</h2>
               <p className="text-[13px] text-slate-600 mb-3">
-                Each module ends with a ship artifact for your portfolio pack.
+                Ten modules on one customer case. Every module has a hands-on lab and ends with something you ship.
               </p>
               <FdeSyllabusBoard />
             </section>
@@ -378,29 +418,29 @@ export default async function FdeCoursePage() {
             <section>
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Requirements</h2>
               <ul className="space-y-2 mb-6">
-                <li className="flex gap-2 text-[14px] text-slate-800">
+                <li className="flex gap-2 text-[16px] text-slate-800">
                   <span className="text-slate-400 shrink-0">•</span>
                   {FDE_COURSE.prerequisite}
                 </li>
                 {FDE_NOT_FOR.map((line) => (
-                  <li key={line} className="flex gap-2 text-[14px] text-slate-700">
+                  <li key={line} className="flex gap-2 text-[16px] text-slate-700">
                     <span className="text-slate-400 shrink-0">•</span>
                     Not for: {line.charAt(0).toLowerCase() + line.slice(1)}
                   </li>
                 ))}
               </ul>
 
-              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Description</h2>
-              <p className="text-[14px] text-slate-700 leading-relaxed mb-3">{FDE_COURSE.heroSub}</p>
-              <p className="text-[14px] text-slate-700 leading-relaxed mb-3">
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Build an agentic AI incident triage assistant</h2>
+              <p className="text-[16px] text-slate-700 leading-[1.6] mb-3">{FDE_COURSE.heroSub}</p>
+              <p className="text-[16px] text-slate-700 leading-[1.6] mb-3">
                 <span className="font-semibold text-slate-900">{FDE_COURSE.caseStudyTitle}.</span> {FDE_COURSE.caseStudy}
               </p>
-              <p className="text-[14px] text-slate-600 leading-relaxed mb-5">{FDE_COURSE.positioning}</p>
+              <p className="text-[16px] text-slate-600 leading-[1.6] mb-5">{FDE_COURSE.positioning}</p>
 
               <h3 className="font-sans text-base font-bold text-slate-900 mb-2">Who this course is for:</h3>
               <ul className="space-y-2">
                 {FDE_FOR_YOU.map((item) => (
-                  <li key={item.role} className="flex gap-2 text-[14px] text-slate-800">
+                  <li key={item.role} className="flex gap-2 text-[16px] text-slate-800">
                     <span className="text-slate-400 shrink-0">•</span>
                     <span>
                       <span className="font-semibold">{item.role}</span>
@@ -415,6 +455,12 @@ export default async function FdeCoursePage() {
                 <Link href="/python-course/" className="text-blue-700 font-semibold hover:underline">
                   Free Python course with in-browser compiler
                 </Link>
+              </p>
+              <p className="mt-2 text-sm text-slate-600">
+                Explore the skills and projects employers look for in the{" "}
+                <Link href="/roadmap/fde-engineer/" className="font-semibold text-blue-700 underline underline-offset-4">
+                  Forward Deployed Engineer roadmap
+                </Link>.
               </p>
             </section>
 
@@ -439,19 +485,15 @@ export default async function FdeCoursePage() {
                   </p>
                   <dl className="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-slate-700 mb-3">
                     <div>
-                      <dt className="inline font-bold text-slate-900">{YEARS_EXPERIENCE}+ </dt>
+                      <dt className="inline font-bold text-slate-900">{YEARS_EXPERIENCE.trim().replace(/\++$/, "")}+ </dt>
                       <dd className="inline">years experience</dd>
                     </div>
                     <div>
                       <dt className="inline font-bold text-slate-900">500+ </dt>
                       <dd className="inline">engineers trained</dd>
                     </div>
-                    <div>
-                      <dt className="inline font-bold text-slate-900">{FDE_COURSE.studentsEnrolled} </dt>
-                      <dd className="inline">in this course</dd>
-                    </div>
                   </dl>
-                  <p className="text-[14px] text-slate-700 leading-relaxed mb-3">
+                  <p className="text-[16px] text-slate-700 leading-[1.6] mb-3">
                     Every lesson and lab in this course is recorded and built by him. Focus is production delivery:
                     evals, security, cost, and handover, not tool tours.
                   </p>
@@ -493,14 +535,14 @@ export default async function FdeCoursePage() {
                         </span>
                         <div>
                           <figcaption className="text-[14px] font-bold text-slate-900">{t.name}</figcaption>
-                          <p className="text-[12px] text-slate-500">
+                          <p className="text-[13px] text-slate-500">
                             {t.roleTitle}
                             {t.city ? ` · ${t.city}` : ""}
                           </p>
                         </div>
                       </div>
                       <Stars rating={t.rating || 5} />
-                      <blockquote className="mt-2 text-[14px] text-slate-700 leading-relaxed">{t.quote}</blockquote>
+                      <blockquote className="mt-2 text-[16px] text-slate-700 leading-[1.6]">{t.quote}</blockquote>
                     </figure>
                   ))}
                 </div>
@@ -512,13 +554,13 @@ export default async function FdeCoursePage() {
               <div className="divide-y divide-slate-200 border border-slate-200">
                 {FDE_FAQS.map((f) => (
                   <details key={f.q} className="group px-4 py-3.5">
-                    <summary className="font-semibold text-slate-900 cursor-pointer list-none flex justify-between gap-4 text-[14px]">
+                    <summary className="font-semibold text-slate-900 cursor-pointer list-none flex justify-between gap-4 text-[16px]">
                       {f.q}
                       <span className="text-slate-400 group-open:rotate-45 transition-transform shrink-0 text-lg leading-none">
                         +
                       </span>
                     </summary>
-                    <p className="text-[14px] text-slate-600 leading-relaxed mt-2.5 pr-6">{f.a}</p>
+                    <p className="text-[16px] text-slate-600 leading-[1.6] mt-2.5 pr-6">{f.a}</p>
                   </details>
                 ))}
               </div>
@@ -538,18 +580,18 @@ export default async function FdeCoursePage() {
         </div>
       </div>
 
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white p-3 safe-pb flex items-center gap-3">
+      <div data-sticky-cta="md" className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white p-3 safe-pb flex items-center gap-3">
         <div className="min-w-0">
           <p className="font-bold text-slate-900 text-sm leading-none">
             <Price />
           </p>
-          <p className="text-[11px] text-slate-500 mt-1 truncate">{FDE_COURSE.studentsEnrolledLabel} enrolled</p>
+          <p className="text-[12px] text-slate-500 mt-1 truncate">Self-paced · Lifetime access</p>
         </div>
         <BuyButton
           className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-orange-500 text-white"
           track="FDE course: mobile sticky enroll"
         >
-          Buy Course
+          {BUY_LABEL}
         </BuyButton>
       </div>
     </div>

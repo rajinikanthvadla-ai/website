@@ -12,7 +12,7 @@ import ActivityToast from "./ActivityToast";
 import RegionStrip from "./RegionStrip";
 import CareerCallPopup from "./CareerCallPopup";
 import Footer from "./Footer";
-import type { ActivityItem, ActivityStats } from "@/lib/cms";
+import type { ActivityStats } from "@/lib/cms";
 
 /** Top-bar links: the main nav minus Home (the logo) and Enroll (the button). */
 const PRIMARY = SIDEBAR_NAV.filter((item) => item.href !== "/" && item.href !== "/enroll").map((item) =>
@@ -31,12 +31,10 @@ type Announcement = { text: string; href: string; endsAt: string | null } | null
 export default function AppShell({
   children,
   announcement = null,
-  activity = [],
   activityStats = null,
 }: {
   children: React.ReactNode;
   announcement?: Announcement;
-  activity?: ActivityItem[];
   activityStats?: ActivityStats | null;
 }) {
   const pathname = usePathname();
@@ -171,7 +169,7 @@ export default function AppShell({
       <ScrollReveal />
       <SiteAnalytics />
       <ClarityAnalytics />
-      <ActivityToast items={activity} stats={activityStats} />
+      <ActivityToast stats={activityStats} />
       <CareerCallPopup />
     </div>
   );

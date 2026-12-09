@@ -19,34 +19,21 @@ const AFTER_PAYMENT = [
   { step: "3", title: "Start learning", desc: "Your live seat is in the January 2027 cohort. Recordings buyers start the same day." },
 ];
 
-function PayButton({
-  plan,
-  zone,
-  primary,
-  accent,
-}: {
-  plan: CoursePlan;
-  zone: VisitorZone;
-  primary?: boolean;
-  accent?: boolean;
-}) {
+function PayButton({ plan, zone, primary }: { plan: CoursePlan; zone: VisitorZone; primary?: boolean }) {
   const price = plan.prices[zone];
   const payPage = COURSE_PAYMENT_PAGES[zone][plan.id];
-  const primaryClass = accent
-    ? "bg-orange-500 hover:bg-orange-600 text-white py-3.5 text-[15px] font-bold"
-    : "bg-blue-700 hover:bg-blue-800 text-white py-4 text-base font-semibold";
   return (
     <a
       href={payPage ?? whatsappPayLink(plan.name, price)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`block text-center rounded-lg transition-colors ${
+      className={`block text-center rounded-lg font-semibold transition-colors ${
         primary
-          ? primaryClass
-          : "border-2 border-slate-300 text-slate-800 hover:border-slate-500 py-3 text-sm font-semibold"
+          ? "bg-blue-700 hover:bg-blue-800 text-white py-4 text-base"
+          : "border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white py-3 text-sm"
       }`}
     >
-      {payPage ? `Pay ${price} securely` : "Request payment link on WhatsApp"}
+      {payPage ? `Pay ${price} securely →` : "Request payment link on WhatsApp"}
     </a>
   );
 }
@@ -102,7 +89,7 @@ export default function CoursePricing({ defaultZone, embedded = false }: Props =
             </li>
           ))}
         </ul>
-        <PayButton plan={live} zone={zone} primary accent={embedded} />
+        <PayButton plan={live} zone={zone} primary />
         <p className="mt-3 text-center text-[12px] md:text-xs text-slate-500">
           {COURSE_PAYMENT_PAGES[zone].live
             ? `Secure Razorpay checkout · ${payMethods}`

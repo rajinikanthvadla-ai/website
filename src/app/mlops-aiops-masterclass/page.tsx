@@ -340,7 +340,7 @@ export default async function MasterclassPage() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] gap-x-8 lg:gap-x-10">
-        <div className="relative bg-slate-900 text-white -mx-4 sm:-mx-6 lg:mx-0 lg:rounded-lg lg:mt-8 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="relative bg-slate-900 text-white -mx-4 sm:-mx-6 lg:mx-0 lg:mt-8 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <nav className="mb-4 text-sm text-blue-200" aria-label="Breadcrumb">
             <Link href="/courses/" className="hover:underline">All courses</Link>
           </nav>

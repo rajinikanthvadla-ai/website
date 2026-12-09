@@ -27,10 +27,9 @@ export const LIVE_COHORT = {
 /**
  * Razorpay payment pages per zone. `null` = no page yet: the button opens WhatsApp
  * asking for a payment link, so a sale is never blocked.
- * India live is null on purpose. LINKS.razorpayLiveCohort still charges the old ₹40,000.
  */
 export const COURSE_PAYMENT_PAGES: Record<MentorshipZoneId, Record<CoursePlan["id"], string | null>> = {
-  C: { live: null, recordings: LINKS.razorpayRecordings },
+  C: { live: LINKS.razorpayLiveCohort, recordings: LINKS.razorpayRecordings },
   A: { live: LINKS.razorpayCourseGlobal, recordings: LINKS.razorpayCourseGlobal },
 };
 

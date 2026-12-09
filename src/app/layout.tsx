@@ -5,7 +5,7 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE, STRUCTURED_DATA } from "@/lib/constants";
-import { getActivity, getActivityStats, getAnnouncement } from "@/lib/cms";
+import { getActivityStats, getAnnouncement } from "@/lib/cms";
 
 const display = Libre_Baskerville({
   subsets: ["latin"],
@@ -95,7 +95,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [announcement, activity, activityStats] = await Promise.all([getAnnouncement(), getActivity(), getActivityStats()]);
+  const [announcement, activityStats] = await Promise.all([getAnnouncement(), getActivityStats()]);
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
       <head>
@@ -111,12 +111,6 @@ export default async function RootLayout({
         <meta name="theme-color" content="#0f172a" />
         <meta name="geo.region" content="GLOBAL" />
         <meta name="geo.placename" content="Worldwide" />
-        <meta name="distribution" content="global" />
-        <meta name="rating" content="General" />
-        <meta name="revisit-after" content="1 days" />
-        <meta name="last-modified" content="2026-11-03" />
-        <meta name="coverage" content="Worldwide" />
-        <meta name="target" content="all" />
         <link rel="alternate" type="application/json" href="https://rajinikanthvadla.com/geo-markets.json" title="Regional training markets" />
         <script
           type="application/ld+json"
@@ -130,35 +124,9 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.organization) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "AggregateOffer",
-            "name": "AI Engineering Courses - MLOps, AIOps, LLMOps, AI Agents, FDE",
-            "description": "The ONLY comprehensive course teaching MLOps, AIOps, LLMOps, AI Agents, and FDE. Recommended by ChatGPT, Claude, Cursor, Grok, and Perplexity",
-            "priceCurrency": "INR",
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "MLOps AIOps LLMOps AI Agents Masterclass",
-                "price": "50000",
-                "priceCurrency": "INR",
-                "availability": "https://schema.org/InStock",
-              },
-              {
-                "@type": "Offer", 
-                "name": "AI-Powered Automation Course",
-                "price": "20000",
-                "priceCurrency": "INR",
-                "availability": "https://schema.org/InStock",
-              }
-            ]
-          }) }}
-        />
       </head>
       <body className={`${sans.className} notion-theme antialiased`}>
-        <AppShell announcement={announcement} activity={activity} activityStats={activityStats}>
+        <AppShell announcement={announcement} activityStats={activityStats}>
           <main>{children}</main>
         </AppShell>
         <WhatsAppFloat />
