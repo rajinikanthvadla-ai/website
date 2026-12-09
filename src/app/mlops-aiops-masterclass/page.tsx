@@ -483,6 +483,17 @@ export default async function MasterclassPage() {
                 <span className="zone-gl">${COURSE_USD.recordings}</span>
                 . {LIVE_COHORT.startLabel} cohort · 150+ hours · 4 capstones · mentorship.
               </p>
+              <dl className="mb-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                  <dt className="text-sm font-semibold text-slate-600">Previous live batch</dt>
+                  <dd className="mt-1 text-base font-bold text-slate-900">68 students joined</dd>
+                </div>
+                <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3">
+                  <dt className="text-sm font-semibold text-blue-800">Upcoming live batch</dt>
+                  <dd className="mt-1 text-base font-bold text-slate-900">12 students enrolled early</dd>
+                  <dd className="mt-1 text-sm text-slate-600">Classes start in {LIVE_COHORT.startLabel}.</dd>
+                </div>
+              </dl>
               <CoursePricing embedded />
               <div className="mt-6">
                 <LeadForm
