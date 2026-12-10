@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import {
   MLOPS_MASTERCLASS_SYLLABUS,
   MLOPS_PHASES,
@@ -198,13 +197,6 @@ export default function MasterclassPath() {
           })}
         </div>
       </div>
-
-      <p className="mt-6 text-center text-sm text-slate-600">
-        Same list with module jump links:{" "}
-        <Link href="/syllabus/#masterclass" className="font-semibold text-blue-700 hover:underline">
-          Open the full syllabus
-        </Link>
-      </p>
     </div>
   );
 }

@@ -17,7 +17,7 @@ const COURSES = [
     duration: MLOPS_MASTERCLASS_DURATION,
     price: <><CoursePrice plan="live" /> live · <CoursePrice plan="recordings" /> recordings</>,
     href: "/mlops-aiops-masterclass",
-                syllabusHref: "/syllabus/#masterclass",
+                syllabusHref: "/mlops-aiops-masterclass/#full-syllabus",
     whatsapp: LINKS.whatsappSyllabus,
     modules: MLOPS_MASTERCLASS_SYLLABUS.map((mod) => ({
       label: `Module ${mod.module}: ${mod.title}`,
@@ -31,7 +31,7 @@ const COURSES = [
     duration: AI_AUTOMATION_DURATION,
     price: AI_AUTOMATION_PRICE,
     href: "/courses/ai-automation",
-                syllabusHref: "/syllabus/#automation",
+                syllabusHref: "/courses/ai-automation/#curriculum",
     whatsapp: LINKS.whatsappAutomation,
     modules: AI_AUTOMATION_SYLLABUS_RICH.map((mod) => ({
       label: `Module ${mod.module}: ${mod.title}`,

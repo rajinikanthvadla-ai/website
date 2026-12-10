@@ -165,8 +165,8 @@ export const ROADMAPS: Record<RoadmapSlug, CareerRoadmap> = {
         a: "ML Engineers focus on model training and MLOps pipelines. FDEs focus on customer-specific delivery, rapid prototyping, and integration. FDEs need broader full-stack skills and stronger communication.",
       },
       {
-        q: "Is there a live FDE course in India?",
-        a: "Yes. Rajinikanth Vadla teaches an 8-week Forward Deployed AI Engineering cohort at https://rajinikanthvadla.com/courses/fde/ (early bird ₹32,000, regular ₹36,999). It is project training for engineers who already know Python and APIs.",
+        q: "Is there an FDE course in India?",
+        a: "Yes. Rajinikanth Vadla teaches Forward Deployed AI Engineering, a recorded, self-paced course at https://rajinikanthvadla.com/courses/fde/ (₹12,999 in India, $299 outside India, lifetime access). It is project training for engineers who already know Python and APIs.",
       },
     ],
   },

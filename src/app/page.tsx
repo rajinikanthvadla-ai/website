@@ -108,7 +108,7 @@ function HeroSection() {
             <Link href="/enroll/" className="notion-btn notion-btn--accent">
               Enroll — see local price
             </Link>
-            <Link href="/syllabus/" className="notion-btn notion-btn--ink">
+            <Link href="/mlops-aiops-masterclass/#full-syllabus" className="notion-btn notion-btn--ink">
               Full syllabus
             </Link>
           </div>
@@ -333,7 +333,7 @@ function SyllabusPreviewSection() {
           {modules.map((mod) => (
             <Link
               key={mod.module}
-              href={`/syllabus/#module-${mod.module}`}
+              href={`/mlops-aiops-masterclass/#module-${mod.module}`}
               className="lift bg-white border border-slate-200 rounded-lg p-4 hover:border-teal-600"
             >
               <p className="text-[10px] font-bold uppercase tracking-wide text-teal-700 mb-1">
@@ -344,7 +344,7 @@ function SyllabusPreviewSection() {
           ))}
         </div>
         <div className="text-center">
-          <Link href="/syllabus/" className="notion-btn notion-btn--ink">
+          <Link href="/mlops-aiops-masterclass/#full-syllabus" className="notion-btn notion-btn--ink">
             View complete syllabus
           </Link>
         </div>

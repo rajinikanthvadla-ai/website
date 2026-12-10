@@ -147,10 +147,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {isFdeArticle ? (
               <>
                 <h3 className="font-display text-xl md:text-2xl font-bold text-stone-900 mb-3">
-                  Ready for the live FDE cohort?
+                  Ready for the FDE course?
                 </h3>
                 <p className="text-stone-600 mb-6 text-sm md:text-base">
-                  Free demo Sun 6 Dec, 11 AM IST on Zoom. Classes from Mon 7 Dec, 7:00-8:30 AM IST. Early bird ₹32,000 till 6 Dec (first 8 seats).
+                  Recorded and self-paced. Start any day. ₹12,999 in India or $299 outside India, with lifetime access.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
                   <Link

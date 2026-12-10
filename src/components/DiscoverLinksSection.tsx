@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const LEARN_LINKS = [
   { href: "/enroll/", label: "Enroll & pricing" },
-  { href: "/courses/fde/", label: "Forward Deployed AI Engineering (early bird ₹32,000)" },
-  { href: "/syllabus/", label: "Full syllabus" },
+  { href: "/courses/fde/", label: "Forward Deployed AI Engineering (recorded, ₹12,999)" },
+  { href: "/mlops-aiops-masterclass/#full-syllabus", label: "Full syllabus" },
   { href: "/mlops-aiops-masterclass/", label: "MLOps · AIOps masterclass" },
   { href: "/courses/ai-automation/", label: "AI Automation course" },
   { href: "/mentorship/", label: "1:1 Mentorship" },
