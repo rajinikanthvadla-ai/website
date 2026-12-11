@@ -159,7 +159,16 @@ export type CmsBlogPost = {
 };
 
 export type ActivityItem = { id: string; first_name: string; city: string; action: string; happened_at: string };
-export type ActivityStats = { enquiries_7d: number; requests_30d: number; joined_30d: number };
+export type ActivityCounts = Partial<Record<"site" | "masterclass" | "mentorship" | "fde" | "automation", number>>;
+export type ActivityStats = {
+  enquiries_7d: number;
+  requests_30d: number;
+  joined_30d: number;
+  /** Real enquiries per course in the last 7 days (needs supabase/activity-stats-v2.sql). */
+  interest_7d?: ActivityCounts;
+  /** Real unique visitors per page group in the last 7 days (needs supabase/activity-stats-v2.sql). */
+  visitors_7d?: ActivityCounts;
+};
 
 /** Blog posts created in /admin → Blog (cover image included). */
 export async function getCmsBlogPosts(): Promise<CmsBlogPost[]> {

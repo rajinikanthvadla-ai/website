@@ -5,7 +5,7 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE, STRUCTURED_DATA } from "@/lib/constants";
-import { getActivityStats, getAnnouncement } from "@/lib/cms";
+import { getActivity, getActivityStats, getAnnouncement } from "@/lib/cms";
 
 const display = Libre_Baskerville({
   subsets: ["latin"],
@@ -95,7 +95,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [announcement, activityStats] = await Promise.all([getAnnouncement(), getActivityStats()]);
+  const [announcement, activityStats, activity] = await Promise.all([getAnnouncement(), getActivityStats(), getActivity()]);
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
       <head>
@@ -126,7 +126,7 @@ export default async function RootLayout({
         />
       </head>
       <body className={`${sans.className} notion-theme antialiased`}>
-        <AppShell announcement={announcement} activityStats={activityStats}>
+        <AppShell announcement={announcement} activityStats={activityStats} activity={activity}>
           <main>{children}</main>
         </AppShell>
         <WhatsAppFloat />

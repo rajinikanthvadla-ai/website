@@ -102,7 +102,7 @@ export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; c
     const first = String(r.name || "").trim().split(/\s+/)[0];
     const action = config.activityAction(r);
     const ok = confirm(
-      `Show "${first} ${action}" on the website?\n\nOnly if ${first} really did this and is OK being shown (first name and place only).`,
+      `Show "${first} ${action}" on the website?\n\nOnly if ${first} really did this and is OK being shown (first name only).`,
     );
     if (!ok) return;
     const { error: e } = await db.from("site_activity").insert({

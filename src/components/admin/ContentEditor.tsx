@@ -483,6 +483,9 @@ export const ACTIVITY_ACTIONS = [
   "joined the MLOps and LLMOps cohort",
   "joined the AI Automation course",
   "booked a 1:1 mentorship session",
+  "joined 1:1 monthly mentorship",
+  "joined the AI Platform Engineering masterclass",
+  "bought the FDE course",
   "started the Agentic AI and FDE track",
   "bought the course recordings",
   "finished a capstone project",
@@ -493,7 +496,7 @@ export const ACTIVITY_ACTIONS = [
 export const ACTIVITY_CONFIG: EditorConfig = {
   table: "site_activity",
   title: "Activity feed",
-  sub: "Real students only, with their OK. Shows as a small card on the site: first name, city and what they did. Entries older than 30 days stop showing.",
+  sub: "Real students only, with their OK. Shows as a small card on the site: first name and what they did (city is kept here but not shown). Entries older than 30 days stop showing.",
   newLabel: "Add activity",
   folder: "activity",
   liveKey: "published",
