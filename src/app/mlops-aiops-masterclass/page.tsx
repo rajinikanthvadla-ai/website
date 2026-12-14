@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import MasterclassPath from "@/components/masterclass/MasterclassPath";
+import { MLOPS_MASTERCLASS_SYLLABUS } from "@/lib/masterclass-syllabus";
 import MasterclassJobMatch from "@/components/masterclass/MasterclassJobMatch";
 import GlobalClassTimes from "@/components/masterclass/GlobalClassTimes";
 import CoursePricing from "@/components/CoursePricing";
@@ -60,15 +61,15 @@ const TRAINING_TOPICS = [
     link: "See the private LLM serving module",
   },
   {
-    title: "MLOps training with MLflow and Kubernetes",
-    description: "Track experiments, register a model in MLflow, deploy a prediction API, and add a drift alert. The MLOps capstone connects all four steps.",
-    href: "#module-2",
-    link: "See the cloud and MLOps module",
+    title: "MLOps training: only what jobs ask for",
+    description: "Version data with DVC, run an Airflow pipeline, track and register models in MLflow, and retrain automatically. A new model goes live only if it beats the current one, and rolls back on drift.",
+    href: "#module-3",
+    link: "See the MLOps module",
   },
   {
     title: "AIOps training for DevOps and SRE",
     description: "Start with Prometheus metrics and Grafana dashboards. In the AIOps project, triage an alert, propose a fix for human approval, and write the incident summary and runbook.",
-    href: "#module-9",
+    href: "#module-10",
     link: "See the AIOps module",
   },
   {
@@ -110,7 +111,7 @@ const FAQS = [
   },
   {
     q: "How long is the complete job ready program?",
-    a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Nine modules, labs throughout, and 4 portfolio builds. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
+    a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Eleven modules, a build in every module, and 4 portfolio capstones. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
   },
   {
     q: "Is there a Masterclass completion certificate?",
@@ -485,9 +486,9 @@ export default async function MasterclassPage() {
             </section>
 
             <section id="full-syllabus" className="scroll-mt-24">
-              <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">AI Platform Engineering syllabus: 9 modules</h2>
-              <p className="text-sm text-slate-600 mb-4">
-                Start with cloud and MLOps, then build LLM apps, deploy private models, and operate agents in production. Open any module for its topics and build.
+              <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">AI Platform Engineering syllabus: {MLOPS_MASTERCLASS_SYLLABUS.length} modules in 20 weeks</h2>
+              <p className="text-base text-slate-600 mb-4 leading-relaxed">
+                Checked against 21 real 2026 job posts for MLOps, LLMOps and AI platform roles in India, the US, the UK and Singapore. Every module tells you what you can do after it and what you build. Open any module to see its topics.
               </p>
               <MasterclassPath />
               <p className="text-[13px] text-slate-600 mt-4">

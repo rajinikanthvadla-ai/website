@@ -396,9 +396,9 @@ export {
 
 export const MLOPS_CAPSTONE_PROJECTS = [
   {
-    title: "MLOps API with drift",
-    desc: "One model, one prediction API, a registry, and a drift alert.",
-    stack: ["Python", "MLflow", "Docker", "Kubernetes"],
+    title: "Self-healing MLOps pipeline",
+    desc: "A model that retrains on new data, goes live only if it beats the current one, and rolls back on drift.",
+    stack: ["DVC", "Airflow", "MLflow", "Evidently", "Kubernetes"],
   },
   {
     title: "Private LLM with RAG",
@@ -412,8 +412,8 @@ export const MLOPS_CAPSTONE_PROJECTS = [
   },
   {
     title: "AIOps alert and remediation",
-    desc: "One anomaly on your platform and one fix with a person approving it.",
-    stack: ["Logs", "Metrics", "Python", "Kubernetes"],
+    desc: "Detect an anomaly on your platform, group the alerts, and propose a fix that a person approves.",
+    stack: ["Prometheus", "Anomaly detection", "Agents", "Kubernetes"],
   },
 ];
 

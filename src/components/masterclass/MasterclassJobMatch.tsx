@@ -4,22 +4,22 @@ const ROLE_PATHS = [
   {
     role: "DevOps, SRE & infrastructure",
     outcome: "Run GPU workloads and diagnose failures across the platform, serving stack and AI applications.",
-    modules: [1, 6, 8, 9],
+    modules: [1, 6, 8, 10],
   },
   {
     role: "Platform engineering",
     outcome: "Build the Kubernetes, GitOps and model gateway foundations that application teams can deploy on.",
-    modules: [1, 2, 6, 8],
+    modules: [1, 2, 6, 9],
   },
   {
     role: "Software & backend engineering",
     outcome: "Build model APIs, document search with citations, and agents with tool permissions and approval steps.",
-    modules: [2, 4, 5, 7, 8],
+    modules: [4, 5, 7, 8],
   },
   {
     role: "ML & data engineering",
-    outcome: "Track experiments, deploy models, monitor drift and compare fine-tuned models against a baseline.",
-    modules: [2, 3, 5, 8],
+    outcome: "Version data, run pipelines on Airflow and Databricks, retrain with a promotion gate, monitor drift, and fine-tune an LLM.",
+    modules: [3, 5, 6, 8],
   },
 ];
 

@@ -11,8 +11,9 @@ export type MasterclassModule = {
   phase: MasterclassPhase;
   title: string;
   duration: string;
+  /** Outcome first: what the student can do after this module, in one or two plain sentences. */
   summary: string;
-  /** Tool and keyword names as job posts write them, so a visitor can match their search. */
+  /** Tool and keyword names as job posts write them. Only tools that have a lesson or lab. */
   tools: string[];
   /** One line: the thing the student has working at the end of the module. */
   build: string;
@@ -20,29 +21,29 @@ export type MasterclassModule = {
 };
 
 export const MLOPS_PHASES: { phase: MasterclassPhase; label: string; weeks: string; tagline: string }[] = [
-  { phase: 1, label: "Platform", weeks: "Weeks 1-4", tagline: "Run it. Linux, Docker, Kubernetes, cloud, data, MLOps basics." },
-  { phase: 2, label: "AI systems", weeks: "Weeks 5-14", tagline: "Build it. LLM foundations, inference, RAG, private serving." },
-  { phase: 3, label: "Agents and operations", weeks: "Weeks 15-20", tagline: "Trust it. Agents, security, LLMOps, cost, AIOps, FDE." },
+  { phase: 1, label: "Platform and MLOps", weeks: "Weeks 1-5", tagline: "Run it. Kubernetes, AWS, and a classic ML model that retrains and rolls back on its own." },
+  { phase: 2, label: "LLM systems", weeks: "Weeks 6-12", tagline: "Build it. LLM basics, RAG with evals, and your own private LLM on GPUs." },
+  { phase: 3, label: "Agents and operations", weeks: "Weeks 13-20", tagline: "Trust it. Agents, LLMOps, security, AIOps, a customer capstone, and interview prep." },
 ];
 
 export const MLOPS_PROGRAM_OVERVIEW =
-  "Rajinikanth Vadla is your lead mentor for the whole path. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Alumni from earlier batches may take selected extra concepts. Mentorship is included. You get the platform, MLOps, and a private LLM in a few focused weeks each, then spend most of the time on GenAI and RAG, agent development, evaluation, guardrails, AgentOps, and AIOps. You finish able to apply for MLOps, LLMOps, AI agent, and platform roles.";
+  "Rajinikanth Vadla is your lead mentor for the whole path. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. The syllabus was checked against 21 real 2026 job posts for MLOps, LLMOps and AI platform roles in India, the US, the UK and Singapore, and every module maps to skills those posts ask for. You learn the platform and MLOps in five focused weeks, then spend most of the course on LLM systems, RAG, private model serving, agents, evaluation, security and AIOps. You finish with a working build in every module, 4 portfolio capstones, and interview practice for MLOps, LLMOps, AI platform and AI agent roles.";
 
 export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 1,
     phase: 1,
-    title: "Platform base",
+    title: "Platform base: Linux, Docker, Kubernetes, Terraform, CI/CD",
     duration: "Weeks 1-2",
     summary:
-      "Linux, Docker, Kubernetes, Terraform, and CI/CD. Supportive trainers are there for these DevOps and cloud sessions.",
-    tools: ["Linux", "nvidia-smi", "Docker", "Kubernetes", "Helm", "Terraform", "GitHub Actions", "Argo CD", "Prometheus", "Grafana"],
-    build: "An app that deploys itself when you push to git",
+      "You can package any app in Docker, run it on Kubernetes, create its cloud setup with Terraform, and ship it from git with a pipeline. DevOps engineers can move through this faster.",
+    tools: ["Linux", "nvidia-smi", "Docker", "Kubernetes", "Helm", "Terraform", "GitHub Actions", "Argo CD", "Prometheus", "Grafana", "Claude Code", "Cursor"],
+    build: "An app that tests, builds and deploys itself to Kubernetes when you push to git",
     sections: [
       {
         title: "Machines and the network",
         items: [
-          "Read CPU, memory, disk, and GPU use with top, free, df, and nvidia-smi",
+          "Read CPU, memory, disk and GPU use with top, free, df and nvidia-smi",
           "SSH, shell basics, and reading logs when a process misbehaves",
           "Follow one HTTP request through DNS and TLS to find where it breaks",
         ],
@@ -51,36 +52,35 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       {
         title: "Docker",
         items: [
-          "Write a Dockerfile for a simple API",
-          "Build, tag, push, and run the same image on any machine",
-          "Volumes, networks, and docker compose for local stacks",
+          "Write a Dockerfile for a Python API",
+          "Build, tag, push and run the same image anywhere",
+          "Volumes, networks and docker compose for local stacks",
         ],
         lab: true,
       },
       {
         title: "Kubernetes",
         items: [
-          "Pods, Deployments, Services, and Ingress in plain terms",
-          "Deploy an app, expose it, and scale it with kubectl and Helm",
-          "ConfigMaps, Secrets, and requesting a GPU for a pod",
+          "Pods, Deployments, Services and Ingress in plain terms",
+          "Deploy, expose and scale an app with kubectl and Helm",
+          "ConfigMaps, Secrets, resource limits, and requesting a GPU",
         ],
         lab: true,
       },
       {
-        title: "Terraform and CI/CD",
+        title: "Terraform, CI/CD and GitOps",
         items: [
-          "Terraform plan and apply: create cloud resources from code",
-          "State, modules, and a repeatable environment",
-          "A GitHub Actions pipeline that tests, builds, and ships",
+          "Terraform plan and apply, state and modules",
+          "A GitHub Actions pipeline that tests, builds and ships",
+          "Argo CD deploys what is in git; Prometheus and Grafana show when it is unhealthy",
         ],
         lab: true,
       },
       {
-        title: "GitOps and monitoring",
+        title: "AI coding tools, used safely",
         items: [
-          "Argo CD deploys what is in git",
-          "Prometheus metrics and Grafana dashboards",
-          "An alert when the app is unhealthy",
+          "Claude Code and Cursor for infra and pipeline code",
+          "Review every change, run tests, never run a suggested command blindly",
         ],
         lab: true,
       },
@@ -89,91 +89,85 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 2,
     phase: 1,
-    title: "Cloud, data, and MLOps",
-    duration: "Weeks 3-4",
-    summary: "Use the AI services on AWS, Azure, and GCP, prepare data, and run a classic ML model in production.",
-    tools: ["AWS", "Azure", "GCP", "SageMaker", "Azure ML", "Vertex AI", "Airflow", "MLflow", "FastAPI", "Drift detection"],
-    build: "A classic ML model API with a drift alert",
+    title: "Cloud for AI on AWS (with Azure and GCP mapped)",
+    duration: "Week 3",
+    summary:
+      "You can run AI workloads on AWS the way companies do: storage, least-privilege access, SageMaker, EKS, and Bedrock for hosted LLMs. You also know the matching Azure and GCP services, so you can work on any of the three.",
+    tools: ["AWS", "S3", "IAM", "SageMaker", "EKS", "Amazon Bedrock", "Azure OpenAI", "Azure ML", "Vertex AI"],
+    build: "A training job on SageMaker and a Bedrock-powered API, both with least-privilege IAM",
     sections: [
       {
-        title: "Cloud for AI",
+        title: "AWS for AI workloads",
         items: [
-          "Store data and run a training job on one cloud (S3 / Blob / GCS)",
-          "SageMaker, Azure ML, or Vertex AI: the same job pattern, different names",
-          "IAM basics so the pipeline can run without over-permission",
+          "S3 for data and model files, IAM roles with only the access a job needs",
+          "Run a training job on SageMaker",
+          "Private networking and secrets for AI services (no keys in code)",
         ],
         lab: true,
       },
       {
-        title: "Data pipelines: ETL and ELT",
+        title: "Hosted LLM services",
         items: [
-          "Raw files to a clean training table",
-          "Schedule it with Airflow, and fail the job when data is wrong",
-          "Simple data quality checks before training starts",
+          "Call a foundation model through Amazon Bedrock",
+          "When to use a hosted model vs your own (cost, privacy, control)",
         ],
         lab: true,
       },
       {
-        title: "Classic MLOps",
-        items: [
-          "Track experiments in MLflow so a result can be repeated",
-          "Register the model version you will serve",
-          "Promote a candidate model with clear stage labels",
-        ],
-        lab: true,
-      },
-      {
-        title: "Serve and watch a model",
-        items: [
-          "Serve a model as a FastAPI endpoint",
-          "Catch data drift (the inputs changed) and retrain or roll back",
-          "Basic latency and error metrics on the model API",
-        ],
-        lab: true,
+        title: "Same job, other clouds",
+        items: ["One table: SageMaker = Azure ML = Vertex AI, Bedrock = Azure OpenAI = Vertex AI models, EKS = AKS = GKE"],
       },
     ],
   },
   {
     module: 3,
-    phase: 2,
-    title: "LLM foundations",
-    duration: "Weeks 5-6",
-    summary: "How language models work, from tokens and embeddings to fine-tuning.",
-    tools: ["LLM", "SLM", "Foundation models", "BPE", "Embeddings", "Transformers", "RoPE", "SFT", "LoRA", "QLoRA", "PEFT"],
-    build: "A fine-tuned model compared with the base model on the same questions",
+    phase: 1,
+    title: "MLOps: only what jobs ask for",
+    duration: "Weeks 4-5",
+    summary:
+      "You can take a model from a notebook to production and keep it healthy: versioned data, a scheduled pipeline, tracked experiments, a registry, serving, automatic retraining, and rollback when quality drops. One tool per skill, the ones MLOps job posts name most.",
+    tools: ["MLOps", "DVC", "Data validation", "Databricks", "PySpark", "Feature store", "Feast", "Airflow", "Kubeflow Pipelines", "MLflow", "Model registry", "FastAPI", "Batch inference", "Champion-challenger", "Canary", "Evidently", "Drift detection"],
+    build: "A model that retrains on new data, goes live only if it beats the current one, and rolls back on drift",
     sections: [
       {
-        title: "What an LLM is",
+        title: "Data you can trust",
         items: [
-          "LLM, small language model (SLM), and foundation model: when each fits",
-          "Pick a model size by task and cost",
-          "Open vs hosted models: control, privacy, and spend",
-        ],
-      },
-      {
-        title: "Tokens and embeddings",
-        items: [
-          "Tokens, BPE, vocabulary, and token IDs: why cost scales with tokens",
-          "Embeddings: dense and sparse vectors, and semantic similarity",
-          "Measure similarity with cosine distance on real text",
+          "Version datasets with DVC so any result can be repeated",
+          "Validate data before training and fail the pipeline when it is wrong",
+          "A short PySpark feature job on Databricks",
         ],
         lab: true,
       },
       {
-        title: "Transformers",
+        title: "Features and pipelines",
         items: [
-          "Self-attention and multi-head attention, in plain terms",
-          "RoPE: how the model knows word order",
-          "Encoder, decoder, and decoder-only layouts at a glance",
+          "Feature store in plain terms, with one Feast lab",
+          "An Airflow training pipeline (Kubeflow Pipelines and Argo Workflows shown as alternatives)",
         ],
+        lab: true,
       },
       {
-        title: "Training and fine-tuning",
+        title: "Experiments and model registry",
+        items: ["Track runs and metrics in MLflow", "Register model versions and promote them by stage"],
+        lab: true,
+      },
+      {
+        title: "Serving",
+        items: ["Batch vs real-time inference: when to use each", "Serve a model with FastAPI in a container on Kubernetes"],
+        lab: true,
+      },
+      {
+        title: "CI/CD and continuous training",
         items: [
-          "Pretraining, loss, weights, and checkpoints",
-          "SFT, then LoRA and QLoRA: teach a model your data on one GPU",
-          "PEFT: what you change vs what you freeze",
+          "Retrain when new data lands",
+          "A promotion gate: the new model must beat the current one (champion-challenger)",
+          "Canary release and one-command rollback",
         ],
+        lab: true,
+      },
+      {
+        title: "Monitoring",
+        items: ["Catch data and prediction drift with Evidently", "Latency and error alerts in Grafana that trigger retrain or rollback"],
         lab: true,
       },
     ],
@@ -181,30 +175,39 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 4,
     phase: 2,
-    title: "Inference, prompts, context, and memory",
-    duration: "Weeks 7-8",
-    summary: "Run a model, shape its output, and control what it remembers.",
-    tools: ["Prefill and decode", "Logits", "Sampling", "KV cache", "System prompts", "Few-shot", "JSON output", "Token budget", "Chat memory"],
-    build: "A chat app that remembers the user after a restart",
+    title: "LLM foundations, prompts, context and memory",
+    duration: "Weeks 6-7",
+    summary:
+      "You understand how LLMs work well enough to pick the right model, control its cost, and get reliable output: tokens, embeddings, inference, prompts, structured JSON, context budgets and memory.",
+    tools: ["LLM", "SLM", "Open vs hosted models", "Tokens", "Embeddings", "Prefill and decode", "KV cache", "Sampling", "Prompt engineering", "Structured output", "Context engineering", "LLM memory"],
+    build: "A chat app that returns clean JSON, stays inside a token budget, and remembers the user after a restart",
     sections: [
       {
+        title: "Choosing a model",
+        items: [
+          "LLM, small language model and foundation model: when each fits",
+          "Open vs hosted: control, privacy and spend",
+          "How a transformer works, in one plain-English hour (enough for interviews)",
+        ],
+      },
+      {
+        title: "Tokens and embeddings",
+        items: ["Tokens and why cost scales with them", "Embeddings and semantic similarity on real text"],
+        lab: true,
+      },
+      {
         title: "Inference",
-        items: ["Prefill (reads the prompt) vs decode (writes tokens)", "Logits and sampling: temperature and top-p", "KV cache: why long chats use more memory"],
+        items: ["Prefill vs decode, temperature and top-p", "KV cache: why long chats use more memory"],
         lab: true,
       },
       {
-        title: "Prompt engineering",
-        items: ["System prompts and few-shot examples", "Structured outputs: get clean JSON back"],
+        title: "Prompts and structured output",
+        items: ["System prompts and few-shot examples", "Get clean, validated JSON back every time"],
         lab: true,
       },
       {
-        title: "Context engineering",
-        items: ["Plan a token budget for the context window", "Summarise or trim old content without losing facts"],
-        lab: true,
-      },
-      {
-        title: "LLM memory",
-        items: ["Short-term memory: the recent chat turns", "Long-term memory: facts about the user that survive a restart"],
+        title: "Context and memory",
+        items: ["Plan a token budget; trim or summarise without losing facts", "Short-term chat memory and long-term user memory"],
         lab: true,
       },
     ],
@@ -212,76 +215,72 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 5,
     phase: 2,
-    title: "Retrieval and RAG",
-    duration: "Weeks 9-11",
-    summary: "Answer from your own documents with sources, then measure how good the answers are.",
-    tools: ["RAG", "Vector databases", "FAISS", "Qdrant", "Milvus", "pgvector", "Pinecone", "HNSW", "BM25", "Hybrid search", "Reranking", "RAGAS", "LLM-as-judge", "GraphRAG"],
+    title: "RAG: answer from your own documents, with evals",
+    duration: "Weeks 8-10",
+    summary:
+      "You can build a document Q&A system that answers with sources, and prove it is good with numbers: a golden test set, RAGAS scores and LLM-as-judge, wired in as a release gate.",
+    tools: ["RAG", "Vector databases", "pgvector", "Qdrant", "FAISS", "Chunking", "Hybrid search", "BM25", "Reranking", "RAGAS", "LLM-as-judge"],
     build: "A document Q&A app with citations and a passing eval score",
     sections: [
       {
         title: "Vector databases",
-        items: ["FAISS, Qdrant, Milvus, pgvector, Pinecone: how to pick one", "Metadata filters and adding new chunks"],
+        items: ["pgvector, Qdrant, FAISS: how to pick one", "Metadata filters and adding new documents"],
         lab: true,
       },
       {
         title: "Retrieval",
-        items: ["HNSW: fast approximate search (ANN) and its speed-vs-recall trade-off", "BM25 keyword search, hybrid search, and reranking"],
+        items: ["Fast approximate search and its speed-vs-recall trade-off", "Keyword (BM25) + vector hybrid search, then reranking"],
         lab: true,
       },
       {
         title: "RAG",
-        items: ["Chunking: size and overlap for your documents", "Answers that cite their source and use only retrieved text"],
+        items: ["Chunk size and overlap for your documents", "Answers that cite sources and use only retrieved text"],
         lab: true,
       },
       {
         title: "Evaluation",
-        items: ["A golden dataset of questions and expected answers", "RAGAS scores and LLM-as-judge (and its bias), wired as a release gate"],
+        items: ["A golden set of questions and expected answers", "RAGAS and LLM-as-judge (and its bias) as a release gate"],
         lab: true,
       },
       {
-        title: "Advanced RAG",
-        items: ["GraphRAG for questions that need two or three hops", "Agentic RAG, and multimodal RAG for PDFs with tables and images"],
-        lab: true,
+        title: "Optional: advanced RAG",
+        items: ["GraphRAG, agentic RAG and PDFs with tables, in one short lesson"],
       },
     ],
   },
   {
     module: 6,
     phase: 2,
-    title: "Private LLM serving",
-    duration: "Weeks 12-14",
-    summary: "Run your own model on your own GPUs, fast and cheap enough to use every day.",
-    tools: ["CUDA", "VRAM", "Quantization", "AWQ", "GPTQ", "FlashAttention", "PagedAttention", "vLLM", "SGLang", "TensorRT-LLM", "Tensor parallelism", "LiteLLM", "KServe", "Ray Serve", "Kubernetes"],
-    build: "Your own model endpoint on Kubernetes that scales under load",
+    title: "Run your own LLM: GPUs, vLLM, KServe and fine-tuning",
+    duration: "Weeks 11-12",
+    summary:
+      "You can host an open model on your own GPUs, size the hardware, make it fast and cheap, put a gateway in front of it, and serve your own fine-tuned version. This is the skill that separates AI platform engineers from app builders.",
+    tools: ["GPU", "VRAM", "Quantization", "AWQ", "GPTQ", "vLLM", "Continuous batching", "KServe", "Kubernetes", "LiteLLM", "LoRA", "QLoRA"],
+    build: "Your own model endpoint on Kubernetes that autoscales under load, with a LoRA fine-tune served beside it",
     sections: [
       {
-        title: "GPU architecture",
-        items: ["CUDA, tensor cores, and VRAM: why memory decides which model fits", "Why decoding is limited by memory bandwidth"],
+        title: "GPU sizing",
+        items: ["VRAM decides which model fits; estimate it before you buy", "Why decoding is limited by memory bandwidth"],
         lab: true,
       },
       {
-        title: "Quantization",
-        items: ["FP16, BF16, INT8, INT4: memory saved vs quality lost", "AWQ or GPTQ for a deployment"],
+        title: "Quantization and speed",
+        items: ["FP16, INT8, INT4: memory saved vs quality lost (AWQ / GPTQ)", "Continuous batching and PagedAttention: more users per GPU"],
         lab: true,
       },
       {
-        title: "Inference optimization",
-        items: ["FlashAttention and PagedAttention: why they save time and memory", "Continuous batching: more users on one GPU"],
+        title: "Serving with vLLM and KServe",
+        items: ["Serve a model with vLLM", "KServe on Kubernetes with GPU requests and autoscaling", "SGLang and TensorRT-LLM compared on one slide; multi-GPU serving shown as a demo"],
         lab: true,
       },
       {
-        title: "Inference engines and gateway",
-        items: ["vLLM, SGLang, TensorRT-LLM: picking one", "A LiteLLM gateway: routing, fallback, rate limits, and cost per team"],
+        title: "LLM gateway",
+        items: ["LiteLLM: routing, fallback to a hosted model, rate limits and cost per team"],
         lab: true,
       },
       {
-        title: "Distributed inference",
-        items: ["Tensor, pipeline, and expert parallelism: one model across GPUs", "Run one model on two GPUs and compare"],
-        lab: true,
-      },
-      {
-        title: "Serving on Kubernetes",
-        items: ["A FastAPI wrapper with auth and rate limits", "KServe on Kubernetes with GPU requests and autoscaling"],
+        title: "Fine-tuning",
+        items: ["LoRA / QLoRA on one GPU, compared with the base model", "Serve the adapter on vLLM"],
         lab: true,
       },
     ],
@@ -289,35 +288,32 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 7,
     phase: 3,
-    title: "Agent development",
-    duration: "Weeks 15-16",
-    summary: "Build agents that pick a tool, check the result, and stop.",
-    tools: ["Agentic AI", "Function calling", "MCP", "LangGraph", "LangChain", "CrewAI", "Multi-agent", "Human-in-the-loop", "Checkpoints"],
-    build: "An incident workflow: two agents and one approval step",
+    title: "Build AI agents with tools and MCP",
+    duration: "Weeks 13-14",
+    summary:
+      "You can build agents that pick a tool, check the result, ask a human before risky steps, and stop. You can expose company tools to agents safely with MCP.",
+    tools: ["Agentic AI", "Function calling", "MCP", "LangGraph", "CrewAI", "Multi-agent", "Human-in-the-loop", "Checkpoints"],
+    build: "An incident workflow: two agents, MCP tools with scoped permissions, and one human approval step",
     sections: [
       {
         title: "How an agent works",
-        items: [
-          "Plan, act with a tool, observe the result, stop",
-          "When an agent is the wrong tool",
-          "Single-turn tools vs multi-step agent loops",
-        ],
+        items: ["Plan, act with a tool, observe, stop", "When an agent is the wrong tool"],
       },
       {
         title: "Tools and MCP",
         items: [
           "Function calling with clear schemas",
-          "MCP: an MCP server that exposes tools with scoped permissions",
-          "Safe tool design: timeouts, retries, and least privilege",
+          "Build an MCP server that exposes tools with scoped permissions",
+          "Timeouts, retry limits and least privilege for every tool",
         ],
         lab: true,
       },
       {
         title: "Orchestration",
         items: [
-          "LangGraph state, edges, and checkpoints (save progress, resume)",
-          "Two agents, and a human approval before any risky step",
-          "CrewAI / multi-agent patterns when work should split",
+          "LangGraph state, edges and checkpoints (save progress, resume)",
+          "Two agents and a human approval before any risky step",
+          "CrewAI compared with LangGraph",
         ],
         lab: true,
       },
@@ -326,25 +322,26 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 8,
     phase: 3,
-    title: "Security, LLMOps, and AgentOps",
-    duration: "Weeks 17-18",
-    summary: "Ship agents safely, watch every step, and roll back when quality drops.",
-    tools: ["Guardrails", "Prompt injection", "PII", "Audit logs", "Model registry", "CI/CD", "Canary deploy", "OpenTelemetry", "Langfuse", "SLOs", "Tracing", "Token cost"],
-    build: "A pipeline that runs evals on each change and deploys only passing builds",
+    title: "LLMOps and AgentOps: ship, watch, roll back",
+    duration: "Weeks 15-16",
+    summary:
+      "You can run LLM apps and agents in production like any serious service: versioned prompts and models, an eval gate on every change, canary releases, full tracing, SLOs, cost per run, and a calm incident process.",
+    tools: ["LLMOps", "AgentOps", "Prompt registry", "Model registry", "CI eval gate", "Canary deploy", "OpenTelemetry", "Langfuse", "Tracing", "SLOs", "Token cost", "Incident response", "Runbooks"],
+    build: "A pipeline that runs evals on each change, deploys only passing builds, and lets you trace any bad answer to its cause",
     sections: [
       {
-        title: "AI security",
-        items: ["Prompt injection and data leaking through tools", "Redact personal data and keep an audit log of every tool call"],
+        title: "Release safely",
+        items: ["Version prompts and models in a registry", "CI eval gate, canary deploy and rollback"],
         lab: true,
       },
       {
-        title: "LLMOps",
-        items: ["Version prompts and models in a registry", "CI eval gate, then a canary deploy with rollback"],
+        title: "Observability",
+        items: ["Trace every LLM and tool call (OpenTelemetry, Langfuse)", "Latency and error SLOs, token cost per run, GPU metrics"],
         lab: true,
       },
       {
-        title: "Observability and AgentOps",
-        items: ["Trace every LLM and tool call (OpenTelemetry, Langfuse)", "Latency and error SLOs, token cost per agent run, and GPU metrics"],
+        title: "Incidents",
+        items: ["An incident drill: find the root cause from traces", "Write the fix, the postmortem and the runbook"],
         lab: true,
       },
     ],
@@ -352,30 +349,74 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 9,
     phase: 3,
-    title: "Cost, AIOps, and the FDE capstone",
-    duration: "Weeks 19-20",
-    summary: "Keep costs honest, let AI help run systems, and finish one customer-style project.",
-    tools: ["AI FinOps", "Cost per request", "AIOps", "Alert triage", "Runbooks", "Forward deployed engineer", "Resume", "Portfolio"],
-    build: "One customer-style project, deployed, with a design review",
+    title: "AI security, guardrails and compliance",
+    duration: "Week 17",
+    summary:
+      "You can stop the attacks and leaks that block AI projects in banks, healthcare and government: prompt injection, data leaking through tools, and personal data in logs. You know what HIPAA, India's DPDP Act and the EU AI Act mean for your design.",
+    tools: ["AI security", "Prompt injection", "Guardrails", "PII redaction", "RBAC", "Audit logs", "HIPAA", "DPDP", "EU AI Act", "VPC", "Air-gapped deployment"],
+    build: "A hardened agent that blocks an injection attack, redacts personal data, and logs every tool call",
     sections: [
       {
+        title: "Attacks and defences",
+        items: ["Prompt injection and data leaks through tools", "Input and output guardrails"],
+        lab: true,
+      },
+      {
+        title: "Access and audit",
+        items: ["Role-based access for tools and data", "Redact personal data; an audit log of every tool call"],
+        lab: true,
+      },
+      {
+        title: "Regulated deployment",
+        items: ["HIPAA, DPDP, BFSI rules and EU AI Act basics in plain terms", "Private VPC and air-gapped setups when data cannot leave"],
+      },
+    ],
+  },
+  {
+    module: 10,
+    phase: 3,
+    title: "AIOps and AI cost control",
+    duration: "Week 18",
+    summary:
+      "You can use AI to help run systems: spot anomalies in platform metrics, group noisy alerts, and let an agent suggest fixes with a human approving. You can show the cost of every request and cut it.",
+    tools: ["AIOps", "Anomaly detection", "Alert correlation", "Runbooks", "AI FinOps", "Cost per request", "Model routing", "Caching"],
+    build: "An AIOps assistant that detects an anomaly, groups the alerts, and proposes a fix for a human to approve",
+    sections: [
+      {
+        title: "AIOps",
+        items: ["Anomaly detection on platform metrics", "Group related alerts into one incident", "Agent triage with human approval, then the incident summary"],
+        lab: true,
+      },
+      {
         title: "AI FinOps",
-        items: ["Cost per 1,000 requests: hosted model vs self-hosted", "Send easy requests to cheaper models"],
+        items: ["Cost per 1,000 requests: hosted vs self-hosted", "Route easy requests to cheaper models; cache repeated answers"],
         lab: true,
       },
+    ],
+  },
+  {
+    module: 11,
+    phase: 3,
+    title: "Customer capstone and interview prep",
+    duration: "Weeks 19-20",
+    summary:
+      "You deliver one customer-style project end to end, the way a forward deployed engineer does, and you practise the interviews for MLOps, LLMOps, AI platform and AI agent roles until you can explain your work with confidence.",
+    tools: ["Forward deployed engineer", "System design", "Take-home", "Mock interviews", "Resume", "Portfolio"],
+    build: "One customer-style project, deployed, presented in a 30-minute design review, plus a job-ready resume",
+    sections: [
       {
-        title: "AIOps on your platform",
-        items: ["Triage an alert and suggest a fix, with human approval", "Write the incident summary and the runbook"],
-        lab: true,
-      },
-      {
-        title: "FDE capstone",
+        title: "Customer capstone",
         items: ["Turn a customer brief into requirements and an architecture", "Build, deploy, hand over, and present a 30-minute design review"],
         lab: true,
       },
       {
-        title: "Get hired",
-        items: ["Resume, portfolio, and interview practice for MLOps, LLMOps, agent, and platform roles"],
+        title: "Interview prep",
+        items: [
+          "ML and LLM platform system design questions",
+          "A timed take-home and a live debugging drill",
+          "Mock interviews with feedback",
+          "Resume, portfolio and project stories from your builds",
+        ],
       },
     ],
   },
@@ -384,28 +425,28 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
 export const MLOPS_PROGRAM_INCLUDES = [
   { label: "Live classes", value: "January 2027 cohort, Mon-Fri evenings IST" },
   { label: "Training", value: "150+ hours hands-on" },
-  { label: "Projects", value: "4 portfolio builds with labs" },
+  { label: "Projects", value: "4 portfolio capstones + a build in every module" },
   { label: "Lead mentor", value: "Rajinikanth Vadla · mentorship included" },
   {
     label: "Supportive trainers",
     value: "Selected gap modules, plus DevOps and cloud sessions",
   },
-  { label: "Career support", value: "Resume, interviews, and placement help" },
+  { label: "Career support", value: "Resume, mock interviews, and placement help" },
 ];
 
 export const MLOPS_PREREQUISITES = [
-  "Basic programming knowledge (freshers welcome)",
+  "Basic programming knowledge (Python helps)",
   "Software development concepts",
   "Command line familiarity",
-  "Motivation to build production systems",
+  "Freshers can join; note that most hiring posts still ask for 3+ years of experience",
 ];
 
 export const MLOPS_TARGET_AUDIENCE = [
-  "Software engineers moving to MLOps",
-  "DevOps engineers expanding into ML",
-  "Data scientists going to production",
+  "DevOps, SRE and cloud engineers moving into AI platforms",
+  "Software engineers moving to MLOps or LLMOps",
+  "Data scientists who want their models in production",
   "ML engineers deepening operations skills",
-  "IT professionals exploring AI automation",
+  "IT professionals moving into AI operations",
 ];
 
 /** Flat topic list for SEO or legacy use */
@@ -413,17 +454,18 @@ export function getModuleTopicPreview(mod: MasterclassModule, max = 5): string[]
   return mod.sections.slice(0, max).map((s) => s.title);
 }
 
-/** What 2026 job posts ask for, mapped to the module that teaches it. */
+/** What 2026 job posts ask for, mapped to the module that teaches it. Source: 21 posts reviewed 11 Dec 2026. */
 export const MLOPS_JOB_MATCH: { role: string; asks: { ask: string; module: number }[] }[] = [
   {
     role: "MLOps Engineer",
     asks: [
-      { ask: "Docker and Kubernetes", module: 1 },
-      { ask: "Terraform and CI/CD (GitHub Actions)", module: 1 },
-      { ask: "MLflow tracking and model registry", module: 2 },
-      { ask: "Model serving as an API", module: 2 },
-      { ask: "Drift detection and retraining", module: 2 },
-      { ask: "SageMaker, Azure ML, Vertex AI", module: 2 },
+      { ask: "Docker, Kubernetes and Terraform", module: 1 },
+      { ask: "CI/CD with GitHub Actions", module: 1 },
+      { ask: "AWS SageMaker (Azure ML, Vertex AI mapped)", module: 2 },
+      { ask: "MLflow tracking and model registry", module: 3 },
+      { ask: "Airflow pipelines, Databricks / PySpark", module: 3 },
+      { ask: "Data versioning and feature stores", module: 3 },
+      { ask: "Drift detection, retraining and rollback", module: 3 },
       { ask: "Prometheus and Grafana monitoring", module: 1 },
     ],
   },
@@ -432,22 +474,23 @@ export const MLOPS_JOB_MATCH: { role: string; asks: { ask: string; module: numbe
     asks: [
       { ask: "Kubernetes with GPU workloads", module: 6 },
       { ask: "vLLM / KServe model serving", module: 6 },
-      { ask: "LiteLLM gateway: routing and fallback", module: 6 },
-      { ask: "GPU memory, KV cache, quantization", module: 6 },
+      { ask: "LLM gateway: routing and fallback", module: 6 },
+      { ask: "Bedrock / Azure OpenAI integration", module: 2 },
       { ask: "GitOps with Argo CD", module: 1 },
-      { ask: "Cost per token and capacity", module: 9 },
-      { ask: "Tracing and observability", module: 8 },
+      { ask: "Tracing, SLOs and incident response", module: 8 },
+      { ask: "Security, RBAC and audit logs", module: 9 },
+      { ask: "Cost per request and capacity", module: 10 },
     ],
   },
   {
-    role: "LLM / GenAI Engineer",
+    role: "LLMOps / GenAI Engineer",
     asks: [
       { ask: "RAG with a vector database", module: 5 },
       { ask: "Hybrid search and reranking", module: 5 },
-      { ask: "LoRA fine-tuning", module: 3 },
-      { ask: "LLM evaluation with golden sets", module: 5 },
-      { ask: "Open-model inference with vLLM", module: 6 },
-      { ask: "Python APIs with FastAPI", module: 2 },
+      { ask: "LLM evaluation: RAGAS, LLM-as-judge", module: 5 },
+      { ask: "Prompt and model versioning, canary, rollback", module: 8 },
+      { ask: "LoRA fine-tuning", module: 6 },
+      { ask: "Langfuse / OpenTelemetry tracing", module: 8 },
     ],
   },
   {
@@ -457,8 +500,8 @@ export const MLOPS_JOB_MATCH: { role: string; asks: { ask: string; module: numbe
       { ask: "MCP tools with permissions", module: 7 },
       { ask: "Human-in-the-loop approvals", module: 7 },
       { ask: "Evals as a release gate", module: 8 },
-      { ask: "Guardrails and prompt injection", module: 8 },
-      { ask: "Tracing, token cost, latency", module: 8 },
+      { ask: "Guardrails and prompt injection", module: 9 },
+      { ask: "AIOps: anomaly detection and alert triage", module: 10 },
     ],
   },
 ];
