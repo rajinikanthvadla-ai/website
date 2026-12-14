@@ -17,8 +17,32 @@ export type MasterclassModule = {
   tools: string[];
   /** One line: the thing the student has working at the end of the module. */
   build: string;
+  /** Managed cloud AI services taught in this module, by cloud. Names checked Dec 2026. */
+  cloud?: { aws: string[]; azure: string[]; gcp: string[] };
   sections: SyllabusSection[];
 };
+
+export type CloudServiceRow = { job: string; aws: string; azure: string; gcp: string };
+
+/**
+ * Same job, three clouds. Names checked Dec 2026: Azure AI Foundry is now Microsoft Foundry;
+ * Google delivers Vertex AI through Gemini Enterprise Agent Platform (Apr 2026), Vertex names still used in docs and job posts.
+ */
+export const CLOUD_AI_SERVICE_MAP: CloudServiceRow[] = [
+  { job: "Train and tune ML models", aws: "SageMaker AI training", azure: "Azure Machine Learning", gcp: "Vertex AI training" },
+  { job: "ML pipelines", aws: "SageMaker Pipelines", azure: "Azure ML pipelines", gcp: "Vertex AI Pipelines" },
+  { job: "Model registry", aws: "SageMaker Model Registry", azure: "Azure ML model registry", gcp: "Vertex AI Model Registry" },
+  { job: "Model monitoring and drift", aws: "SageMaker Model Monitor", azure: "Azure ML model monitoring", gcp: "Vertex AI Model Monitoring" },
+  { job: "Hosted foundation models", aws: "Amazon Bedrock (Claude, Llama, Nova)", azure: "Microsoft Foundry Models (Azure OpenAI)", gcp: "Model Garden (Gemini, Gemma, Claude)" },
+  { job: "RAG over your documents", aws: "Bedrock Knowledge Bases", azure: "Azure AI Search", gcp: "Vertex AI RAG Engine" },
+  { job: "Vector search", aws: "S3 Vectors, OpenSearch Serverless", azure: "Azure AI Search vectors", gcp: "Vertex AI Vector Search" },
+  { job: "Deploy and run agents", aws: "Bedrock AgentCore Runtime", azure: "Foundry Agent Service", gcp: "Agent Runtime + ADK" },
+  { job: "Agent tools and memory", aws: "AgentCore Gateway, Memory", azure: "Foundry Agent Service tools, MCP", gcp: "Agent Gateway, Memory Bank" },
+  { job: "Guardrails and safety", aws: "Bedrock Guardrails", azure: "Azure AI Content Safety", gcp: "Model Armor" },
+  { job: "Agent identity and access", aws: "AgentCore Identity, IAM", azure: "Microsoft Entra ID", gcp: "Agent Identity, IAM" },
+  { job: "Evals and tracing", aws: "AgentCore Evaluations, Observability", azure: "Foundry evaluations and tracing", gcp: "Agent evaluation, Observability" },
+  { job: "GPUs on Kubernetes", aws: "EKS + GPU / Inferentia", azure: "AKS + GPU", gcp: "GKE + GPU / TPU" },
+];
 
 export const MLOPS_PHASES: { phase: MasterclassPhase; label: string; weeks: string; tagline: string }[] = [
   { phase: 1, label: "Platform and MLOps", weeks: "Weeks 1-5", tagline: "Run it. Kubernetes, AWS, and a classic ML model that retrains and rolls back on its own." },
@@ -39,6 +63,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       "You can package any app in Docker, run it on Kubernetes, create its cloud setup with Terraform, and ship it from git with a pipeline. DevOps engineers can move through this faster.",
     tools: ["Linux", "nvidia-smi", "Docker", "Kubernetes", "Helm", "Terraform", "GitHub Actions", "Argo CD", "Prometheus", "Grafana", "Claude Code", "Cursor"],
     build: "An app that tests, builds and deploys itself to Kubernetes when you push to git",
+    cloud: { aws: ["Amazon EKS", "Amazon ECR", "CloudWatch"], azure: ["AKS", "Azure Container Registry", "Azure Monitor"], gcp: ["GKE", "Artifact Registry", "Cloud Monitoring"] },
     sections: [
       {
         title: "Machines and the network",
@@ -89,33 +114,46 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 2,
     phase: 1,
-    title: "Cloud for AI on AWS (with Azure and GCP mapped)",
+    title: "Cloud AI services: AWS, Azure and Google Cloud",
     duration: "Week 3",
     summary:
-      "You can run AI workloads on AWS the way companies do: storage, least-privilege access, SageMaker, EKS, and Bedrock for hosted LLMs. You also know the matching Azure and GCP services, so you can work on any of the three.",
-    tools: ["AWS", "S3", "IAM", "SageMaker", "EKS", "Amazon Bedrock", "Azure OpenAI", "Azure ML", "Vertex AI"],
-    build: "A training job on SageMaker and a Bedrock-powered API, both with least-privilege IAM",
+      "You know the AI services on all three big clouds and when to use each: SageMaker and Bedrock on AWS, Azure Machine Learning and Microsoft Foundry on Azure, and Vertex AI on Google Cloud. You go deep on AWS in the labs, and every later module shows the matching Azure and Google service, so you can work in any company.",
+    tools: ["AWS", "SageMaker AI", "Amazon Bedrock", "IAM", "Azure Machine Learning", "Microsoft Foundry", "Azure OpenAI", "Vertex AI", "Gemini Enterprise Agent Platform", "Model Garden"],
+    build: "A training job on SageMaker and one chat API that can switch between Bedrock, Azure OpenAI and Gemini",
+    cloud: { aws: ["SageMaker AI", "Amazon Bedrock", "IAM", "S3"], azure: ["Azure Machine Learning", "Microsoft Foundry", "Azure OpenAI"], gcp: ["Vertex AI", "Gemini Enterprise Agent Platform", "Model Garden"] },
     sections: [
       {
-        title: "AWS for AI workloads",
+        title: "AWS for AI (hands-on)",
         items: [
-          "S3 for data and model files, IAM roles with only the access a job needs",
-          "Run a training job on SageMaker",
+          "S3 for data and models, IAM roles with only the access a job needs",
+          "Run a training job on SageMaker AI",
+          "Call Claude, Llama and Amazon Nova through Amazon Bedrock",
+        ],
+        lab: true,
+      },
+      {
+        title: "Azure for AI",
+        items: [
+          "Azure Machine Learning workspace: data, compute and jobs",
+          "Microsoft Foundry (formerly Azure AI Foundry): models, agents and evaluations in one place",
+          "Azure OpenAI models through Foundry",
+        ],
+        lab: true,
+      },
+      {
+        title: "Google Cloud for AI",
+        items: [
+          "Vertex AI, now delivered as Gemini Enterprise Agent Platform: what changed and what did not",
+          "Model Garden: Gemini, Gemma and partner models",
+        ],
+        lab: true,
+      },
+      {
+        title: "Pick the right service",
+        items: [
+          "Managed service vs your own Kubernetes: cost, privacy, lock-in",
           "Private networking and secrets for AI services (no keys in code)",
         ],
-        lab: true,
-      },
-      {
-        title: "Hosted LLM services",
-        items: [
-          "Call a foundation model through Amazon Bedrock",
-          "When to use a hosted model vs your own (cost, privacy, control)",
-        ],
-        lab: true,
-      },
-      {
-        title: "Same job, other clouds",
-        items: ["One table: SageMaker = Azure ML = Vertex AI, Bedrock = Azure OpenAI = Vertex AI models, EKS = AKS = GKE"],
       },
     ],
   },
@@ -126,8 +164,9 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
     duration: "Weeks 4-5",
     summary:
       "You can take a model from a notebook to production and keep it healthy: versioned data, a scheduled pipeline, tracked experiments, a registry, serving, automatic retraining, and rollback when quality drops. One tool per skill, the ones MLOps job posts name most.",
-    tools: ["MLOps", "DVC", "Data validation", "Databricks", "PySpark", "Feature store", "Feast", "Airflow", "Kubeflow Pipelines", "MLflow", "Model registry", "FastAPI", "Batch inference", "Champion-challenger", "Canary", "Evidently", "Drift detection"],
+    tools: ["MLOps", "SageMaker Pipelines", "DVC", "Data validation", "Databricks", "PySpark", "Feature store", "Feast", "Airflow", "Kubeflow Pipelines", "MLflow", "Model registry", "FastAPI", "Batch inference", "Champion-challenger", "Canary", "Evidently", "Drift detection"],
     build: "A model that retrains on new data, goes live only if it beats the current one, and rolls back on drift",
+    cloud: { aws: ["SageMaker Pipelines", "SageMaker Model Registry", "SageMaker Model Monitor"], azure: ["Azure ML pipelines", "Azure ML registry", "Managed online endpoints"], gcp: ["Vertex AI Pipelines", "Vertex AI Model Registry", "Vertex AI Model Monitoring"] },
     sections: [
       {
         title: "Data you can trust",
@@ -148,7 +187,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       },
       {
         title: "Experiments and model registry",
-        items: ["Track runs and metrics in MLflow", "Register model versions and promote them by stage"],
+        items: ["Track runs and metrics in MLflow", "Register model versions and promote them by stage", "Run the same pipeline on SageMaker Pipelines with SageMaker Model Registry"],
         lab: true,
       },
       {
@@ -181,6 +220,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       "You understand how LLMs work well enough to pick the right model, control its cost, and get reliable output: tokens, embeddings, inference, prompts, structured JSON, context budgets and memory.",
     tools: ["LLM", "SLM", "Open vs hosted models", "Tokens", "Embeddings", "Prefill and decode", "KV cache", "Sampling", "Prompt engineering", "Structured output", "Context engineering", "LLM memory"],
     build: "A chat app that returns clean JSON, stays inside a token budget, and remembers the user after a restart",
+    cloud: { aws: ["Amazon Bedrock", "Claude, Llama, Nova on Bedrock"], azure: ["Foundry Models", "Azure OpenAI (GPT models)"], gcp: ["Model Garden", "Gemini, Gemma"] },
     sections: [
       {
         title: "Choosing a model",
@@ -219,8 +259,9 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
     duration: "Weeks 8-10",
     summary:
       "You can build a document Q&A system that answers with sources, and prove it is good with numbers: a golden test set, RAGAS scores and LLM-as-judge, wired in as a release gate.",
-    tools: ["RAG", "Vector databases", "pgvector", "Qdrant", "FAISS", "Chunking", "Hybrid search", "BM25", "Reranking", "RAGAS", "LLM-as-judge"],
+    tools: ["RAG", "Vector databases", "pgvector", "Qdrant", "FAISS", "Chunking", "Hybrid search", "BM25", "Reranking", "RAGAS", "LLM-as-judge", "Bedrock Knowledge Bases", "Azure AI Search", "Vertex AI RAG Engine"],
     build: "A document Q&A app with citations and a passing eval score",
+    cloud: { aws: ["Bedrock Knowledge Bases", "S3 Vectors", "OpenSearch Serverless"], azure: ["Azure AI Search"], gcp: ["Vertex AI RAG Engine", "Vertex AI Vector Search"] },
     sections: [
       {
         title: "Vector databases",
@@ -243,6 +284,11 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
         lab: true,
       },
       {
+        title: "Managed RAG on the cloud",
+        items: ["Build the same app on Bedrock Knowledge Bases with S3 Vectors", "Compare with Azure AI Search and Vertex AI RAG Engine: when managed RAG is enough"],
+        lab: true,
+      },
+      {
         title: "Optional: advanced RAG",
         items: ["GraphRAG, agentic RAG and PDFs with tables, in one short lesson"],
       },
@@ -257,6 +303,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       "You can host an open model on your own GPUs, size the hardware, make it fast and cheap, put a gateway in front of it, and serve your own fine-tuned version. This is the skill that separates AI platform engineers from app builders.",
     tools: ["GPU", "VRAM", "Quantization", "AWQ", "GPTQ", "vLLM", "Continuous batching", "KServe", "Kubernetes", "LiteLLM", "LoRA", "QLoRA"],
     build: "Your own model endpoint on Kubernetes that autoscales under load, with a LoRA fine-tune served beside it",
+    cloud: { aws: ["SageMaker AI endpoints", "EKS GPU nodes", "Inferentia"], azure: ["Azure ML managed endpoints", "AKS GPU nodes"], gcp: ["GKE GPU / TPU", "Model Garden deploy"] },
     sections: [
       {
         title: "GPU sizing",
@@ -292,8 +339,9 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
     duration: "Weeks 13-14",
     summary:
       "You can build agents that pick a tool, check the result, ask a human before risky steps, and stop. You can expose company tools to agents safely with MCP.",
-    tools: ["Agentic AI", "Function calling", "MCP", "LangGraph", "CrewAI", "Multi-agent", "Human-in-the-loop", "Checkpoints"],
+    tools: ["Agentic AI", "Function calling", "MCP", "LangGraph", "CrewAI", "Multi-agent", "Human-in-the-loop", "Checkpoints", "Bedrock AgentCore", "Foundry Agent Service", "Google ADK"],
     build: "An incident workflow: two agents, MCP tools with scoped permissions, and one human approval step",
+    cloud: { aws: ["Bedrock AgentCore Runtime", "AgentCore Gateway", "AgentCore Memory", "Strands Agents"], azure: ["Foundry Agent Service", "Microsoft Agent Framework"], gcp: ["Agent Development Kit (ADK)", "Agent Runtime", "Memory Bank"] },
     sections: [
       {
         title: "How an agent works",
@@ -317,6 +365,14 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
         ],
         lab: true,
       },
+      {
+        title: "Run agents on the cloud",
+        items: [
+          "Deploy your agent to Amazon Bedrock AgentCore Runtime, with AgentCore Gateway for tools and AgentCore Memory",
+          "The same pattern on Microsoft Foundry Agent Service and Google Agent Runtime with ADK",
+        ],
+        lab: true,
+      },
     ],
   },
   {
@@ -328,6 +384,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       "You can run LLM apps and agents in production like any serious service: versioned prompts and models, an eval gate on every change, canary releases, full tracing, SLOs, cost per run, and a calm incident process.",
     tools: ["LLMOps", "AgentOps", "Prompt registry", "Model registry", "CI eval gate", "Canary deploy", "OpenTelemetry", "Langfuse", "Tracing", "SLOs", "Token cost", "Incident response", "Runbooks"],
     build: "A pipeline that runs evals on each change, deploys only passing builds, and lets you trace any bad answer to its cause",
+    cloud: { aws: ["AgentCore Observability", "AgentCore Evaluations", "Bedrock Evaluations", "CloudWatch"], azure: ["Foundry evaluations", "Foundry tracing", "Application Insights"], gcp: ["Agent evaluation", "Agent observability", "Cloud Trace"] },
     sections: [
       {
         title: "Release safely",
@@ -336,7 +393,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       },
       {
         title: "Observability",
-        items: ["Trace every LLM and tool call (OpenTelemetry, Langfuse)", "Latency and error SLOs, token cost per run, GPU metrics"],
+        items: ["Trace every LLM and tool call (OpenTelemetry, Langfuse)", "Cloud views of the same traces: AgentCore Observability, Foundry tracing, Agent Platform observability", "Latency and error SLOs, token cost per run, GPU metrics"],
         lab: true,
       },
       {
@@ -355,10 +412,11 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       "You can stop the attacks and leaks that block AI projects in banks, healthcare and government: prompt injection, data leaking through tools, and personal data in logs. You know what HIPAA, India's DPDP Act and the EU AI Act mean for your design.",
     tools: ["AI security", "Prompt injection", "Guardrails", "PII redaction", "RBAC", "Audit logs", "HIPAA", "DPDP", "EU AI Act", "VPC", "Air-gapped deployment"],
     build: "A hardened agent that blocks an injection attack, redacts personal data, and logs every tool call",
+    cloud: { aws: ["Bedrock Guardrails", "AgentCore Identity", "AgentCore Policy", "KMS"], azure: ["Azure AI Content Safety", "Microsoft Entra ID", "Key Vault"], gcp: ["Model Armor", "Agent Identity", "Agent Gateway", "Cloud KMS"] },
     sections: [
       {
         title: "Attacks and defences",
-        items: ["Prompt injection and data leaks through tools", "Input and output guardrails"],
+        items: ["Prompt injection and data leaks through tools", "Input and output guardrails with Bedrock Guardrails (Azure AI Content Safety, Google Model Armor compared)"],
         lab: true,
       },
       {
@@ -381,6 +439,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       "You can use AI to help run systems: spot anomalies in platform metrics, group noisy alerts, and let an agent suggest fixes with a human approving. You can show the cost of every request and cut it.",
     tools: ["AIOps", "Anomaly detection", "Alert correlation", "Runbooks", "AI FinOps", "Cost per request", "Model routing", "Caching"],
     build: "An AIOps assistant that detects an anomaly, groups the alerts, and proposes a fix for a human to approve",
+    cloud: { aws: ["CloudWatch anomaly detection", "Cost Explorer", "Bedrock prompt caching"], azure: ["Azure Monitor", "Cost Management"], gcp: ["Cloud Monitoring", "Gemini Cloud Assist", "Cloud Billing reports"] },
     sections: [
       {
         title: "AIOps",

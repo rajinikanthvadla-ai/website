@@ -488,7 +488,7 @@ export default async function MasterclassPage() {
             <section id="full-syllabus" className="scroll-mt-24">
               <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">AI Platform Engineering syllabus: {MLOPS_MASTERCLASS_SYLLABUS.length} modules in 20 weeks</h2>
               <p className="text-base text-slate-600 mb-4 leading-relaxed">
-                Checked against 21 real 2026 job posts for MLOps, LLMOps and AI platform roles in India, the US, the UK and Singapore. Every module tells you what you can do after it and what you build. Open any module to see its topics.
+                Checked against 21 real 2026 job posts for MLOps, LLMOps and AI platform roles in India, the US, the UK and Singapore. Every module shows what you can do after it, the AWS, Azure and Google Cloud services you use, and what you build.
               </p>
               <MasterclassPath />
               <p className="text-[13px] text-slate-600 mt-4">

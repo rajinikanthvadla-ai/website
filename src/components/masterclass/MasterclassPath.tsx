@@ -1,76 +1,197 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
 import {
+  CLOUD_AI_SERVICE_MAP,
   MLOPS_MASTERCLASS_SYLLABUS,
   MLOPS_PHASES,
 } from "@/lib/masterclass-syllabus";
+import type { MasterclassModule } from "@/lib/masterclass-syllabus";
 
-const PHASE_STYLE: Record<number, { card: string; badge: string; dot: string }> = {
-  1: { card: "border-blue-200 bg-blue-50/60", badge: "bg-blue-700", dot: "text-blue-700" },
-  2: { card: "border-teal-200 bg-teal-50/60", badge: "bg-teal-700", dot: "text-teal-700" },
-  3: { card: "border-orange-200 bg-orange-50/60", badge: "bg-orange-600", dot: "text-orange-700" },
-};
+const PHASE = {
+  1: { band: "from-blue-700 to-blue-600", soft: "bg-blue-50 border-blue-200", text: "text-blue-700", tick: "text-blue-600" },
+  2: { band: "from-teal-700 to-teal-600", soft: "bg-teal-50 border-teal-200", text: "text-teal-700", tick: "text-teal-600" },
+  3: { band: "from-orange-600 to-amber-500", soft: "bg-orange-50 border-orange-200", text: "text-orange-700", tick: "text-orange-600" },
+} as const;
 
-/**
- * Curriculum board for the masterclass: a 3-phase roadmap on top, then one row per module
- * with its outcome, what the student builds, the tools, and the topics.
- * Same expand/collapse behavior and chrome family as FdeSyllabusBoard.
- */
-export default function MasterclassPath() {
-  const labTotal = useMemo(
-    () => MLOPS_MASTERCLASS_SYLLABUS.reduce((n, m) => n + m.sections.filter((s) => s.lab).length, 0),
-    [],
-  );
-  const [openIds, setOpenIds] = useState<Set<number>>(() => new Set([1]));
+const CLOUDS = [
+  { key: "aws", label: "AWS", chip: "bg-amber-50 border-amber-200 text-amber-900", dot: "bg-amber-500" },
+  { key: "azure", label: "Azure", chip: "bg-sky-50 border-sky-200 text-sky-900", dot: "bg-sky-600" },
+  { key: "gcp", label: "Google Cloud", chip: "bg-emerald-50 border-emerald-200 text-emerald-900", dot: "bg-emerald-600" },
+] as const;
 
-  useEffect(() => {
-    function openLinkedModule() {
-      const match = /^#module-(\d+)$/.exec(window.location.hash);
-      if (!match) return;
-      const module = Number(match[1]);
-      setOpenIds((previous) => (previous.has(module) ? previous : new Set([...previous, module])));
-    }
+function pad(n: number) {
+  return n < 10 ? `0${n}` : `${n}`;
+}
 
-    openLinkedModule();
-    window.addEventListener("hashchange", openLinkedModule);
-    return () => window.removeEventListener("hashchange", openLinkedModule);
-  }, []);
-
-  function toggleModule(id: number) {
-    setOpenIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
+function ModuleCard({ mod }: { mod: MasterclassModule }) {
+  const p = PHASE[mod.phase];
+  const labs = mod.sections.filter((s) => s.lab).length;
 
   return (
-    <div className="space-y-5">
-      {/* Roadmap board: the whole path at a glance */}
-      <ol className="grid gap-3 md:grid-cols-3 list-none m-0 p-0" aria-label="Course roadmap">
+    <article id={`module-${mod.module}`} className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <header className={`bg-gradient-to-r ${p.band} px-5 py-4 text-white sm:px-6`}>
+        <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-white/85">
+          <span>Module {pad(mod.module)}</span>
+          <span aria-hidden>·</span>
+          <span>{mod.duration}</span>
+          {labs ? (
+            <span className="ml-auto rounded-full bg-white/20 px-2.5 py-0.5 normal-case tracking-normal">{labs} hands-on labs</span>
+          ) : null}
+        </div>
+        <h3 className="mt-1 font-sans text-[21px] font-extrabold leading-snug sm:text-[23px]">{mod.title}</h3>
+      </header>
+
+      <div className="px-5 py-5 sm:px-6">
+        <p className={`text-[12px] font-bold uppercase tracking-wider ${p.text}`}>After this module you can</p>
+        <p className="mt-1 text-[16px] leading-[1.65] text-slate-800">{mod.summary}</p>
+
+        <div className={`mt-5 grid gap-6 ${mod.cloud ? "lg:grid-cols-[1.45fr_1fr]" : ""}`}>
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-wider text-slate-500">What you will learn</p>
+            <ul className="mt-2 space-y-3">
+              {mod.sections.map((section) => (
+                <li key={section.title}>
+                  <p className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-slate-900">
+                    <span className={p.tick} aria-hidden>
+                      ✔
+                    </span>
+                    {section.title}
+                    {section.lab ? (
+                      <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Lab</span>
+                    ) : null}
+                  </p>
+                  <ul className="mt-1 space-y-0.5 pl-6">
+                    {section.items.map((item) => (
+                      <li key={item} className="text-[15px] leading-[1.55] text-slate-600">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {mod.cloud ? (
+            <aside className="rounded-xl border border-slate-200 bg-slate-50 p-4" aria-label={`Cloud services in module ${mod.module}`}>
+              <p className="text-[12px] font-bold uppercase tracking-wider text-slate-500">Cloud services you will use</p>
+              <div className="mt-3 space-y-3">
+                {CLOUDS.map((c) => (
+                  <div key={c.key}>
+                    <p className="flex items-center gap-2 text-[13px] font-bold text-slate-800">
+                      <span className={`h-2.5 w-2.5 rounded-full ${c.dot}`} aria-hidden />
+                      {c.label}
+                    </p>
+                    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      {mod.cloud![c.key].map((svc) => (
+                        <li key={svc} className={`rounded-md border px-2 py-0.5 text-[13px] font-medium ${c.chip}`}>
+                          {svc}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </aside>
+          ) : null}
+        </div>
+      </div>
+
+      <footer className={`flex items-start gap-3 border-t px-5 py-4 sm:px-6 ${p.soft}`}>
+        <span className="mt-0.5 text-[18px]" aria-hidden>
+          🛠️
+        </span>
+        <p className="text-[16px] leading-[1.55] text-slate-900">
+          <span className={`font-bold ${p.text}`}>You build: </span>
+          <span className="font-semibold">{mod.build}</span>
+        </p>
+      </footer>
+    </article>
+  );
+}
+
+/** Same job on AWS, Azure and Google Cloud. */
+export function CloudServicesMatrix() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
+        <h3 className="font-sans text-[19px] font-extrabold text-slate-900">One job, three clouds</h3>
+        <p className="mt-1 text-[15px] text-slate-600">
+          Learn the idea once, then use it on any cloud. Names are current as of December 2026.
+        </p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
+          <thead>
+            <tr className="text-[12px] font-bold uppercase tracking-wider text-slate-500">
+              <th className="px-5 py-3">What you need</th>
+              {CLOUDS.map((c) => (
+                <th key={c.key} className="px-4 py-3">
+                  <span className="inline-flex items-center gap-2">
+                    <span className={`h-2.5 w-2.5 rounded-full ${c.dot}`} aria-hidden />
+                    {c.label}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {CLOUD_AI_SERVICE_MAP.map((row, i) => (
+              <tr key={row.job} className={i % 2 ? "bg-slate-50/70" : "bg-white"}>
+                <th scope="row" className="px-5 py-2.5 font-semibold text-slate-900">
+                  {row.job}
+                </th>
+                <td className="px-4 py-2.5 text-slate-700">{row.aws}</td>
+                <td className="px-4 py-2.5 text-slate-700">{row.azure}</td>
+                <td className="px-4 py-2.5 text-slate-700">{row.gcp}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Full, always-open curriculum: stats, 3-phase roadmap, one card per module
+ * (outcome, topics, cloud services, build), then the cloud service map.
+ */
+export default function MasterclassPath() {
+  const labTotal = MLOPS_MASTERCLASS_SYLLABUS.reduce((n, m) => n + m.sections.filter((s) => s.lab).length, 0);
+  const stats = [
+    { value: `${MLOPS_MASTERCLASS_SYLLABUS.length}`, label: "modules" },
+    { value: "20", label: "weeks live" },
+    { value: `${labTotal}`, label: "hands-on labs" },
+    { value: "3", label: "clouds: AWS, Azure, Google" },
+    { value: "4", label: "portfolio capstones" },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-center shadow-sm">
+            <dt className="sr-only">{s.label}</dt>
+            <dd className="font-sans text-[28px] font-extrabold leading-none text-slate-900">{s.value}</dd>
+            <dd className="mt-1 text-[13px] font-medium leading-snug text-slate-500">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ol className="grid gap-3 md:grid-cols-3" aria-label="Course roadmap">
         {MLOPS_PHASES.map((phase) => {
-          const style = PHASE_STYLE[phase.phase];
-          const mods = MLOPS_MASTERCLASS_SYLLABUS.filter((m) => m.phase === phase.phase);
+          const p = PHASE[phase.phase];
           return (
-            <li key={phase.phase} className={`rounded-lg border p-4 ${style.card}`}>
-              <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-slate-700">
-                <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-white text-xs ${style.badge}`}>
-                  {phase.phase}
-                </span>
-                {phase.label}
+            <li key={phase.phase} className={`rounded-2xl border p-4 ${p.soft}`}>
+              <p className={`text-[12px] font-bold uppercase tracking-wider ${p.text}`}>
+                Phase {phase.phase} · {phase.weeks}
               </p>
-              <p className="mt-1 text-[13px] font-semibold text-slate-500">{phase.weeks}</p>
-              <p className="mt-1.5 text-[15px] text-slate-700 leading-snug">{phase.tagline}</p>
-              <ul className="mt-3 space-y-1 list-none p-0">
-                {mods.map((m) => (
+              <p className="mt-0.5 font-sans text-[18px] font-extrabold text-slate-900">{phase.label}</p>
+              <p className="mt-1 text-[14px] leading-snug text-slate-600">{phase.tagline}</p>
+              <ul className="mt-3 space-y-1">
+                {MLOPS_MASTERCLASS_SYLLABUS.filter((m) => m.phase === phase.phase).map((m) => (
                   <li key={m.module}>
-                    <a
-                      href={`#module-${m.module}`}
-                      className="inline-flex min-h-9 items-baseline gap-1.5 text-[14px] font-semibold text-slate-800 hover:text-blue-700 hover:underline"
-                    >
-                      <span className={style.dot}>{m.module}.</span>
+                    <a href={`#module-${m.module}`} className="flex min-h-9 items-baseline gap-2 text-[14px] font-semibold text-slate-800 hover:text-blue-700 hover:underline">
+                      <span className={`${p.text} tabular-nums`}>{pad(m.module)}</span>
                       {m.title}
                     </a>
                   </li>
@@ -81,123 +202,13 @@ export default function MasterclassPath() {
         })}
       </ol>
 
-      <div className="rounded-lg border border-slate-200 bg-white overflow-hidden font-sans shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 bg-slate-50/80">
-          <p className="text-sm text-slate-600 leading-snug">
-            <span className="font-semibold text-slate-900">{MLOPS_MASTERCLASS_SYLLABUS.length} modules</span>
-            <span className="text-slate-300"> · </span>
-            <span className="font-semibold text-slate-900">{labTotal} hands-on labs</span>
-            <span className="text-slate-300"> · </span>
-            20 weeks · live cohort
-          </p>
-          <div className="flex items-center gap-3 text-[13px] font-semibold">
-            <button
-              type="button"
-              onClick={() => setOpenIds(new Set(MLOPS_MASTERCLASS_SYLLABUS.map((m) => m.module)))}
-              className="inline-flex min-h-11 items-center px-1 text-blue-700 hover:underline"
-            >
-              Expand all
-            </button>
-            <span className="text-slate-200" aria-hidden>
-              |
-            </span>
-            <button type="button" onClick={() => setOpenIds(new Set())} className="inline-flex min-h-11 items-center px-1 text-blue-700 hover:underline">
-              Collapse all
-            </button>
-          </div>
-        </div>
-
-        <div className="divide-y divide-slate-100" role="list">
-          {MLOPS_MASTERCLASS_SYLLABUS.map((mod) => {
-            const open = openIds.has(mod.module);
-            const panelId = `mc-mod-${mod.module}`;
-            const style = PHASE_STYLE[mod.phase];
-            const labs = mod.sections.filter((s) => s.lab).length;
-
-            return (
-              <section key={mod.module} id={`module-${mod.module}`} className="bg-white scroll-mt-24" role="listitem">
-                <h3 className="m-0 font-sans">
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    onClick={() => toggleModule(mod.module)}
-                    className="w-full flex items-start gap-3 px-5 py-4 text-left hover:bg-slate-50/70 transition-colors"
-                  >
-                    <span
-                      className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white text-sm font-bold ${style.badge}`}
-                      aria-hidden
-                    >
-                      {mod.module}
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                        <span className="text-[18px] md:text-[19px] font-bold text-slate-900 leading-snug">{mod.title}</span>
-                        <span className="text-[14px] text-slate-500 shrink-0">
-                          {mod.duration}
-                          {labs ? ` · ${labs} labs` : ""}
-                        </span>
-                      </span>
-                      <span className="mt-1 block text-[15px] text-slate-600 leading-snug">
-                        <span className="font-semibold text-orange-700">You build: </span>
-                        {mod.build}
-                      </span>
-                    </span>
-                    <span
-                      className={`mt-1.5 text-slate-400 text-lg leading-none transition-transform ${open ? "rotate-90" : ""}`}
-                      aria-hidden
-                    >
-                      ›
-                    </span>
-                  </button>
-                </h3>
-
-                {open ? (
-                  <div id={panelId} className="px-5 pb-5 md:pl-16">
-                    <div className="rounded-lg bg-slate-50 border border-slate-200 px-4 py-3">
-                      <p className="text-[12px] font-bold uppercase tracking-wide text-blue-700 mb-1">After this module you can</p>
-                      <p className="text-[16px] text-slate-800 leading-[1.6]">{mod.summary}</p>
-                    </div>
-
-                    <div className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-                      {mod.sections.map((section) => (
-                        <div key={section.title}>
-                          <p className="text-[15px] font-bold text-slate-900 leading-snug">
-                            {section.title}
-                            {section.lab ? (
-                              <span className="ml-2 inline-flex align-middle rounded bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                                Lab
-                              </span>
-                            ) : null}
-                          </p>
-                          <ul className="mt-1.5 space-y-1 list-none p-0">
-                            {section.items.map((item) => (
-                              <li key={item} className="flex gap-2 text-[15px] text-slate-700 leading-[1.55]">
-                                <span className={`shrink-0 ${style.dot}`} aria-hidden>
-                                  ✓
-                                </span>
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-
-                    <ul className="mt-4 flex flex-wrap gap-1.5 list-none p-0" aria-label={`Tools in module ${mod.module}`}>
-                      {mod.tools.map((tool) => (
-                        <li key={tool} className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[13px] text-slate-600">
-                          {tool}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </section>
-            );
-          })}
-        </div>
+      <div className="space-y-5">
+        {MLOPS_MASTERCLASS_SYLLABUS.map((mod) => (
+          <ModuleCard key={mod.module} mod={mod} />
+        ))}
       </div>
+
+      <CloudServicesMatrix />
     </div>
   );
 }
