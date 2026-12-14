@@ -20,7 +20,7 @@ const WEEKS = buildWeeks(PYTHON_OUTLINE);
 export const metadata: Metadata = {
   title: "Free Python Course for AI, ML and GenAI",
   description:
-    `Free Python course by trainer Rajinikanth Vadla for AI, ML and GenAI engineers. ${PYTHON_LESSONS.length} lessons with auto-checked exercises, ${PROJECT_LESSONS.length} GitHub projects, your first real AI call, a browser compiler and a certificate.`,
+    `Free Python course for AI, ML and GenAI engineers: ${PYTHON_LESSONS.length} lessons with auto-checked exercises, ${PROJECT_LESSONS.length} GitHub projects, a browser compiler and a certificate.`,
   keywords: [
     "Rajinikanth Vadla",
     "free python course",

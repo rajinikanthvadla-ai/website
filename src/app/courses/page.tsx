@@ -11,9 +11,9 @@ import SiteBanners from "@/components/SiteBanners";
 import { CoursePrice } from "@/components/LocalPrice";
 
 export const metadata: Metadata = {
-  title: "Live Classes and Recording Courses | MLOps, FDE, AI Automation",
+  title: "AI and MLOps Courses: Live and Recorded",
   description:
-    "Live cohorts for AI Platform Engineering and AI Automation, plus recorded FDE, masterclass self-learning recordings, and a free Python course. Rajinikanth Vadla.",
+    "Live cohorts for AI Platform Engineering and AI Automation, plus the recorded FDE course, masterclass recordings and a free Python course.",
   keywords: [
     "MLOps course",
     "FDE course",

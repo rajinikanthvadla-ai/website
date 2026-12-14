@@ -8,7 +8,7 @@ import CoursePricing from "@/components/CoursePricing";
 import { CoursePrice } from "@/components/LocalPrice";
 
 export const metadata: Metadata = {
-  title: "Enroll: MLOps, AIOps, LLMOps & Agentic AI Course – Fees & Payment",
+  title: "Enroll: AI Platform Engineering Course",
   description:
     "Enroll in the live MLOps, AIOps, LLMOps, Agentic AI, GenAI and FDE course. Live cohort with 1:1 mentorship or self-paced recordings. Secure Razorpay checkout.",
   keywords: [

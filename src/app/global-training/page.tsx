@@ -5,9 +5,9 @@ import { INTL_MARKETS, PRIMARY_INTL_SLUGS } from "@/lib/international-markets";
 import { IntlMarketCard } from "@/components/IntlSeoLanding";
 
 export const metadata: Metadata = {
-  title: "Online AI & MLOps Course Worldwide: USA, UK, Dubai, Riyadh, Doha, Europe",
+  title: "Online AI and MLOps Course Worldwide",
   description:
-    "Live online MLOps, LLMOps and AI agents course for engineers in the USA, UK, UAE, Saudi Arabia, Qatar, Europe, Canada, Australia and Singapore. Local class times and fees for each country.",
+    "Live online MLOps, LLMOps and AI agents course for engineers in the USA, UK, UAE, Saudi Arabia, Qatar, Europe and beyond, with local class times and fees.",
   keywords: [
     "MLOps course USA",
     "MLOps course UK",

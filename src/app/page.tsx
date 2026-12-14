@@ -29,10 +29,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "AI Platform Engineering Course — MLOps, AIOps, LLMOps, Agents & FDE | Rajinikanth Vadla",
+      "AI Platform Engineering Course | MLOps, AIOps | Rajinikanth",
   },
   description:
-    "Learn AI Platform Engineering (DevOps / SRE / ML → production AI platforms). Live training in MLOps, AIOps, LLMOps, AI Agents and FDE with 1:1 mentorship. 500+ engineers trained worldwide.",
+    "AI Platform Engineering training for DevOps, SRE and ML engineers: MLOps, AIOps, LLMOps, AI agents and FDE, with 1:1 mentorship. 500+ engineers trained.",
   alternates: {
     canonical: "https://rajinikanthvadla.com/",
     types: { "application/rss+xml": "https://rajinikanthvadla.com/feed.xml" },

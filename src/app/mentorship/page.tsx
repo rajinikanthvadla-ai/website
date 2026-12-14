@@ -7,9 +7,9 @@ import SuccessStories from "@/components/SuccessStories";
 import MentorshipPricing from "@/components/MentorshipPricing";
 
 export const metadata: Metadata = {
-  title: "1:1 AI & MLOps Mentorship – Personal Learning Roadmap",
+  title: "1:1 AI and MLOps Mentorship",
   description:
-    "1:1 AI and MLOps mentorship with a personal learning roadmap: weekly calls, project reviews, resume and interview prep for MLOps, LLMOps, AI agent and AI engineering roles. Online worldwide in your time zone, with secure payment.",
+    "1:1 AI and MLOps mentorship with a personal roadmap: weekly calls, project reviews, resume and interview prep for MLOps, LLMOps and AI roles. Online worldwide.",
   keywords: [
     "Rajinikanth Vadla mentorship",
     "MLOps mentor",

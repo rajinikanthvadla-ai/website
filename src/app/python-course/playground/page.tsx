@@ -8,7 +8,7 @@ import { PYTHON_LESSONS } from "@/lib/python-course";
 const CANONICAL = `${SITE.url}/python-course/playground/`;
 
 export const metadata: Metadata = {
-  title: "Online Python Compiler — Run Python in Your Browser",
+  title: "Online Python Compiler in Your Browser",
   description:
     "Free online Python compiler. Run real CPython in your browser with NumPy and pandas support. No signup, no installation, save drafts and share links.",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: CANONICAL },
   openGraph: {
-    title: "Online Python Compiler — Run Python in Your Browser",
+    title: "Online Python Compiler in Your Browser",
     description:
       "Free browser-based Python compiler with NumPy and pandas, plus AI/ML example programs.",
     url: CANONICAL,
@@ -46,6 +46,7 @@ export default function PythonPlaygroundPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
+      <h1 className="sr-only">Online Python compiler</h1>
       <Suspense
         fallback={
           <div className="max-w-5xl mx-auto px-6 py-16 text-slate-500 font-mono text-sm">

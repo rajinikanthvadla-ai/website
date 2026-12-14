@@ -43,9 +43,9 @@ import {
 } from "@/lib/sketch-assets";
 
 export const metadata: Metadata = {
-  title: "AI Automation Course | Build Company Agents | ₹20,000 Lifetime Access",
+  title: "AI Automation Course: Build AI Agents",
   description:
-    "2-month live AI Automation course: incident, RAG, MCP, HR agents. ₹20,000 with lifetime recordings, 1-on-1 mentorship. Watch free course videos on this page. Rajinikanth Vadla.",
+    "2-month live AI Automation course: incident, RAG, MCP and HR agents. ₹20,000 with lifetime recordings and 1:1 mentorship. Free course videos on this page.",
   keywords: [
     "AI automation course",
     "AI agents course",

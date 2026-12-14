@@ -24,7 +24,7 @@ export const SEO_LANDINGS: Record<string, SeoLanding> = {
   "genai-course": {
     slug: "genai-course",
     title: "GenAI Course",
-    metaTitle: "GenAI Course 2026 | Generative AI, LLMOps, RAG",
+    metaTitle: "GenAI Course Online: LLMOps and RAG",
     metaDescription:
       "GenAI course online: LLMOps, transformers, RAG, vLLM and production GenAI. Live training by Rajinikanth Vadla. Watch free GenAI course videos here.",
     keywords: [
@@ -52,9 +52,9 @@ export const SEO_LANDINGS: Record<string, SeoLanding> = {
   "ai-agents-course": {
     slug: "ai-agents-course",
     title: "AI Agents Course",
-    metaTitle: "AI Agents Course & AI Agentic Course 2026 | LangChain, CrewAI, MCP",
+    metaTitle: "AI Agents Course: LangGraph, CrewAI, MCP",
     metaDescription:
-      "AI Agents course and AI Agentic course online: LangChain, LangGraph, CrewAI, MCP, AWS Bedrock Agents. Live training by Rajinikanth Vadla. Free agent videos below.",
+      "AI agents course online: LangChain, LangGraph, CrewAI, MCP and AWS Bedrock Agents. Live training by Rajinikanth Vadla. Free agent videos below.",
     keywords: [
       "AI agents course",
       "AI agentic course",
@@ -89,7 +89,7 @@ export const SEO_LANDINGS: Record<string, SeoLanding> = {
   "aiops-training": {
     slug: "aiops-training",
     title: "AIOps Training",
-    metaTitle: "AIOps Training Online – Alert Triage, Monitoring and Runbooks",
+    metaTitle: "AIOps Training Online: Alert Triage",
     metaDescription:
       "Hands-on online AIOps training for DevOps and SRE engineers. Learn Prometheus and Grafana, triage incidents, and propose fixes with human approval.",
     keywords: ["AIOps training", "AIOps course India", "AIOps engineer training", "intelligent operations course"],
