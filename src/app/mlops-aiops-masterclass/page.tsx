@@ -85,8 +85,12 @@ const FAQS = [
     a: "MLOps keeps machine learning models running reliably, from experiment tracking to deployment and drift monitoring. LLMOps adds concerns such as prompt versioning, RAG evaluation, and token costs. AIOps uses AI to help operations teams make sense of alerts and incidents. The Masterclass includes a practical project for each area.",
   },
   {
+    q: "What is an AI Platform Engineering course?",
+    a: "An AI Platform Engineering course teaches you to build and run the systems that put AI into production: Kubernetes and GPU infrastructure, model serving, MLOps pipelines, RAG and LLM apps, agents, evaluation, observability, cost control and AIOps. This masterclass covers all of these with hands-on labs and 4 capstone projects.",
+  },
+  {
     q: "Who is this masterclass for?",
-    a: "Software engineers, DevOps engineers, data scientists, ML engineers, cloud engineers, and anyone wanting to master MLOps, LLMOps, AIOps, and AI agentic operations for production systems.",
+    a: "DevOps, SRE, cloud, platform and software engineers moving into AI, plus data scientists and ML engineers who need to take models to production. You do not need prior ML experience; the ML and LLM foundations are taught inside the program.",
   },
   {
     q: "What are the prerequisites?",
@@ -102,7 +106,7 @@ const FAQS = [
   },
   {
     q: "Do you provide job and placement assistance?",
-    a: "Yes. Resume optimization, LinkedIn review, mock interviews, salary negotiation guidance, and placement support until you land your target role.",
+    a: "Yes. The live cohort includes resume and LinkedIn review, mock interviews, salary negotiation guidance and job referrals where available. This is job support, not a job or salary guarantee. Results depend on your effort, background and the job market.",
   },
   {
     q: "How long is the complete job ready program?",
@@ -121,34 +125,82 @@ const FAQS = [
     a: "Yes, and most of the time goes there. A short private LLM module, then GenAI and RAG, agent development with frameworks and MCP, evaluation and guardrails with AgentOps, and AIOps on the platform you built.",
   },
   {
-    q: "Can I join from outside India?",
-    a: "Yes. Training is live online. Students from USA, Europe, Middle East, and other regions regularly enroll. Fees are shown in your currency in the fees section, and you pay securely through Razorpay.",
+    q: "Can I join from the USA or outside India?",
+    a: "Yes. Classes are live online, Monday to Friday 8:00 to 9:45 PM IST, which is 9:30 to 11:15 AM US Eastern and 6:30 to 8:15 AM US Pacific in winter (one hour later in US clock time from March to November), or 14:30 to 16:15 UTC. Every class is recorded, so you can catch up if the time does not suit you. The fee outside India is $599 live or $399 for recordings, paid securely through Razorpay.",
+  },
+  {
+    q: "What is the AI Platform Engineering course fee in India?",
+    a: "In India the live cohort is ₹50,000 and the recordings-only track is ₹35,000, one-time. The live fee includes mentorship and job support. Outside India the fees are $599 live and $399 for recordings.",
   },
 ] as const;
 
+const SEO_TITLE = "AI Platform Engineering Course: MLOps, LLMOps, AIOps, Agents";
+const SEO_DESCRIPTION =
+  "Live online AI Platform Engineering course for DevOps, SRE and ML engineers in India, the US and worldwide. MLOps, RAG, GPU serving, agents. Starts January 2027.";
+
 export const metadata: Metadata = {
-  title: { absolute: "AI Platform Engineering Masterclass – MLOps, LLMOps, AIOps & AI Agents" },
-  description:
-    "Live online AI platform engineering training. Build projects in MLOps, AIOps, production RAG, GPU model serving on Kubernetes, and AI agents with LangGraph and MCP.",
+  title: { absolute: SEO_TITLE },
+  description: SEO_DESCRIPTION,
   keywords: [
-    "MLOps course",
-    "AIOps course",
-    "LLMOps course",
-    "agentic AI course",
     "AI platform engineering course",
-    "Rajinikanth Vadla MLOps",
+    "AI platform engineer training",
+    "MLOps course",
+    "MLOps course India",
+    "MLOps course online USA",
+    "LLMOps course",
+    "AIOps course",
+    "agentic AI course",
+    "AI agents course with MCP",
+    "GPU model serving course vLLM Kubernetes",
+    "DevOps to MLOps course",
+    "AI infrastructure engineer course",
+    "Rajinikanth Vadla masterclass",
   ],
   alternates: { canonical: PAGE_URL },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
-    title: "MLOps, AIOps, LLMOps & Agentic AI Live Course – GenAI, FDE, AI Platform",
+    title: "AI Platform Engineering Masterclass (Live) | Rajinikanth Vadla",
     description:
-      "4-5 month live course with 150+ hours, 4 capstone projects, 1:1 mentorship and job support. Online worldwide.",
+      "4-5 month live course: MLOps, LLMOps, RAG, private LLM serving on Kubernetes, AI agents with MCP, AIOps. 150+ hours, 4 capstone projects, mentorship. India and worldwide.",
     url: PAGE_URL,
     type: "website",
     siteName: SITE.name,
-    images: [{ url: SITE.image, width: 1200, height: 630, alt: "AI Platform Engineering Masterclass" }],
+    locale: "en_IN",
+    images: [{ url: SITE.image, width: 1200, height: 630, alt: "AI Platform Engineering Masterclass by Rajinikanth Vadla" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
   },
 };
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${PAGE_URL}#webpage`,
+  url: PAGE_URL,
+  name: SEO_TITLE,
+  description: SEO_DESCRIPTION,
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  author: { "@id": `${SITE.url}/#person` },
+  about: { "@id": `${PAGE_URL}#course` },
+  mainEntity: { "@id": `${PAGE_URL}#course` },
+  primaryImageOfPage: { "@type": "ImageObject", url: `${SITE.url}/assets/og-image.jpg` },
+  inLanguage: "en",
+};
+
+/** Related pages for internal linking. Every href must be a live, indexable page. */
+const RELATED_LINKS = [
+  { href: "/roadmap/ai-platform-engineer/", label: "AI Platform Engineer roadmap", note: "Skills and order to learn them" },
+  { href: "/roadmap/mlops-engineer/", label: "MLOps Engineer roadmap", note: "What to learn and what to skip" },
+  { href: "/roadmap/llmops-engineer/", label: "LLMOps Engineer roadmap", note: "RAG, evals, serving, cost" },
+  { href: "/courses/fde/", label: "Forward Deployed AI Engineering course", note: "Recorded, self-paced FDE path" },
+  { href: "/blog/devops-to-mlops-one-clear-path-2026/", label: "DevOps to MLOps: one clear path", note: "For DevOps and SRE engineers" },
+  { href: "/blog/mlops-llmops-salaries-usa-2027/", label: "MLOps and LLMOps salaries in the USA", note: "Roles and pay ranges" },
+  { href: "/blog/mlops-jobs-india-hyderabad-2026/", label: "MLOps jobs in India", note: "What Hyderabad is hiring for" },
+  { href: "/global-training/", label: "Live training from your country", note: "Class times by time zone" },
+] as const;
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -330,12 +382,13 @@ export default async function MasterclassPage() {
 
   return (
     <div className="pb-24 lg:pb-0 bg-white relative">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <BreadcrumbJsonLd
         items={[
           { name: "Courses", path: "/courses/" },
-          { name: "MLOps, AIOps, LLMOps & Agentic AI Masterclass", path: PAGE_PATH },
+          { name: "AI Platform Engineering Masterclass", path: PAGE_PATH },
         ]}
       />
 
@@ -351,10 +404,10 @@ export default async function MasterclassPage() {
             AI Platform Engineering Masterclass
           </h1>
           <p className="max-w-xl text-lg leading-snug text-slate-100">
-            Deploy ML models, serve private LLMs on Kubernetes, and ship RAG apps and agents with evaluation and monitoring.
+            A live AI Platform Engineering course: deploy ML models, serve private LLMs on Kubernetes, and ship RAG apps and agents with evaluation and monitoring.
           </p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-            For DevOps, SRE, infrastructure, platform, software and ML engineers. Covers MLOps, LLMOps, AIOps and AgentOps.
+            For DevOps, SRE, infrastructure, platform, software and ML engineers in India, the US and worldwide. Covers MLOps, LLMOps, AIOps and AgentOps.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <EnrollButton
@@ -432,7 +485,7 @@ export default async function MasterclassPage() {
             </section>
 
             <section id="full-syllabus" className="scroll-mt-24">
-              <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">Full syllabus</h2>
+              <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">AI Platform Engineering syllabus: 9 modules</h2>
               <p className="text-sm text-slate-600 mb-4">
                 Start with cloud and MLOps, then build LLM apps, deploy private models, and operate agents in production. Open any module for its topics and build.
               </p>
@@ -453,7 +506,7 @@ export default async function MasterclassPage() {
             <MasterclassJobMatch />
 
             <section id="projects" className="scroll-mt-24">
-              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Capstone projects</h2>
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">4 capstone projects for your portfolio</h2>
               <p className="text-[13px] text-slate-600 mb-4">
                 Four portfolio pieces you can walk through line by line in a technical interview.
               </p>
@@ -471,7 +524,7 @@ export default async function MasterclassPage() {
             <GlobalClassTimes embedded />
 
             <section id="pricing" className="scroll-mt-24 border-t border-slate-200 pt-10">
-              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Fees &amp; enrollment</h2>
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course fees in India and worldwide</h2>
               <p className="text-[13px] text-slate-600 mb-5">
                 Live{" "}
                 <span className="font-semibold text-slate-800 zone-in">
@@ -516,7 +569,7 @@ export default async function MasterclassPage() {
                 ))}
               </ul>
 
-              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Description</h2>
+              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">About this AI Platform Engineering course</h2>
               <p className="text-[14px] text-slate-700 leading-relaxed mb-3">{MLOPS_PROGRAM_OVERVIEW}</p>
               <p className="text-[14px] text-slate-600 leading-relaxed mb-5">
                 Lead mentor: Rajinikanth Vadla. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions.
@@ -670,6 +723,21 @@ export default async function MasterclassPage() {
                   YouTube
                 </a>
               </p>
+            </section>
+
+            <section id="related" className="scroll-mt-24 border-t border-slate-200 pt-10" aria-labelledby="related-title">
+              <h2 id="related-title" className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Plan your path</h2>
+              <p className="text-[13px] text-slate-600 mb-4">Free roadmaps and guides to check whether this course fits your next role.</p>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {RELATED_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="block rounded-lg border border-slate-200 px-4 py-3 hover:border-blue-700">
+                      <span className="block text-[14px] font-semibold text-blue-700">{l.label}</span>
+                      <span className="block text-[13px] text-slate-600">{l.note}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section id="faq" className="scroll-mt-24 border-t border-slate-200 pt-10">

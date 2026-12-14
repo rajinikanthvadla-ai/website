@@ -9,7 +9,7 @@ export const AI_AUTOMATION_PRICE = "₹20,000";
 export const AI_AUTOMATION_PRICE_NOTE = "One-time · Lifetime recording access included";
 
 /** ISO date for pricing freshness signals — update when fees change. */
-export const PRICING_LAST_UPDATED = "2026-12-09";
+export const PRICING_LAST_UPDATED = "2026-12-14";
 
 export const SITE = {
   name: "Rajinikanth Vadla",
@@ -825,11 +825,34 @@ export const STRUCTURED_DATA = {
     provider: { "@id": "https://rajinikanthvadla.com/#organization" },
     instructor: { "@id": "https://rajinikanthvadla.com/#person" },
     teaches: [
-      "AI Platform Engineering", "MLOps", "AIOps", "LLMOps", "GenAI", "AI Agents",
-      "AI Agentic Operations", "FDE", "Forward Deployed Engineer",
-      "Kubernetes", "Docker", "MLflow", "Kubeflow", "LangChain", "RAG",
-      "AWS", "Azure", "GCP", "Job Interview Preparation", "Career Placement",
+      "AI Platform Engineering", "MLOps", "AIOps", "LLMOps", "AgentOps", "GenAI", "AI Agents",
+      "Model Context Protocol (MCP)", "LangGraph", "RAG", "Vector databases", "LLM evaluation",
+      "Private LLM serving", "vLLM", "KServe", "GPU inference", "Quantization",
+      "Kubernetes", "Docker", "Terraform", "GitOps", "Argo CD", "Prometheus", "Grafana",
+      "MLflow", "AWS", "Azure", "GCP", "AI FinOps", "Forward Deployed Engineering",
+      "AI platform engineer interview preparation",
     ],
+    audience: {
+      "@type": "EducationalAudience",
+      educationalRole: "professional",
+      audienceType: "DevOps, SRE, cloud, platform, software and ML engineers moving into production AI",
+    },
+    coursePrerequisites: [
+      "Basic programming, Python preferred",
+      "Comfort with the command line",
+    ],
+    educationalCredentialAwarded: "Certificate of completion after all 4 capstone projects",
+    syllabusSections: [
+      "Platform base: Linux, Docker, Kubernetes, Terraform, CI/CD, GitOps, monitoring",
+      "Cloud, data and MLOps",
+      "LLM foundations",
+      "Inference, prompts, context and memory",
+      "Retrieval and RAG",
+      "Private LLM serving on GPUs and Kubernetes",
+      "Agent development with tools and MCP",
+      "Security, LLMOps and AgentOps",
+      "Cost, AIOps and the FDE capstone",
+    ].map((name, i) => ({ "@type": "Syllabus", name: `Module ${i + 1}: ${name}` })),
     hasCourseInstance: [
       {
         "@type": "CourseInstance",
@@ -841,13 +864,14 @@ export const STRUCTURED_DATA = {
         courseWorkload: "PT150H",
         courseSchedule: {
           "@type": "Schedule",
-          repeatFrequency: "Daily",
+          repeatFrequency: "Weekly",
+          duration: "PT1H45M",
           byDay: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           startTime: "20:00",
           endTime: "21:45",
           scheduleTimezone: "Asia/Kolkata",
         },
-        instructor: { "@type": "Person", name: "Rajinikanth Vadla" },
+        instructor: { "@id": "https://rajinikanthvadla.com/#person" },
         offers: [
           {
             "@type": "Offer",
@@ -879,7 +903,7 @@ export const STRUCTURED_DATA = {
         courseMode: "online",
         inLanguage: "en",
         courseWorkload: "PT150H",
-        instructor: { "@type": "Person", name: "Rajinikanth Vadla" },
+        instructor: { "@id": "https://rajinikanthvadla.com/#person" },
         offers: [
           {
             "@type": "Offer",

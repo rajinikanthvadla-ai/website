@@ -197,6 +197,7 @@ export default function MasterclassPath() {
           })}
         </div>
       </div>
+
     </div>
   );
 }

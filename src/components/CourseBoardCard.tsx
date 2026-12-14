@@ -199,7 +199,7 @@ export default function CourseBoardCard({ course }: { course: CourseListing }) {
 
       <div className="flex flex-1 flex-col p-5">
         <p className="text-sm leading-relaxed text-slate-600 mb-1.5">{course.blurb}</p>
-        <p className="text-xs text-slate-500 mb-4">
+        <p className="text-[13px] text-slate-500 mb-4">
           <span className="font-bold uppercase tracking-wide text-slate-700">For </span>
           {course.audience}
         </p>

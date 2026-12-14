@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   MLOPS_MASTERCLASS_SYLLABUS,
   MLOPS_PHASES,
@@ -81,6 +82,13 @@ export default function MasterclassTimeline() {
           </section>
         );
       })}
+
+      <p className="mt-10 text-center text-sm text-slate-600">
+        Module jump links:{" "}
+        <Link href="/mlops-aiops-masterclass/#full-syllabus" className="font-semibold text-blue-700 hover:underline">
+          Open the full syllabus
+        </Link>
+      </p>
     </div>
   );
 }

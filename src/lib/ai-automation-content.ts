@@ -393,7 +393,7 @@ export const AI_AUTOMATION_FAQS = [
   { q: "What business metrics will I learn?", a: "Time saved, cost reduced, ticket deflection, onboarding speed, and ROI narratives, packaged in one-pagers and dashboards leadership actually reads." },
   { q: "I am MLOps / Data Science / QA, is this for me?", a: "Yes. Whatever your role today, MLOps, Data Science, AI Engineer, QA, DevOps, developer, or student, this course turns you into the person who builds AI automations inside your organization. If you can code in Python or JavaScript, you're ready." },
   { q: "Can my workplace automation idea become part of the syllabus?", a: "Absolutely. Bring your org's problems and automation ideas. We discuss them live, build the best ones in cohort, and they get recorded and added to the evolving syllabus for all students, lifetime access included." },
-  { q: "How do I enroll?", a: "WhatsApp (+91-9100028801) or Topmate. Reply within 24 hours. Limited seats." },
+  { q: "How do I enroll?", a: "WhatsApp (+91-9100028801) or Topmate. Reply within 24 hours." },
 ];
 
 export const AI_AUTOMATION_PREREQUISITES = [

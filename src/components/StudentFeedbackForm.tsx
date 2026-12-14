@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { LINKS } from "@/lib/constants";
 import {
@@ -10,9 +10,13 @@ import {
 } from "@/lib/student-testimonials";
 import { isSupabaseConfigured } from "@/lib/supabase-client";
 
-const COURSES = [
+const MASTERCLASS_COURSES = [
   "MLOps · AIOps · LLMOps Masterclass (Live)",
   "MLOps Masterclass (Recordings)",
+] as const;
+
+const COURSES = [
+  ...MASTERCLASS_COURSES,
   "AI-Powered Automation",
   "1:1 Mentorship",
   "Community / YouTube member",
@@ -21,10 +25,18 @@ const COURSES = [
 
 type Status = "idle" | "submitting" | "done" | "error";
 
+/** Bots fill forms instantly; real students take longer than this. */
+const MIN_FILL_MS = 4000;
+
 export default function StudentFeedbackForm() {
   const params = useSearchParams();
   const access = params.get("k") || params.get("access") || "";
   const allowed = useMemo(() => isValidFeedbackAccess(access), [access]);
+  // Separate link per course: /student-feedback/?k=CODE&course=masterclass
+  const masterclassOnly = (params.get("course") || "").toLowerCase() === "masterclass";
+  const courseOptions: readonly string[] = masterclassOnly ? MASTERCLASS_COURSES : COURSES;
+  const startedAt = useRef(Date.now());
+  const [website, setWebsite] = useState(""); // honeypot: humans never see or fill this
   const storageReady = isSupabaseConfigured();
   const expectedConfigured = Boolean(getFeedbackAccessToken());
 
@@ -42,6 +54,11 @@ export default function StudentFeedbackForm() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!allowed) return;
+    // Spam guard: silently drop bot submissions (honeypot filled or instant submit).
+    if (website.trim() || Date.now() - startedAt.current < MIN_FILL_MS) {
+      setStatus("done");
+      return;
+    }
     setStatus("submitting");
     setError("");
 
@@ -49,7 +66,7 @@ export default function StudentFeedbackForm() {
       name,
       roleTitle,
       city,
-      course,
+      course: courseOptions.includes(course) ? course : courseOptions[0],
       rating,
       quote,
       linkedinUrl,
@@ -112,7 +129,7 @@ export default function StudentFeedbackForm() {
     <div className="panel p-6 md:p-8">
       <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-2">Private student form</p>
       <h1 className="font-display text-2xl md:text-3xl font-bold text-slate-900 mb-2">
-        Share your feedback with Rajinikanth Vadla
+        {masterclassOnly ? "Masterclass feedback for Rajinikanth Vadla" : "Share your feedback with Rajinikanth Vadla"}
       </h1>
       <p className="text-slate-600 text-sm leading-relaxed mb-6">
         Write honestly about the training or mentorship. Submissions stay pending until he approves them for the
@@ -127,6 +144,13 @@ export default function StudentFeedbackForm() {
       ) : null}
 
       <form onSubmit={onSubmit} className="space-y-4">
+        {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+        <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+          <label>
+            Website
+            <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+          </label>
+        </div>
         <label className="block">
           <span className="text-sm font-semibold text-slate-900">Your name *</span>
           <input
@@ -163,13 +187,15 @@ export default function StudentFeedbackForm() {
         </div>
 
         <label className="block">
-          <span className="text-sm font-semibold text-slate-900">Which program?</span>
+          <span className="text-sm font-semibold text-slate-900">
+            {masterclassOnly ? "Which masterclass option did you take?" : "Which program?"}
+          </span>
           <select
             value={course}
             onChange={(e) => setCourse(e.target.value)}
             className="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none bg-white"
           >
-            {COURSES.map((c) => (
+            {courseOptions.map((c) => (
               <option key={c} value={c}>
                 {c}
               </option>

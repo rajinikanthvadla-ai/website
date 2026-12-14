@@ -18,8 +18,8 @@ export type InboxConfig = {
   /** Long free text. */
   body: (r: Row) => string;
   searchColumns: string[];
-  /** Leads only: offer "Add to activity feed". */
-  activityAction?: (r: Row) => string;
+  /** Leads only: offer "Add to activity feed". Returns a suggested action, or null when the interest is unclear. */
+  activityAction?: (r: Row) => string | null;
 };
 
 const STATUS_TONE: Record<string, "blue" | "orange" | "green" | "red" | "slate"> = {
@@ -100,11 +100,13 @@ export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; c
   async function addToActivity(r: Row) {
     if (!config.activityAction) return;
     const first = String(r.name || "").trim().split(/\s+/)[0];
-    const action = config.activityAction(r);
-    const ok = confirm(
-      `Show "${first} ${action}" on the website?\n\nOnly if ${first} really did this and is OK being shown (first name only).`,
+    // The suggestion is only a starting point: the admin must confirm what this person actually bought.
+    const typed = prompt(
+      `What did ${first} actually buy or book? This text is shown publicly after "${first}".\n\nOnly continue if ${first} really did this and is OK being shown (first name and place only).`,
+      config.activityAction(r) ?? "",
     );
-    if (!ok) return;
+    const action = (typed ?? "").trim().slice(0, 80);
+    if (!action) return;
     const { error: e } = await db.from("site_activity").insert({
       first_name: first,
       city: String(r.country || "").slice(0, 40),
@@ -264,11 +266,15 @@ export const LEADS_CONFIG: InboxConfig = {
   body: (r) => r.message || "",
   searchColumns: ["name", "email", "whatsapp", "interest", "message"],
   activityAction: (r) => {
+    // Map each lead interest to what that product really is. Unknown interests return null so nothing false is suggested.
     const i = String(r.interest || "").toLowerCase();
     if (i.includes("mentor")) return "booked a 1:1 mentorship session";
+    if (i.includes("fde") || i.includes("forward deployed")) return "joined the Forward Deployed AI Engineering course";
     if (i.includes("automation")) return "joined the AI Automation course";
-    if (i.includes("record")) return "bought the course recordings";
-    return "joined the MLOps and LLMOps cohort";
+    if (i.includes("resume")) return "booked a resume review";
+    if (i.includes("record")) return "bought the masterclass recordings";
+    if (i.includes("masterclass") || i.includes("mlops") || i.includes("platform")) return "joined the AI Platform Engineering Masterclass";
+    return null;
   },
 };
 
