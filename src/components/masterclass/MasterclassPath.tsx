@@ -24,6 +24,7 @@ function pad(n: number) {
 function ModuleCard({ mod }: { mod: MasterclassModule }) {
   const p = PHASE[mod.phase];
   const labs = mod.sections.filter((s) => s.lab).length;
+  const topicCount = mod.sections.reduce((n, s) => n + s.items.length, 0);
 
   return (
     <article id={`module-${mod.module}`} className="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -46,28 +47,42 @@ function ModuleCard({ mod }: { mod: MasterclassModule }) {
         <div className={`mt-5 grid gap-6 ${mod.cloud ? "lg:grid-cols-[1.45fr_1fr]" : ""}`}>
           <div>
             <p className="text-[12px] font-bold uppercase tracking-wider text-slate-500">What you will learn</p>
-            <ul className="mt-2 space-y-3">
+            <ul className="mt-2 space-y-1.5">
               {mod.sections.map((section) => (
-                <li key={section.title}>
-                  <p className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-slate-900">
-                    <span className={p.tick} aria-hidden>
-                      ✔
-                    </span>
-                    {section.title}
-                    {section.lab ? (
-                      <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Lab</span>
-                    ) : null}
-                  </p>
-                  <ul className="mt-1 space-y-0.5 pl-6">
-                    {section.items.map((item) => (
-                      <li key={item} className="text-[15px] leading-[1.55] text-slate-600">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                <li key={section.title} className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-slate-900">
+                  <span className={p.tick} aria-hidden>
+                    ✔
+                  </span>
+                  {section.title}
+                  {section.lab ? (
+                    <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Lab</span>
+                  ) : null}
                 </li>
               ))}
             </ul>
+            <details className="group mt-3">
+              <summary className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[15px] font-semibold ${p.text} hover:underline`}>
+                <span className="group-open:hidden">See all {topicCount} topics</span>
+                <span className="hidden group-open:inline">Hide topics</span>
+                <span className="transition-transform group-open:rotate-90" aria-hidden>
+                  ›
+                </span>
+              </summary>
+              <div className="mt-2 space-y-3 border-l-2 border-slate-200 pl-4">
+                {mod.sections.map((section) => (
+                  <div key={section.title}>
+                    <p className="text-[15px] font-bold text-slate-800">{section.title}</p>
+                    <ul className="mt-0.5 space-y-0.5">
+                      {section.items.map((item) => (
+                        <li key={item} className="text-[15px] leading-[1.55] text-slate-600">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
           </div>
 
           {mod.cloud ? (
