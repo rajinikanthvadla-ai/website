@@ -5,12 +5,12 @@ export const FDE_COURSE = {
   path: "/courses/fde/",
   title: "Forward Deployed AI Engineering: From Customer Problem to Production",
   shortTitle: "Forward Deployed AI Engineering",
-  eyebrow: "Recorded course · Self-paced · Lifetime access",
+  eyebrow: "Launching soon · Self-paced video course · Lifetime access",
   tagline: "Own a customer AI outcome, from a messy brief to a production handover.",
   heroSub:
-    "A recorded course by Rajinikanth Vadla, built from what real FDE job posts ask for. Take one incomplete customer brief (enterprise incident triage) through discovery, a full-stack build, RAG, agents and MCP, enterprise integrations, evals, security, cost, and cloud deployment. Then ship a demo, runbook, and reusable playbook, and practise FDE interviews on it.",
-  format: "Recorded video lessons + hands-on labs",
-  pace: "Self-paced. Start any day.",
+    "A self-paced video course by Rajinikanth Vadla, built from what real FDE job posts ask for. Take one incomplete customer brief (enterprise incident triage) through discovery, a full-stack build, RAG, agents and MCP, enterprise integrations, evals, security, cost, and cloud deployment. Then ship a demo, runbook, and reusable playbook, and practise FDE interviews on it.",
+  format: "Video lessons + hands-on labs (launching soon)",
+  pace: "Self-paced after launch.",
   /** Optional. Empty hides the runtime line. */
   totalRuntime: "",
   /** One-time recorded course price (set 9 Dec 2026: lower price, higher volume). */
@@ -28,9 +28,9 @@ export const FDE_COURSE = {
     description: "A free look at how this recorded FDE course teaches customer discovery and delivery.",
     uploadDate: "",
   },
-  priceNote: "One-time payment. Lifetime access. Free updates.",
+  priceNote: "Price at launch. One-time payment, lifetime access, free updates. No payment now.",
   earlyAccessNote:
-    "Early access: the first modules are ready now and new modules are released every week. You get every module as it is published, plus lifetime access.",
+    "Launching soon: recording starts this month. Join the free waitlist and get Module 1 on WhatsApp the day it releases. New modules follow every week.",
   language: "English",
   level: "Intermediate",
   lastUpdatedLabel: "12/2026",
@@ -45,7 +45,7 @@ export const FDE_COURSE = {
 
 /** Short facts under the hero CTA. */
 export const FDE_PROOF = [
-  { label: "Format", value: "Recorded, self-paced" },
+  { label: "Format", value: "Self-paced video (launching soon)" },
   { label: "Access", value: "Lifetime" },
   { label: "Modules", value: "10, with labs" },
   { label: "You ship", value: "Demo + playbook" },
@@ -409,7 +409,7 @@ export const FDE_ENROL_STEPS = [
 export const FDE_FAQS = [
   {
     q: "Is this a live course?",
-    a: "No. It is a recorded, self-paced course. You can start any day and watch the lessons on your own schedule. There are no fixed class times. It is in early access: the first modules are ready now and new modules are released every week, and you get each one as it is published.",
+    a: "No. It is a recorded, self-paced course. You can start any day and watch the lessons on your own schedule. There are no fixed class times. It is launching soon: recording starts this month and new modules release every week after launch. Join the free waitlist to get Module 1 first.",
   },
   {
     q: "How long do I get access?",
@@ -540,7 +540,7 @@ export const FDE_SCHEMA = {
             category: "Paid",
             price: String(FDE_COURSE.priceInr),
             priceCurrency: "INR",
-            availability: "https://schema.org/InStock",
+            availability: "https://schema.org/PreOrder",
             url: `${SITE_URL}${FDE_COURSE.path}`,
             description: "India price, one-time, lifetime access.",
           },
@@ -551,7 +551,7 @@ export const FDE_SCHEMA = {
                   category: "Paid",
                   price: String(FDE_PRICE_USD),
                   priceCurrency: "USD",
-                  availability: "https://schema.org/InStock",
+                  availability: "https://schema.org/PreOrder",
                   url: `${SITE_URL}${FDE_COURSE.path}`,
                   description: "International price, one-time, lifetime access.",
                 },

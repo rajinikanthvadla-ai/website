@@ -6,6 +6,56 @@ import { LINKS } from "@/lib/constants";
 import YouTubeMembershipSection from "@/components/YouTubeMembershipSection";
 import CoursePricing from "@/components/CoursePricing";
 import { CoursePrice } from "@/components/LocalPrice";
+import { COURSE_PAYMENT_PAGES, COURSE_PLANS } from "@/lib/course-pricing";
+
+const btnPrimary =
+  "block text-center rounded-lg font-semibold bg-blue-700 hover:bg-blue-800 text-white py-4 px-5 text-base transition-colors";
+const btnSecondary =
+  "block text-center rounded-lg font-semibold border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white py-3 px-5 text-sm transition-colors";
+
+/** Real pay buttons at the top of the page. Clarity showed visitors clicking the old plain-text lines here. */
+function HeroPayButtons() {
+  const live = COURSE_PLANS.find((p) => p.id === "live")!;
+  const rec = COURSE_PLANS.find((p) => p.id === "recordings")!;
+  const block = (zone: "C" | "A", cls: string, note: React.ReactNode) => (
+    <div className={`${cls} max-w-2xl mx-auto text-left`}>
+      <div className="grid sm:grid-cols-2 gap-3">
+        <a href={COURSE_PAYMENT_PAGES[zone].live ?? LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+          Pay {live.prices[zone]} · Live cohort →
+        </a>
+        <a href={COURSE_PAYMENT_PAGES[zone].recordings ?? LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={btnSecondary + " sm:py-4"}>
+          Pay {rec.prices[zone]} · Recordings →
+        </a>
+      </div>
+      <p className="text-sm text-slate-600 mt-3 text-center">{note}</p>
+    </div>
+  );
+  return (
+    <>
+      {block(
+        "C",
+        "zone-in",
+        <>Secure Razorpay checkout: UPI, cards, net banking. Instant email receipt, WhatsApp joining details within 24 hours.</>,
+      )}
+      {block(
+        "A",
+        "zone-gl",
+        <>
+          Secure Razorpay checkout in USD: Visa, Mastercard, Amex. Prefer Wise or bank transfer?{" "}
+          <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+            Message on WhatsApp
+          </a>
+          .
+        </>,
+      )}
+      <p className="text-center mt-4 text-sm">
+        <a href="#pricing" className="text-blue-700 font-semibold hover:underline">
+          Not sure? Compare the two plans ↓
+        </a>
+      </p>
+    </>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Enroll: AI Platform Engineering Course",
@@ -36,20 +86,7 @@ export default function EnrollPage() {
             Live cohort or self-paced recordings with Rajinikanth Vadla. Same instructor, same 150+ hours. Your local
             price shows below — pay and start building production AI systems.
           </p>
-          <div className="max-w-2xl mx-auto grid sm:grid-cols-2 gap-3 text-left text-sm">
-            <div className="panel p-4 border-l-4 border-l-blue-700">
-              <p className="font-bold text-slate-900 mb-1">In India</p>
-              <p className="text-slate-600 leading-relaxed">
-                Pay on Razorpay with UPI, cards, or net banking. Instant receipt, then WhatsApp joining details.
-              </p>
-            </div>
-            <div className="panel p-4 border-l-4 border-l-orange-500">
-              <p className="font-bold text-slate-900 mb-1">Outside India</p>
-              <p className="text-slate-600 leading-relaxed">
-                Pay in USD on Razorpay (cards), or message WhatsApp for Wise / bank transfer. Same live cohort.
-              </p>
-            </div>
-          </div>
+          <HeroPayButtons />
         </div>
       </section>
 
@@ -59,10 +96,10 @@ export default function EnrollPage() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="panel p-6 border-l-4 border-l-orange-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wide text-orange-600">Recorded course</span>
+              <span className="text-[11px] font-bold uppercase tracking-wide text-orange-600">Launching soon</span>
               <h2 className="font-display font-bold text-xl text-slate-900 mt-1">Forward Deployed AI Engineering</h2>
               <p className="text-sm text-slate-600 mt-1">
-                Recorded and self-paced. Start any day. ₹12,999 / $299 one-time, lifetime access.
+                Self-paced video course, launching soon. Join the free waitlist; launch price ₹12,999 / $299 one-time.
               </p>
             </div>
             <Link

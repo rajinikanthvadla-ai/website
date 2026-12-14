@@ -41,6 +41,8 @@ export const LINKS = {
     "https://wa.me/919100028801?text=Hi%20Rajinikanth,%20I%20want%20to%20know%20batch%20details%20and%20syllabus",
   whatsappAutomation:
     "https://wa.me/919100028801?text=Hi%20Rajinikanth,%20I%20am%20interested%20in%20the%20AI-Powered%20Automation%20Efficiency%20course.%20Please%20share%20details.",
+  whatsappFdeWaitlist:
+    "https://wa.me/919100028801?text=Hi%20Rajinikanth%2C%20please%20add%20me%20to%20the%20Forward%20Deployed%20AI%20Engineering%20(FDE)%20course%20waitlist.%20Send%20me%20Module%201%20when%20it%20releases.",
   whatsappFde:
     "https://wa.me/919100028801?text=Hi%20Rajinikanth%2C%20I%20want%20to%20buy%20the%20recorded%20Forward%20Deployed%20AI%20Engineering%20course%20(self-paced).%20Please%20share%20access%20and%20payment%20details.",
   whatsappChannel: "https://whatsapp.com/channel/0029VbBxmp7Fy7262q1Ti72e",
@@ -539,7 +541,7 @@ export const COURSES: CourseListing[] = [
     title: "Forward Deployed AI Engineering",
     description:
       "Recorded, self-paced FDE course: customer problem to production on one incident triage case. Labs, evals, security, cost sheet, demo, and playbook. Lifetime access.",
-    blurb: "One customer case from messy brief to demo and playbook. Recorded. Start any day.",
+    blurb: "One customer case from messy brief to demo and playbook. Launching soon: join the free waitlist.",
     features: [
       "10 modules with labs + interview prep",
       "Lifetime access + updates",

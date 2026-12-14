@@ -33,7 +33,7 @@ const COURSE_INCLUDES = [
   { label: "Brief, security, cost, runbook templates", icon: "doc" },
   { label: "Lifetime access and free updates", icon: "infinity" },
   { label: "Ask Rajinikanth in the course WhatsApp group", icon: "chat" },
-  { label: "Self-paced. Start any day", icon: "clock" },
+  { label: "Self-paced after launch", icon: "clock" },
 ] as const;
 
 export const metadata: Metadata = {
@@ -85,6 +85,8 @@ const faqSchema = {
   })),
 };
 
+/** true until Module 1 is recorded: buttons join a free WhatsApp waitlist, no payment taken. */
+const FDE_WAITLIST = true;
 const HAS_PRICE = Boolean(FDE_COURSE.priceDisplay && FDE_COURSE.priceUsdDisplay);
 const HAS_PREVIEW = Boolean(FDE_COURSE.previewVideo.id);
 
@@ -107,13 +109,13 @@ function BuyButton({ className, track }: { className: string; track: string }) {
       {FDE_PAY.map((p) => (
         <a
           key={p.zone}
-          href={p.href || LINKS.whatsappFde}
+          href={FDE_WAITLIST ? LINKS.whatsappFdeWaitlist : p.href || LINKS.whatsappFde}
           target="_blank"
           rel="noopener noreferrer"
           className={`${p.zone} ${className}`}
           data-track={track}
         >
-          {p.href ? `Pay ${p.price}` : "Enroll now"}
+          {FDE_WAITLIST ? "Join the free waitlist" : p.href ? `Pay ${p.price}` : "Enroll now"}
         </a>
       ))}
     </>
@@ -330,7 +332,7 @@ export default async function FdeCoursePage() {
                 </>
               ) : null}
               <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide bg-orange-500 text-white">
-                Early access
+                Launching soon
               </span>
             </div>
 
@@ -518,7 +520,7 @@ export default async function FdeCoursePage() {
                     </div>
                   </dl>
                   <p className="text-[16px] text-slate-700 leading-[1.6] mb-3">
-                    He records the lessons and built the labs. Focus is production delivery:
+                    He is recording the lessons and built the labs. Focus is production delivery:
                     evals, security, cost, and handover, not tool tours.
                   </p>
                   <ul className="space-y-1.5">
@@ -609,7 +611,7 @@ export default async function FdeCoursePage() {
           <p className="font-bold text-slate-900 text-sm leading-none">
             <Price />
           </p>
-          <p className="text-[12px] text-slate-500 mt-1 truncate">Early access · Lifetime access</p>
+          <p className="text-[12px] text-slate-500 mt-1 truncate">Launching soon · No payment now</p>
         </div>
         <BuyButton
           className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-orange-500 text-white"

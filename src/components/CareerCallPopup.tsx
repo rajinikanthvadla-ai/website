@@ -15,6 +15,7 @@ const HIDE_ON = [
   /^\/admin/,
   /^\/student-feedback/,
   /^\/enroll(\/|$)/,
+  /^\/courses(\/|$)/, // course pages: Clarity showed the popup X was the top click on FDE
   /^\/mlops-aiops-masterclass(\/|$)/,
   /^\/free-career-call(\/|$)/,
   /^\/privacy-policy(\/|$)/,
