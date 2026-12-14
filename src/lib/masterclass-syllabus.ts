@@ -4,7 +4,7 @@ export type SyllabusSection = {
   lab?: boolean;
 };
 
-export type MasterclassPhase = 1 | 2 | 3;
+export type MasterclassPhase = 1 | 2 | 3 | 4;
 
 export type MasterclassModule = {
   module: number;
@@ -45,9 +45,10 @@ export const CLOUD_AI_SERVICE_MAP: CloudServiceRow[] = [
 ];
 
 export const MLOPS_PHASES: { phase: MasterclassPhase; label: string; weeks: string; tagline: string }[] = [
-  { phase: 1, label: "Platform and MLOps", weeks: "Weeks 1-5", tagline: "Run it. Kubernetes, AWS, and a classic ML model that retrains and rolls back on its own." },
-  { phase: 2, label: "LLM systems", weeks: "Weeks 6-12", tagline: "Build it. LLM basics, RAG with evals, and your own private LLM on GPUs." },
-  { phase: 3, label: "Agents and operations", weeks: "Weeks 13-20", tagline: "Trust it. Agents, LLMOps, security, AIOps, a customer capstone, and interview prep." },
+  { phase: 1, label: "DevOps and cloud AI", weeks: "Weeks 1-3", tagline: "Kubernetes, Terraform, CI/CD, and the AI services on AWS, Azure and Google Cloud." },
+  { phase: 2, label: "MLOps", weeks: "Weeks 4-5", tagline: "A model that retrains, gets promoted only if it is better, and rolls back on drift." },
+  { phase: 3, label: "LLMOps", weeks: "Weeks 6-12", tagline: "LLM basics, RAG with evals, and your own private LLM on GPUs." },
+  { phase: 4, label: "AgentOps and AIOps", weeks: "Weeks 13-20", tagline: "Agents with MCP, LLMOps in production, security, AIOps, capstone and interview prep." },
 ];
 
 export const MLOPS_PROGRAM_OVERVIEW =
@@ -159,7 +160,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 3,
-    phase: 1,
+    phase: 2,
     title: "MLOps: only what jobs ask for",
     duration: "Weeks 4-5",
     summary:
@@ -213,7 +214,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 4,
-    phase: 2,
+    phase: 3,
     title: "LLM foundations, prompts, context and memory",
     duration: "Weeks 6-7",
     summary:
@@ -254,7 +255,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 5,
-    phase: 2,
+    phase: 3,
     title: "RAG: answer from your own documents, with evals",
     duration: "Weeks 8-10",
     summary:
@@ -296,7 +297,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 6,
-    phase: 2,
+    phase: 3,
     title: "Run your own LLM: GPUs, vLLM, KServe and fine-tuning",
     duration: "Weeks 11-12",
     summary:
@@ -334,7 +335,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 7,
-    phase: 3,
+    phase: 4,
     title: "Build AI agents with tools and MCP",
     duration: "Weeks 13-14",
     summary:
@@ -377,7 +378,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 8,
-    phase: 3,
+    phase: 4,
     title: "LLMOps and AgentOps: ship, watch, roll back",
     duration: "Weeks 15-16",
     summary:
@@ -405,7 +406,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 9,
-    phase: 3,
+    phase: 4,
     title: "AI security, guardrails and compliance",
     duration: "Week 17",
     summary:
@@ -432,7 +433,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 10,
-    phase: 3,
+    phase: 4,
     title: "AIOps and AI cost control",
     duration: "Week 18",
     summary:
@@ -455,7 +456,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   },
   {
     module: 11,
-    phase: 3,
+    phase: 4,
     title: "Customer capstone and interview prep",
     duration: "Weeks 19-20",
     summary:
