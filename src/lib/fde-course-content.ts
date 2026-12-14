@@ -29,12 +29,12 @@ export const FDE_COURSE = {
     uploadDate: "",
   },
   priceNote: "One-time payment. Lifetime access. Free updates.",
+  earlyAccessNote:
+    "Early access: the first modules are ready now and new modules are released every week. You get every module as it is published, plus lifetime access.",
   language: "English",
   level: "Intermediate",
   lastUpdatedLabel: "12/2026",
   instructorName: "Rajinikanth Vadla",
-  /** Razorpay (or other) checkout URL. Empty = WhatsApp enroll. */
-  checkoutUrl: "",
   prerequisite: "Python and API basics. You already know how to code.",
   positioning:
     "Designed for engineers who already code and want to practise customer discovery, delivery, and handover. You finish with a working demo and a playbook that you can explain in an FDE interview.",
@@ -409,7 +409,7 @@ export const FDE_ENROL_STEPS = [
 export const FDE_FAQS = [
   {
     q: "Is this a live course?",
-    a: "No. It is a recorded, self-paced course. You can start any day and watch the lessons on your own schedule. There are no fixed class times.",
+    a: "No. It is a recorded, self-paced course. You can start any day and watch the lessons on your own schedule. There are no fixed class times. It is in early access: the first modules are ready now and new modules are released every week, and you get each one as it is published.",
   },
   {
     q: "How long do I get access?",
@@ -465,7 +465,7 @@ export const FDE_FAQS = [
   },
   {
     q: "Who teaches the course?",
-    a: "Rajinikanth Vadla recorded every lesson and built the labs.",
+    a: "Rajinikanth Vadla records the lessons and built the labs.",
   },
 ] as const;
 

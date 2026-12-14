@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -19,13 +18,16 @@ import {
 } from "@/lib/fde-course-content";
 
 const PAGE_URL = `${SITE.url}${FDE_COURSE.path}`;
-const BUY_HREF = FDE_COURSE.checkoutUrl || LINKS.whatsappFde;
-const BUY_LABEL = FDE_COURSE.checkoutUrl ? "Buy course" : "Enroll on WhatsApp";
+/** Razorpay page per visitor zone (.zone-in = India, .zone-gl = everyone else). Empty link falls back to WhatsApp. */
+const FDE_PAY = [
+  { zone: "zone-in", href: LINKS.razorpayFdeIndia, price: FDE_COURSE.priceDisplay },
+  { zone: "zone-gl", href: LINKS.razorpayFdeGlobal, price: FDE_COURSE.priceUsdDisplay },
+] as const;
 const SEO_TITLE = "Forward Deployed Engineer (FDE) Course | Rajinikanth Vadla";
 const SEO_DESCRIPTION = "Self-paced Forward Deployed Engineer training. Build and deploy an agentic AI incident triage assistant with RAG and MCP in 10 hands-on labs.";
 
 const COURSE_INCLUDES = [
-  { label: "10 recorded modules, 10 hands-on labs", icon: "play" },
+  { label: "10 modules, 10 hands-on labs (new modules weekly)", icon: "play" },
   { label: "Agents and MCP, evals, cloud deploy", icon: "folder" },
   { label: "FDE interview prep module", icon: "doc" },
   { label: "Brief, security, cost, runbook templates", icon: "doc" },
@@ -99,11 +101,22 @@ function Price() {
   );
 }
 
-function BuyButton({ className, track, children }: { className: string; track: string; children?: ReactNode }) {
+function BuyButton({ className, track }: { className: string; track: string }) {
   return (
-    <a href={BUY_HREF} target="_blank" rel="noopener noreferrer" className={className} data-track={track}>
-      {children ?? BUY_LABEL}
-    </a>
+    <>
+      {FDE_PAY.map((p) => (
+        <a
+          key={p.zone}
+          href={p.href || LINKS.whatsappFde}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${p.zone} ${className}`}
+          data-track={track}
+        >
+          {p.href ? `Pay ${p.price}` : "Enroll now"}
+        </a>
+      ))}
+    </>
   );
 }
 
@@ -203,6 +216,9 @@ function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingC
           <Price />
         </p>
         <p className="text-[13px] text-slate-500 mt-2">{FDE_COURSE.priceNote}</p>
+        <p className="mt-2 rounded border border-orange-200 bg-orange-50 px-2.5 py-2 text-[12px] leading-snug text-orange-900">
+          {FDE_COURSE.earlyAccessNote}
+        </p>
         {ratingAvg !== null ? (
           <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-600">
             <Stars rating={ratingAvg} />
@@ -215,6 +231,15 @@ function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingC
           className="mt-4 block w-full text-center px-4 py-3.5 rounded-lg text-[15px] font-bold bg-orange-500 text-white hover:bg-orange-600"
           track="FDE course: sticky enroll"
         />
+        <a
+          href={LINKS.whatsappFde}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 block text-center text-[13px] font-semibold text-blue-700 hover:underline"
+          data-track="FDE course: questions whatsapp"
+        >
+          Questions? WhatsApp
+        </a>
         <p className="mt-2 text-center text-[12px] text-slate-500">
           Full lifetime access ·{" "}
           <Link href="/refund-policy/" className="underline hover:text-slate-700">
@@ -303,11 +328,10 @@ export default async function FdeCoursePage() {
                     ·
                   </span>
                 </>
-              ) : (
-                <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide bg-orange-500 text-white">
-                  New
-                </span>
-              )}
+              ) : null}
+              <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide bg-orange-500 text-white">
+                Early access
+              </span>
             </div>
 
             <p className="text-[13px] text-slate-300 mb-2">
@@ -494,7 +518,7 @@ export default async function FdeCoursePage() {
                     </div>
                   </dl>
                   <p className="text-[16px] text-slate-700 leading-[1.6] mb-3">
-                    Every lesson and lab in this course is recorded and built by him. Focus is production delivery:
+                    He records the lessons and built the labs. Focus is production delivery:
                     evals, security, cost, and handover, not tool tours.
                   </p>
                   <ul className="space-y-1.5">
@@ -585,14 +609,12 @@ export default async function FdeCoursePage() {
           <p className="font-bold text-slate-900 text-sm leading-none">
             <Price />
           </p>
-          <p className="text-[12px] text-slate-500 mt-1 truncate">Self-paced · Lifetime access</p>
+          <p className="text-[12px] text-slate-500 mt-1 truncate">Early access · Lifetime access</p>
         </div>
         <BuyButton
           className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-orange-500 text-white"
           track="FDE course: mobile sticky enroll"
-        >
-          {BUY_LABEL}
-        </BuyButton>
+        />
       </div>
     </div>
   );

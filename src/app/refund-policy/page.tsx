@@ -4,7 +4,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { LINKS } from "@/lib/constants";
 
 /** Update this date whenever the policy text changes. */
-const POLICY_UPDATED = "6 November 2026";
+const POLICY_UPDATED = "14 December 2026";
 
 export const metadata: Metadata = {
   title: "Refund & Batch Transfer Policy",
@@ -24,16 +24,17 @@ const SECTIONS: { title: string; points: string[] }[] = [
     ],
   },
   {
-    title: "Recordings only",
+    title: "Recorded courses",
     points: [
       "Recordings are delivered right after payment, so they are not refundable.",
-      "You can upgrade to the live cohort later by paying the difference, if seats are available.",
+      "This covers the Masterclass recordings plan and the recorded Forward Deployed AI Engineering course. FDE is in early access: modules already published are delivered right after payment, and new modules are added to your access as they are released.",
+      "You can upgrade from the Masterclass recordings to the live cohort later by paying the difference, if seats are available.",
     ],
   },
   {
     title: "Other live programs",
     points: [
-      "The same rules apply to AI-Powered Automation, Forward Deployed AI Engineering and earlier customized batches: no cash refund, but you can move to a later batch.",
+      "The same rules apply to AI-Powered Automation and earlier customized batches: no cash refund, but you can move to a later batch.",
     ],
   },
   {

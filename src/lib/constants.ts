@@ -31,6 +31,9 @@ export const LINKS = {
   razorpayMentorshipIndia: "https://rzp.io/rzp/GQKc2Ix",
   razorpayMentorshipGlobal: "https://rzp.io/rzp/JwBDvBI",
   razorpayCourseGlobal: "https://rzp.io/rzp/PNbOdXn",
+  /** FDE course Razorpay pages: owner will add Razorpay link. Empty = the button opens WhatsApp. */
+  razorpayFdeIndia: "",
+  razorpayFdeGlobal: "",
   aiopsMastery: "https://topmate.io/rajinikanthvadla/new/EjSiaf7TdI",
   aiopsMasteryEnroll: "https://topmate.io/rajinikanthvadla/2056044/pay",
   whatsapp: "https://wa.me/919100028801",
@@ -127,7 +130,7 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "Forward Deployed AI Engineering",
         href: "/courses/fde",
         description: "Recorded · self-paced · customer problem to production",
-        badge: "NEW",
+        badge: "EARLY ACCESS",
       },
       {
         label: "AI-Powered Automation",
@@ -539,7 +542,7 @@ export const COURSES: CourseListing[] = [
       "Lifetime access + updates",
       "Portfolio demo + playbook",
     ],
-    badge: "NEW",
+    badge: "EARLY ACCESS",
     href: "/courses/fde",
     ctaText: "Open FDE course",
     featured: true,
