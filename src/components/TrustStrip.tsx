@@ -21,7 +21,15 @@ export default function TrustStrip({ refundNote }: TrustStripProps) {
         {STATS.slice(0, 3).map((stat) => (
           <div key={stat.label} className="panel p-4 text-center">
             <p className="text-2xl md:text-3xl font-bold text-stone-900">{stat.value}</p>
-            <p className="text-xs uppercase tracking-wide text-stone-500 mt-1">{stat.label}</p>
+            <p className="text-xs uppercase tracking-wide text-stone-500 mt-1">
+              {stat.href?.startsWith("http") ? (
+                <a href={stat.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  {stat.label}
+                </a>
+              ) : (
+                stat.label
+              )}
+            </p>
           </div>
         ))}
       </div>

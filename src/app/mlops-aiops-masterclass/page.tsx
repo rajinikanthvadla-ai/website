@@ -331,7 +331,7 @@ function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingC
           <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-600">
             <Stars rating={ratingAvg} />
             <span className="font-bold text-amber-700">{ratingAvg.toFixed(1)}</span>
-            <span className="text-slate-400">({ratingCount} ratings)</span>
+            <span className="text-slate-400">Masterclass student reviews ({ratingCount})</span>
           </p>
         ) : (
           <p className="mt-2 text-[13px] text-slate-600">
@@ -435,7 +435,7 @@ export default async function MasterclassPage() {
           <p className="mt-3 text-sm text-slate-300">
             Led by <a href="#instructor" className="font-semibold text-blue-200 underline underline-offset-2">Rajinikanth Vadla</a>
             {ratingAvg !== null && (
-              <> · <a href="#reviews" className="text-blue-200 underline underline-offset-2">{ratingAvg.toFixed(1)}/5 from {ratingCount} ratings</a></>
+              <> · <a href="#reviews" className="text-blue-200 underline underline-offset-2">{ratingAvg.toFixed(1)}/5 · Masterclass student reviews ({ratingCount})</a></>
             )}
           </p>
         </div>
@@ -672,7 +672,7 @@ export default async function MasterclassPage() {
                       <div className="mt-2">
                         <Stars rating={ratingAvg} size="lg" />
                       </div>
-                      <p className="text-[13px] text-slate-600 mt-1">Course Rating</p>
+                      <p className="text-[13px] text-slate-600 mt-1">Masterclass student reviews ({ratingCount})</p>
                     </div>
                   ) : null}
                   <p className="text-[13px] text-slate-600 self-end">

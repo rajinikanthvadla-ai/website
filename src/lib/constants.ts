@@ -225,10 +225,13 @@ export const NAV_ITEMS: { label: string; href: string }[] = NAV_GROUPS.flatMap((
   group.links.map(({ label, href }) => ({ label, href })),
 );
 
+/** The one public trainer rating used site-wide (verifiable on Topmate). */
+export const PUBLIC_RATING = { value: "4.7/5", label: "15 Topmate reviews", href: "https://topmate.io/rajinikanthvadla" } as const;
+
 export const STATS: { value: string; label: string; href?: string }[] = [
   { value: "500+", label: "Engineers Trained" },
   { value: "50+", label: "Enterprise Projects" },
-  { value: "4.9★", label: "Session Feedback", href: "#student-feedbacks" },
+  PUBLIC_RATING,
   { value: "60%", label: "Avg. Reported Hike*" },
 ];
 

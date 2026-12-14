@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LINKS } from "@/lib/constants";
+import { LINKS, PUBLIC_RATING } from "@/lib/constants";
 import SectionHeader from "./SectionHeader";
 import CTASection from "./CTASection";
 import SuccessStories from "./SuccessStories";
@@ -67,7 +67,7 @@ export default function TrainingPageLayout({
                 <span className="text-stone-900 font-medium">{title}</span>
               </nav>
               <div className="flex flex-wrap gap-2 mb-5">
-                <span className="border border-stone-300 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-600">4.9 / 5</span>
+                <span className="border border-stone-300 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-600">{PUBLIC_RATING.value} · {PUBLIC_RATING.label}</span>
                 <span className="border border-stone-300 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-600">500+ enrolled</span>
                 <span className="border border-accent-200 bg-accent-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent-800">2026 skills</span>
               </div>

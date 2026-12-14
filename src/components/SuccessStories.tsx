@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { SUCCESS_STORIES, TEXT_TESTIMONIALS, LINKS } from "@/lib/constants";
+import { SUCCESS_STORIES, TEXT_TESTIMONIALS, LINKS, PUBLIC_RATING } from "@/lib/constants";
 import { encodePublicPath } from "@/lib/encodePublicPath";
 
 type Props = {
@@ -130,7 +130,7 @@ export default function SuccessStories({ compact = false }: Props) {
           {[
             { value: "500+", label: "People through programs" },
             { value: "60%", label: "Avg. reported hike*" },
-            { value: "4.9★", label: "Session feedback" },
+            PUBLIC_RATING,
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="font-display text-3xl md:text-4xl font-bold text-slate-900 stat-number">{stat.value}</div>

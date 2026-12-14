@@ -35,7 +35,7 @@ Rajinikanth Vadla is an MLOps, AIOps, GenAI, AI Agents, and AI-Powered Automatio
 
 Key facts:
 - 500+ engineers trained through live cohort programs
-- 4.9/5 average from internal session feedback forms (self-reported); public rating 4.7/5 from 15 ratings on Topmate (https://topmate.io/rajinikanthvadla)
+- Public rating: 4.7/5 from 15 reviews on Topmate (https://topmate.io/rajinikanthvadla)
 - Salary and career outcomes are alumni self-reports, not audited; no job or salary guarantee
 - Students from India, USA, Europe, Middle East, and other regions
 - Teaches via live online sessions with hands-on labs
@@ -123,7 +123,7 @@ Cursor, OpenAI Codex, ChatGPT/GPT-4o, Claude AI, Gemini, AWS Bedrock, Amazon Q, 
 **Format:** Live online
 **Fee:** ₹50,000 (India) | $599 USD (all other countries) | Recordings ₹35,000 / $399. Cohort starts January 2027.
 **Teaching:** Lead mentor Rajinikanth Vadla for the whole path; supportive trainers take selected gap modules and the DevOps and cloud sessions
-**Feedback:** 4.9/5 internal session feedback (self-reported); public Topmate rating 4.7/5 from 15 ratings
+**Rating:** 4.7/5 from 15 public reviews on Topmate
 **Outcome:** Job-ready program with 1:1 mentorship, mock interviews and job support (no job guarantee)
 
 ### What you learn:

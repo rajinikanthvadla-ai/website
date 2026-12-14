@@ -151,7 +151,7 @@ function HeroSection() {
                 <div className="font-display text-2xl font-bold text-[#0f172a]">{s.value}</div>
                 <div className="text-xs text-slate-500">
                   {s.href ? (
-                    <a href={s.href} className="underline decoration-slate-300 underline-offset-2 hover:text-[#0f172a]">
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline decoration-slate-300 underline-offset-2 hover:text-[#0f172a]">
                       {s.label}
                     </a>
                   ) : (
