@@ -10,12 +10,28 @@ import {
 import { SITE } from "@/lib/constants";
 import CTASection from "@/components/CTASection";
 import ContinueLearning from "@/components/python-course/ContinueLearning";
-import WeekGrid from "@/components/python-course/WeekGrid";
-import { SketchCard } from "@/components/python-course/sketches";
+import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
+import {
+  BTN_ON_DARK,
+  BTN_PRIMARY,
+  COURSE_CARD,
+  CourseBody,
+  CourseCurriculumLayout,
+  CourseEnrollCard,
+  CourseHero,
+} from "@/components/course/CourseTemplate";
 import { buildWeeks } from "@/lib/python-course/weeks";
 
 const CANONICAL = `${SITE.url}/python-course/`;
 const WEEKS = buildWeeks(PYTHON_OUTLINE);
+const PYTHON_CURRICULUM: CourseModule[] = WEEKS.map((week) => ({
+  n: week.number,
+  title: week.title,
+  when: `About ${Math.max(1, Math.round(week.minutes / 60))} h`,
+  count: `${week.lessons.length} lessons`,
+  learn: week.lessons.map((lesson) => ({ label: `${lesson.title} · ${lesson.minutes} min`, href: `/python-course/${lesson.slug}/` })),
+  build: { label: "Week project", text: week.project },
+}));
 
 export const metadata: Metadata = {
   title: "Free Python Course for AI, ML and GenAI",
@@ -134,68 +150,90 @@ export default function PythonCoursePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <section className="border-b-2 border-slate-900 bg-[#fdfcf8] py-12 md:py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-start">
-            <div>
-              <span className="notion-eyebrow">
-                <span className="notion-eyebrow-dot" />
-                Start here · Free · Nothing to install
-              </span>
-              <h1 className="font-display text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
-                Learn Python the easy way for AI, ML and GenAI
-              </h1>
-              <p className="text-lg text-slate-800 leading-relaxed mb-3">
-                Python is a programming language. You write short instructions, and the computer follows them from
-                top to bottom. AI and ML teams use it to clean data, check scores, and call models.
-              </p>
-              <div className="my-5">
-                <ContinueLearning weeks={WEEKS} />
-              </div>
-              <p className="text-slate-700 leading-relaxed">
-                Short lessons and a live editor in the browser, taught by Rajinikanth Vadla. Every lesson ends with
-                an exercise that checks your answer. Then build {PROJECT_LESSONS.length} projects for your GitHub
-                and make your first real AI call on your own laptop, for free.
-              </p>
-            </div>
-            <div className="hidden lg:block">
-              <SketchCard
-                kind="model"
-                title="Rows of data flowing into a model, then a keep decision"
-                caption="This is the shape of the course: plain Python first, then data flowing into a model."
-              />
-            </div>
-          </div>
+      <CourseHero
+        crumbs={[{ label: "All courses", href: "/courses/" }, { label: "Free Python course" }]}
+        badge="Free · Nothing to install"
+        badgeTone="blue"
+        titleLead="Learn Python for"
+        titleAccent="AI, ML and GenAI"
+        subtitle="Short lessons with a live editor in your browser. Every lesson ends with an exercise that checks your answer, then you build real projects for your GitHub."
+        meta={[
+          { icon: "level", text: "Complete beginner" },
+          { icon: "time", text: `About ${Math.round(TOTAL_COURSE_MINUTES / 60)} h at your pace` },
+          { icon: "code", text: "Live editor in the browser" },
+          { icon: "cert", text: "Free certificate" },
+        ]}
+        byline="Taught by Rajinikanth Vadla. No signup: your progress saves on this device."
+        actions={
+          <>
+            <Link href={`/python-course/${PYTHON_LESSONS[0].slug}/`} className={BTN_PRIMARY} data-track="Python course: hero start">
+              Start lesson 1 free <span aria-hidden>→</span>
+            </Link>
+            <a href="#weeks" className={BTN_ON_DARK}>
+              See the 6-week path
+            </a>
+          </>
+        }
+        stats={[
+          { v: "6", l: "weeks" },
+          { v: `${PYTHON_LESSONS.length}`, l: "short lessons" },
+          { v: `${PROJECT_LESSONS.length}`, l: "projects" },
+          { v: "₹0", l: "cost" },
+        ]}
+        tabs={[
+          { href: "#weeks", label: "Curriculum", icon: "curriculum" },
+          { href: "#certificate", label: "Certificate", icon: "projects" },
+          { href: "#practice", label: "Practice", icon: "overview" },
+          { href: "#faq", label: "FAQs", icon: "faq" },
+        ]}
+        layers={[
+          { label: "GenAI apps", note: "LLM calls and bots" },
+          { label: "ML", note: "Spam filter project" },
+          { label: "Real code", note: "Functions and classes" },
+          { label: "Python basics", note: "Talk to Python" },
+        ]}
+      />
 
-          <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              { value: "6 weeks", label: `${PYTHON_LESSONS.length} short lessons` },
-              { value: String(PROJECT_LESSONS.length), label: "Projects" },
-              { value: `${Math.round(TOTAL_COURSE_MINUTES / 60)}h`, label: "At your pace" },
-              { value: "₹0", label: "Cost" },
-            ].map((stat) => (
-              <div key={stat.label} className="border-2 border-slate-900 rounded-lg p-3 bg-white">
-                <dt className="font-display text-2xl font-bold text-slate-900">{stat.value}</dt>
-                <dd className="text-xs font-bold uppercase tracking-wide text-slate-600 mt-1">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <CourseCurriculumLayout
+        id="weeks"
+        curriculum={
+          <CourseCurriculum
+            modules={PYTHON_CURRICULUM}
+            unit="Week"
+            headingLead="Your 6-week"
+            headingAccent="path"
+            subline="About 30 minutes a day. Read a little, predict the output, run the code, then pass a quick exercise."
+            learnLabel="Lessons"
+          />
+        }
+        card={
+          <CourseEnrollCard
+            badge="Free course"
+            title="Start learning today"
+            sub="No signup · nothing to install"
+            price="₹0"
+            subPrice="Free forever · certificate included"
+            cta={<ContinueLearning weeks={WEEKS} />}
+            includes={[
+              `${PYTHON_LESSONS.length} short lessons with a live editor`,
+              "An exercise that checks every lesson",
+              `${PROJECT_LESSONS.length} projects for your GitHub`,
+              "Your first real AI call on your own laptop",
+              "Downloadable certificate with your name",
+            ]}
+            proof={[
+              { v: "6", l: "weeks" },
+              { v: `${PROJECT_LESSONS.length}`, l: "projects" },
+              { v: "₹0", l: "cost" },
+            ]}
+          />
+        }
+      />
 
-      <section id="weeks" className="py-12 md:py-16 bg-white border-b-2 border-slate-900 scroll-mt-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="font-display text-3xl font-bold text-slate-900 mb-2">Your 6-week path</h2>
-          <p className="text-slate-700 max-w-2xl leading-relaxed mb-6">
-            About 30 minutes a day. Every lesson is small steps: read a little, predict the output, run the code, then
-            pass a quick exercise. Each week ends with something you can show.
-          </p>
-          <WeekGrid weeks={WEEKS} />
-        </div>
-      </section>
+      <CourseBody>
 
-      <section className="py-14 md:py-16 bg-[#ecfdf5] border-b-2 border-slate-900">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="certificate" className={`scroll-mt-24 ${COURSE_CARD}`}>
+        <div>
           <div className="grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
             <div>
               <span className="notion-eyebrow">
@@ -243,8 +281,8 @@ export default function PythonCoursePage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-16 bg-slate-50 border-b-2 border-slate-900">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="practice" className={`scroll-mt-24 ${COURSE_CARD}`}>
+        <div>
           <div className="mb-8">
             <span className="notion-eyebrow">
               <span className="notion-eyebrow-dot" />
@@ -273,8 +311,8 @@ export default function PythonCoursePage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-slate-50 border-b-2 border-slate-900">
-        <div className="max-w-4xl mx-auto px-6">
+      <section id="faq" className={`scroll-mt-24 ${COURSE_CARD}`}>
+        <div>
           <h2 className="font-display text-3xl font-bold text-slate-900 mb-8">Frequently asked questions</h2>
           <div className="space-y-3">
             {FAQS.map((faq) => (
@@ -292,8 +330,8 @@ export default function PythonCoursePage() {
         </div>
       </section>
 
-      <section className="py-14 bg-white border-b-2 border-slate-900">
-        <div className="max-w-4xl mx-auto px-6">
+      <section id="next" className={`scroll-mt-24 ${COURSE_CARD}`}>
+        <div>
           <h2 className="font-display text-2xl font-bold text-slate-900 mb-4">Where to go after Python</h2>
           <p className="text-slate-600 leading-relaxed mb-5">
             Python is stage one with Rajinikanth Vadla. Next: production MLOps in the live cohort, or study the free guides first.
@@ -340,6 +378,8 @@ export default function PythonCoursePage() {
           </div>
         </div>
       </section>
+
+      </CourseBody>
 
       <CTASection
         title="Learn production MLOps with the same trainer"

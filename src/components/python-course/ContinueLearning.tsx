@@ -34,16 +34,16 @@ export default function ContinueLearning({ weeks }: { weeks: CourseWeek[] }) {
   useEffect(() => setToday(pickToday(weeks)), [weeks]);
 
   return (
-    <div className="rounded-2xl border-2 border-slate-900 bg-white p-5 shadow-[4px_4px_0_#0f172a]">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
       <p className="text-[13px] font-semibold text-slate-600">
         Week {today.week.number} · {today.done} of {today.week.lessons.length} done
       </p>
-      <p className="mt-1 font-display text-xl md:text-2xl font-bold leading-snug text-slate-900">
+      <p className="mt-1 text-[16px] font-bold leading-snug text-slate-900">
         {today.started ? "Today" : "Start here"}: {today.title} · {today.minutes} min
       </p>
       <Link
         href={`/python-course/${today.slug}/`}
-        className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl bg-[#c2410c] px-4 text-[16px] font-bold text-white shadow-[0_8px_20px_rgba(194,65,12,0.28)] hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
       >
         {today.started ? "Continue" : "Start lesson 1"} &rarr;
       </Link>
