@@ -9,7 +9,7 @@ export const AI_AUTOMATION_PRICE = "₹20,000";
 export const AI_AUTOMATION_PRICE_NOTE = "One-time · Lifetime recording access included";
 
 /** ISO date for pricing freshness signals — update when fees change. */
-export const PRICING_LAST_UPDATED = "2026-12-14";
+export const PRICING_LAST_UPDATED = "2026-12-15";
 
 export const SITE = {
   name: "Rajinikanth Vadla",
@@ -633,7 +633,7 @@ export const HOME_PAGE_FAQS = [
   },
   {
     q: "Is training live or recorded?",
-    a: "Masterclass and Automation cohorts are live with Q&A and recordings. The Forward Deployed AI Engineering course is recorded and self-paced (start any day). Mentorship for paid programs is on WhatsApp, available worldwide online.",
+    a: "Masterclass and Automation cohorts are live with Q&A and recordings. The Forward Deployed AI Engineering course is a recorded, self-paced course launching soon (join the free waitlist). Mentorship for paid programs is on WhatsApp, available worldwide online.",
   },
   {
     q: "Can I join from another country or timezone?",

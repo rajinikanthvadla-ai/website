@@ -82,7 +82,7 @@ export default function SyllabusPage() {
       id: "fde",
       badge: "Recorded",
       title: "Forward Deployed AI Engineering",
-      detail: `Self-paced · ${FDE_MODULES.length} modules · start any day`,
+      detail: `Self-paced · ${FDE_MODULES.length} modules · launching soon`,
       price: <>{FDE_COURSE.priceDisplay} / {FDE_COURSE.priceUsdDisplay} one-time</>,
       href: "/courses/fde/#curriculum",
     },

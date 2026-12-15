@@ -53,7 +53,7 @@ export const FDE_PROOF = [
 
 /** Blue strip under the hero. */
 export const FDE_INCLUDES = [
-  { label: "Start", value: "Any day" },
+  { label: "Start", value: "Launching soon" },
   { label: "Lessons", value: "Recorded HD video" },
   { label: "Labs", value: "Code + datasets" },
   { label: "Access", value: "Lifetime" },
@@ -409,7 +409,7 @@ export const FDE_ENROL_STEPS = [
 export const FDE_FAQS = [
   {
     q: "Is this a live course?",
-    a: "No. It is a recorded, self-paced course. You can start any day and watch the lessons on your own schedule. There are no fixed class times. It is launching soon: recording starts this month and new modules release every week after launch. Join the free waitlist to get Module 1 first.",
+    a: "No. It is a recorded, self-paced course. After launch you can start any day and watch the lessons on your own schedule. There are no fixed class times. It is launching soon: recording starts this month and new modules release every week after launch. Join the free waitlist to get Module 1 first.",
   },
   {
     q: "How long do I get access?",
@@ -528,7 +528,7 @@ export const FDE_SCHEMA = {
   // Add courseWorkload (e.g. "PT28H") once the final video hours are known.
   hasCourseInstance: {
     "@type": "CourseInstance",
-    name: "Recorded, self-paced (start any day)",
+    name: "Recorded, self-paced (launching soon)",
     courseMode: "online",
     instructor: { "@id": `${SITE_URL}/#person` },
   },
