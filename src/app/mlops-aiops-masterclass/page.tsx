@@ -245,9 +245,10 @@ export default async function MasterclassPage() {
 
       <MasterclassCourseShell />
 
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 md:py-12">
+      <div className="bg-slate-50 pb-16">
+      <div className="mx-auto max-w-5xl px-4 pt-2 sm:px-6 md:pt-4">
           <div className="space-y-10 md:space-y-12">
-            <section id="hands-on-training" className="scroll-mt-24" aria-labelledby="hands-on-training-title">
+            <section id="hands-on-training" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8" aria-labelledby="hands-on-training-title">
               <h2 id="hands-on-training-title" className="mb-2 font-sans text-2xl font-bold text-slate-900">What you’ll build in the Masterclass</h2>
               <p className="mb-4 text-sm text-slate-600">
                 Choose the skill you want to learn first and jump straight to the syllabus module.
@@ -275,9 +276,11 @@ export default async function MasterclassPage() {
               </div>
             </section>
 
-            <MasterclassJobMatch />
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
+              <MasterclassJobMatch />
+            </div>
 
-            <section id="projects" className="scroll-mt-24">
+            <section id="projects" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">4 capstone projects for your portfolio</h2>
               <p className="text-[13px] text-slate-600 mb-4">
                 Four portfolio pieces you can walk through line by line in a technical interview.
@@ -293,9 +296,11 @@ export default async function MasterclassPage() {
               </ul>
             </section>
 
-            <GlobalClassTimes embedded />
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
+              <GlobalClassTimes embedded />
+            </div>
 
-            <section id="pricing" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="pricing" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course fees in India and worldwide</h2>
               <p className="text-[13px] text-slate-600 mb-5">
                 Live{" "}
@@ -330,7 +335,7 @@ export default async function MasterclassPage() {
               </div>
             </section>
 
-            <section>
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Requirements</h2>
               <ul className="space-y-2 mb-6">
                 {MLOPS_PREREQUISITES.map((item) => (
@@ -385,7 +390,7 @@ export default async function MasterclassPage() {
               </p>
             </section>
 
-            <section id="instructor" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="instructor" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Instructor</h2>
               <div className="flex gap-4 items-start">
                 <Image
@@ -435,7 +440,7 @@ export default async function MasterclassPage() {
             </section>
 
             {ratingCount > 0 ? (
-              <section id="reviews" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <section id="reviews" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
                 <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-5">Student reviews</h2>
                 <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 mb-6">
                   {ratingAvg !== null ? (
@@ -474,7 +479,7 @@ export default async function MasterclassPage() {
               </section>
             ) : null}
 
-            <section id="course-videos" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="course-videos" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course videos</h2>
               <p className="text-[13px] text-slate-600 mb-5">
                 Live-class recordings from Rajinikanth Vadla&apos;s YouTube channel.
@@ -497,7 +502,7 @@ export default async function MasterclassPage() {
               </p>
             </section>
 
-            <section id="related" className="scroll-mt-24 border-t border-slate-200 pt-10" aria-labelledby="related-title">
+            <section id="related" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8" aria-labelledby="related-title">
               <h2 id="related-title" className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Plan your path</h2>
               <p className="text-[13px] text-slate-600 mb-4">Free roadmaps and guides to check whether this course fits your next role.</p>
               <ul className="grid gap-2 sm:grid-cols-2">
@@ -512,7 +517,7 @@ export default async function MasterclassPage() {
               </ul>
             </section>
 
-            <section id="faq" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="faq" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Frequently asked questions</h2>
               <div className="divide-y divide-slate-200 border border-slate-200">
                 {FAQS.map((f) => (
@@ -541,6 +546,7 @@ export default async function MasterclassPage() {
             </section>
           </div>
       </div>
+      </div>
 
       <div data-sticky-cta="lg" className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
         <div className="min-w-0">
@@ -550,7 +556,7 @@ export default async function MasterclassPage() {
           <p className="text-[12px] text-slate-500 mt-1 truncate">Paid · {LIVE_COHORT.startLabel} cohort</p>
         </div>
         <EnrollButton
-          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-blue-700 px-3 text-sm font-bold text-white hover:bg-blue-800"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-[#c2410c] px-3 text-sm font-bold text-white hover:bg-[#9a3412]"
           track="Masterclass: mobile sticky enroll"
         >
           Fees &amp; enroll
