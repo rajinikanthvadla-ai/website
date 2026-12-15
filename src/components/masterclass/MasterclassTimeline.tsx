@@ -10,7 +10,8 @@ type PhaseStyle = { pill: string; node: string; line: string; build: string; chi
 const PHASE_STYLE: Record<MasterclassPhase, PhaseStyle> = {
   1: { pill: "bg-blue-700 text-white", node: "bg-blue-700", line: "border-blue-200", build: "bg-blue-50 text-blue-800", chip: "text-blue-700" },
   2: { pill: "bg-slate-900 text-white", node: "bg-slate-900", line: "border-slate-300", build: "bg-slate-100 text-slate-900", chip: "text-slate-900" },
-  3: { pill: "bg-orange-600 text-white", node: "bg-orange-600", line: "border-orange-200", build: "bg-orange-50 text-orange-800", chip: "text-orange-700" },
+  3: { pill: "bg-teal-700 text-white", node: "bg-teal-700", line: "border-teal-200", build: "bg-teal-50 text-teal-800", chip: "text-teal-700" },
+  4: { pill: "bg-orange-600 text-white", node: "bg-orange-600", line: "border-orange-200", build: "bg-orange-50 text-orange-800", chip: "text-orange-700" },
 };
 
 export default function MasterclassTimeline() {

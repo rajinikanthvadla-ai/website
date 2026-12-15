@@ -9,7 +9,7 @@ export const AI_AUTOMATION_PRICE = "₹20,000";
 export const AI_AUTOMATION_PRICE_NOTE = "One-time · Lifetime recording access included";
 
 /** ISO date for pricing freshness signals — update when fees change. */
-export const PRICING_LAST_UPDATED = "2026-12-14";
+export const PRICING_LAST_UPDATED = "2026-12-15";
 
 export const SITE = {
   name: "Rajinikanth Vadla",
@@ -41,6 +41,8 @@ export const LINKS = {
     "https://wa.me/919100028801?text=Hi%20Rajinikanth,%20I%20want%20to%20know%20batch%20details%20and%20syllabus",
   whatsappAutomation:
     "https://wa.me/919100028801?text=Hi%20Rajinikanth,%20I%20am%20interested%20in%20the%20AI-Powered%20Automation%20Efficiency%20course.%20Please%20share%20details.",
+  whatsappFdeWaitlist:
+    "https://wa.me/919100028801?text=Hi%20Rajinikanth%2C%20please%20add%20me%20to%20the%20Forward%20Deployed%20AI%20Engineering%20(FDE)%20course%20waitlist.%20Send%20me%20Module%201%20when%20it%20releases.",
   whatsappFde:
     "https://wa.me/919100028801?text=Hi%20Rajinikanth%2C%20I%20want%20to%20buy%20the%20recorded%20Forward%20Deployed%20AI%20Engineering%20course%20(self-paced).%20Please%20share%20access%20and%20payment%20details.",
   whatsappChannel: "https://whatsapp.com/channel/0029VbBxmp7Fy7262q1Ti72e",
@@ -396,9 +398,9 @@ export {
 
 export const MLOPS_CAPSTONE_PROJECTS = [
   {
-    title: "MLOps API with drift",
-    desc: "One model, one prediction API, a registry, and a drift alert.",
-    stack: ["Python", "MLflow", "Docker", "Kubernetes"],
+    title: "Self-healing MLOps pipeline",
+    desc: "A model that retrains on new data, goes live only if it beats the current one, and rolls back on drift.",
+    stack: ["DVC", "Airflow", "MLflow", "Evidently", "Kubernetes"],
   },
   {
     title: "Private LLM with RAG",
@@ -412,8 +414,8 @@ export const MLOPS_CAPSTONE_PROJECTS = [
   },
   {
     title: "AIOps alert and remediation",
-    desc: "One anomaly on your platform and one fix with a person approving it.",
-    stack: ["Logs", "Metrics", "Python", "Kubernetes"],
+    desc: "Detect an anomaly on your platform, group the alerts, and propose a fix that a person approves.",
+    stack: ["Prometheus", "Anomaly detection", "Agents", "Kubernetes"],
   },
 ];
 
@@ -539,7 +541,7 @@ export const COURSES: CourseListing[] = [
     title: "Forward Deployed AI Engineering",
     description:
       "Recorded, self-paced FDE course: customer problem to production on one incident triage case. Labs, evals, security, cost sheet, demo, and playbook. Lifetime access.",
-    blurb: "One customer case from messy brief to demo and playbook. Recorded. Start any day.",
+    blurb: "One customer case from messy brief to demo and playbook. Launching soon: join the free waitlist.",
     features: [
       "10 modules with labs + interview prep",
       "Lifetime access + updates",
@@ -631,7 +633,7 @@ export const HOME_PAGE_FAQS = [
   },
   {
     q: "Is training live or recorded?",
-    a: "Masterclass and Automation cohorts are live with Q&A and recordings. The Forward Deployed AI Engineering course is recorded and self-paced (start any day). Mentorship for paid programs is on WhatsApp, available worldwide online.",
+    a: "Masterclass and Automation cohorts are live with Q&A and recordings. The Forward Deployed AI Engineering course is a recorded, self-paced course launching soon (join the free waitlist). Mentorship for paid programs is on WhatsApp, available worldwide online.",
   },
   {
     q: "Can I join from another country or timezone?",

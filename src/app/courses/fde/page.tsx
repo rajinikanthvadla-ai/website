@@ -2,7 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import FdeSyllabusBoard from "@/components/FdeSyllabusBoard";
+import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
+import {
+  BTN_CARD,
+  BTN_ON_DARK,
+  BTN_PRIMARY,
+  COURSE_CARD,
+  CourseBody,
+  CourseCurriculumLayout,
+  CourseEnrollCard,
+  CourseHero,
+} from "@/components/course/CourseTemplate";
 import { fetchApprovedTestimonials } from "@/lib/student-testimonials";
 import { LINKS, SITE, YEARS_EXPERIENCE } from "@/lib/constants";
 import {
@@ -11,6 +21,7 @@ import {
   FDE_FOR_YOU,
   FDE_INSTRUCTOR_POINTS,
   FDE_JOB_SKILLS,
+  FDE_MODULES,
   FDE_NOT_FOR,
   FDE_SCHEMA,
   FDE_WEBPAGE_SCHEMA,
@@ -33,7 +44,7 @@ const COURSE_INCLUDES = [
   { label: "Brief, security, cost, runbook templates", icon: "doc" },
   { label: "Lifetime access and free updates", icon: "infinity" },
   { label: "Ask Rajinikanth in the course WhatsApp group", icon: "chat" },
-  { label: "Self-paced. Start any day", icon: "clock" },
+  { label: "Self-paced after launch", icon: "clock" },
 ] as const;
 
 export const metadata: Metadata = {
@@ -85,8 +96,9 @@ const faqSchema = {
   })),
 };
 
+/** true until Module 1 is recorded: buttons join a free WhatsApp waitlist, no payment taken. */
+const FDE_WAITLIST = true;
 const HAS_PRICE = Boolean(FDE_COURSE.priceDisplay && FDE_COURSE.priceUsdDisplay);
-const HAS_PREVIEW = Boolean(FDE_COURSE.previewVideo.id);
 
 function Price() {
   if (!HAS_PRICE) {
@@ -107,13 +119,13 @@ function BuyButton({ className, track }: { className: string; track: string }) {
       {FDE_PAY.map((p) => (
         <a
           key={p.zone}
-          href={p.href || LINKS.whatsappFde}
+          href={FDE_WAITLIST ? LINKS.whatsappFdeWaitlist : p.href || LINKS.whatsappFde}
           target="_blank"
           rel="noopener noreferrer"
           className={`${p.zone} ${className}`}
           data-track={track}
         >
-          {p.href ? `Pay ${p.price}` : "Enroll now"}
+          {FDE_WAITLIST ? "Join the free waitlist" : p.href ? `Pay ${p.price}` : "Enroll now"}
         </a>
       ))}
     </>
@@ -131,143 +143,15 @@ function Stars({ rating, size = "sm" }: { rating: number; size?: "sm" | "lg" }) 
   );
 }
 
-function IncludeIcon({ type }: { type: (typeof COURSE_INCLUDES)[number]["icon"] }) {
-  const common = "h-4 w-4 shrink-0 text-slate-700";
-  switch (type) {
-    case "play":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "folder":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
-        </svg>
-      );
-    case "doc":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
-          <path d="M14 3v5h5M9 13h6M9 17h6" />
-        </svg>
-      );
-    case "infinity":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M18.2 8.2a4 4 0 010 7.6L12 12l6.2-3.8zM5.8 8.2a4 4 0 000 7.6L12 12 5.8 8.2z" />
-        </svg>
-      );
-    case "chat":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M4 5h16v11H8l-4 3V5z" />
-        </svg>
-      );
-    case "clock":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </svg>
-      );
-    default: {
-      const _exhaustive: never = type;
-      return _exhaustive;
-    }
-  }
-}
-
-function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingCount: number }) {
-  return (
-    <aside className="bg-white text-slate-900 border border-slate-200 overflow-hidden shadow-[0_2px_16px_rgba(15,23,42,0.12)]">
-      <div className="relative aspect-video bg-slate-900">
-        {HAS_PREVIEW ? (
-          <iframe
-            src={`https://www.youtube.com/embed/${FDE_COURSE.previewVideo.id}?rel=0`}
-            title={FDE_COURSE.previewVideo.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : (
-          <>
-            <Image
-              src="/assets/rajinikanth-portrait.jpg"
-              alt=""
-              fill
-              className="object-cover opacity-45"
-              sizes="360px"
-              priority
-            />
-            <div className="absolute inset-0 bg-slate-950/35" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-              <p className="text-base font-bold text-white">Forward Deployed AI Engineering</p>
-              <p className="text-[13px] text-slate-200 mt-1">10 modules · 10 labs · lifetime access</p>
-            </div>
-          </>
-        )}
-      </div>
-
-      <div className="p-5">
-        <p className="font-sans font-bold text-slate-900 leading-none">
-          <Price />
-        </p>
-        <p className="text-[13px] text-slate-500 mt-2">{FDE_COURSE.priceNote}</p>
-        <p className="mt-2 rounded border border-orange-200 bg-orange-50 px-2.5 py-2 text-[12px] leading-snug text-orange-900">
-          {FDE_COURSE.earlyAccessNote}
-        </p>
-        {ratingAvg !== null ? (
-          <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-600">
-            <Stars rating={ratingAvg} />
-            <span className="font-bold text-amber-700">{ratingAvg.toFixed(1)}</span>
-            <span className="text-slate-400">({ratingCount} ratings)</span>
-          </p>
-        ) : null}
-
-        <BuyButton
-          className="mt-4 block w-full text-center px-4 py-3.5 rounded-lg text-[15px] font-bold bg-orange-500 text-white hover:bg-orange-600"
-          track="FDE course: sticky enroll"
-        />
-        <a
-          href={LINKS.whatsappFde}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 block text-center text-[13px] font-semibold text-blue-700 hover:underline"
-          data-track="FDE course: questions whatsapp"
-        >
-          Questions? WhatsApp
-        </a>
-        <p className="mt-2 text-center text-[12px] text-slate-500">
-          Full lifetime access ·{" "}
-          <Link href="/refund-policy/" className="underline hover:text-slate-700">
-            Refund policy
-          </Link>
-        </p>
-
-        <div className="mt-5 border-t border-slate-100 pt-4">
-          <p className="text-[13px] font-bold text-slate-900 mb-3">This course includes:</p>
-          <ul className="space-y-2.5">
-            {COURSE_INCLUDES.map((item) => (
-              <li key={item.label} className="flex gap-2.5 items-start text-[13px] text-slate-700 leading-snug">
-                <IncludeIcon type={item.icon} />
-                <span>{item.label}</span>
-              </li>
-            ))}
-            {FDE_COURSE.totalRuntime ? (
-              <li className="flex gap-2.5 items-start text-[13px] text-slate-700 leading-snug">
-                <IncludeIcon type="play" />
-                <span>About {FDE_COURSE.totalRuntime} of on-demand video</span>
-              </li>
-            ) : null}
-          </ul>
-        </div>
-      </div>
-    </aside>
-  );
-}
+const FDE_CURRICULUM: CourseModule[] = FDE_MODULES.map((m) => ({
+  n: m.module,
+  title: m.title,
+  when: m.duration,
+  count: "1 hands-on lab",
+  learn: m.lessons,
+  labs: [m.lab],
+  build: { label: "What you ship", text: m.output },
+}));
 
 export default async function FdeCoursePage() {
   const reviews = (await fetchApprovedTestimonials().catch(() => [])).filter(({ course }) =>
@@ -280,7 +164,7 @@ export default async function FdeCoursePage() {
       : null;
 
   return (
-    <div className="pb-24 md:pb-0 bg-white relative">
+    <div className="pb-24 md:pb-0 bg-slate-50 relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FDE_WEBPAGE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FDE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -291,89 +175,105 @@ export default async function FdeCoursePage() {
         ]}
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] gap-x-8 lg:gap-x-10">
-        {/* Hero — full-bleed dark band (no negative z-index; that sat behind page white) */}
-        <div className="relative text-white pt-6 md:pt-8 pb-8 md:pb-10">
-          <div
-            className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 bg-slate-900"
-            aria-hidden
+      <CourseHero
+        crumbs={[{ label: "All courses", href: "/courses/" }, { label: "Forward Deployed Engineering" }]}
+        badge="Launching soon · Self-paced video course"
+        badgeTone="orange"
+        titleLead="Forward Deployed AI"
+        titleAccent="Engineering"
+        subtitle={FDE_COURSE.tagline}
+        meta={[
+          { icon: "level", text: FDE_COURSE.level },
+          { icon: "time", text: `${FDE_MODULES.length} modules · self-paced` },
+          { icon: "code", text: `${FDE_MODULES.length} hands-on labs` },
+          { icon: "infinity", text: "Lifetime access" },
+        ]}
+        byline={
+          <>
+            Created by{" "}
+            <a href="#instructor" className="font-semibold text-white underline underline-offset-2">
+              {FDE_COURSE.instructorName}
+            </a>{" "}
+            · Last updated {FDE_COURSE.lastUpdatedLabel} · {FDE_COURSE.language}
+            {ratingAvg !== null ? (
+              <>
+                {" "}
+                · <span className="font-semibold text-amber-300">★ {ratingAvg.toFixed(1)}</span> ({ratingCount} ratings)
+              </>
+            ) : null}
+          </>
+        }
+        actions={
+          <>
+            <BuyButton className={BTN_PRIMARY} track="FDE course: hero enroll" />
+            <a href="#curriculum" className={BTN_ON_DARK} data-track="FDE course: hero syllabus">
+              See the syllabus
+            </a>
+          </>
+        }
+        stats={[
+          { v: `${FDE_MODULES.length}`, l: "modules" },
+          { v: `${FDE_MODULES.length}`, l: "hands-on labs" },
+          { v: "1", l: "customer project, start to finish" },
+          { v: "Lifetime", l: "access and updates" },
+        ]}
+        tabs={[
+          { href: "#overview", label: "Overview", icon: "overview" },
+          { href: "#curriculum", label: "Curriculum", icon: "curriculum" },
+          { href: "#instructor", label: "Instructor", icon: "instructor" },
+          { href: "#faq", label: "FAQs", icon: "faq" },
+        ]}
+        layers={[
+          { label: "Hand over", note: "Runbook and handover" },
+          { label: "Ship", note: "Evals and cloud deploy" },
+          { label: "Build", note: "Agents, RAG and MCP" },
+          { label: "Discover", note: "Customer brief" },
+        ]}
+      />
+
+      <CourseCurriculumLayout
+        id="curriculum"
+        curriculum={
+          <CourseCurriculum
+            modules={FDE_CURRICULUM}
+            subline={`${FDE_MODULES.length} modules on one customer case. Every module has a hands-on lab and ends with something you ship.`}
+            learnLabel="Lessons"
+            labsLabel="Hands-on lab"
           />
-          <div className="relative">
-            <nav className="text-[13px] text-slate-400 mb-4 flex flex-wrap gap-1.5" aria-label="Breadcrumb">
-              <Link href="/courses/" className="hover:text-white">
-                Courses
-              </Link>
-              <span aria-hidden>›</span>
-              <span className="text-orange-400">Development</span>
-              <span aria-hidden>›</span>
-              <span className="text-slate-300">Forward Deployed Engineering</span>
-            </nav>
+        }
+        card={
+          <CourseEnrollCard
+            badge="Launching soon"
+            title="Join the FDE waitlist"
+            sub="Free to join · no payment now"
+            price={<Price />}
+            subPrice="Price at launch · one-time · lifetime access"
+            note={FDE_COURSE.earlyAccessNote}
+            cta={<BuyButton className={BTN_CARD} track="FDE course: sticky enroll" />}
+            finePrint={
+              <>
+                <a href={LINKS.whatsappFde} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 hover:underline" data-track="FDE course: questions whatsapp">
+                  Questions? WhatsApp
+                </a>{" "}
+                ·{" "}
+                <Link href="/refund-policy/" className="underline hover:text-slate-800">
+                  Refund policy
+                </Link>
+              </>
+            }
+            includes={COURSE_INCLUDES.map((i) => i.label)}
+            proof={[
+              { v: `${FDE_MODULES.length}`, l: "modules" },
+              { v: `${FDE_MODULES.length}`, l: "labs" },
+              { v: "Lifetime", l: "access" },
+            ]}
+          />
+        }
+      />
 
-            <h1 className="font-display text-[1.85rem] md:text-[2.35rem] lg:text-[2.55rem] font-bold leading-[1.15] mb-3 max-w-3xl">
-              {FDE_COURSE.title}
-            </h1>
-            <p className="text-slate-200 text-[15px] md:text-base leading-snug mb-4 max-w-2xl">{FDE_COURSE.tagline}</p>
-
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] mb-3">
-              {ratingAvg !== null ? (
-                <>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="font-bold text-amber-400">{ratingAvg.toFixed(1)}</span>
-                    <Stars rating={ratingAvg} />
-                    <a href="#reviews" className="text-slate-300 underline underline-offset-2 hover:text-white">
-                      ({ratingCount} ratings)
-                    </a>
-                  </span>
-                  <span className="text-slate-600" aria-hidden>
-                    ·
-                  </span>
-                </>
-              ) : null}
-              <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide bg-orange-500 text-white">
-                Early access
-              </span>
-            </div>
-
-            <p className="text-[13px] text-slate-300 mb-2">
-              Created by{" "}
-              <a href="#instructor" className="text-blue-300 underline underline-offset-2 hover:text-white">
-                {FDE_COURSE.instructorName}
-              </a>
-            </p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-400">
-              <span>Last updated {FDE_COURSE.lastUpdatedLabel}</span>
-              <span className="text-slate-600" aria-hidden>
-                ·
-              </span>
-              <span>{FDE_COURSE.language}</span>
-              <span className="text-slate-600" aria-hidden>
-                ·
-              </span>
-              <span>{FDE_COURSE.level}</span>
-              <span className="text-slate-600" aria-hidden>
-                ·
-              </span>
-              <span>{FDE_COURSE.format}</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Desktop sticky buy card — spans hero + body so sticky has travel room */}
-        <div className="hidden lg:block row-span-2 pt-6 md:pt-8 pb-16">
-          <div className="sticky top-24">
-            <BuyCard ratingAvg={ratingAvg} ratingCount={ratingCount} />
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="min-w-0 pb-12 md:pb-16">
-          <div className="lg:hidden mb-8 -mt-2 mx-auto w-full max-w-md">
-            <BuyCard ratingAvg={ratingAvg} ratingCount={ratingCount} />
-          </div>
-
-          <div className="space-y-10 md:space-y-12">
-            <section>
-              <div className="border border-slate-300 p-5 md:p-6">
+      <CourseBody>
+            <section id="overview" className={`scroll-mt-24 ${COURSE_CARD}`}>
+              <div>
                 <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">What you&apos;ll learn</h2>
                 <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
                   {FDE_WHAT_IS.points.map((point) => (
@@ -388,7 +288,7 @@ export default async function FdeCoursePage() {
               </div>
             </section>
 
-            <section aria-labelledby="fde-job-skills">
+            <section aria-labelledby="fde-job-skills" className={COURSE_CARD}>
               <h2 id="fde-job-skills" className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">
                 Built from real FDE job posts
               </h2>
@@ -431,15 +331,9 @@ export default async function FdeCoursePage() {
               </p>
             </section>
 
-            <section id="curriculum" className="scroll-mt-24">
-              <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course content</h2>
-              <p className="text-[13px] text-slate-600 mb-3">
-                Ten modules on one customer case. Every module has a hands-on lab and ends with something you ship.
-              </p>
-              <FdeSyllabusBoard />
-            </section>
 
-            <section>
+
+            <section className={COURSE_CARD}>
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Requirements</h2>
               <ul className="space-y-2 mb-6">
                 <li className="flex gap-2 text-[16px] text-slate-800">
@@ -488,7 +382,7 @@ export default async function FdeCoursePage() {
               </p>
             </section>
 
-            <section id="instructor" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="instructor" className={`scroll-mt-24 ${COURSE_CARD}`}>
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Instructor</h2>
               <div className="flex gap-4 items-start">
                 <Image
@@ -518,7 +412,7 @@ export default async function FdeCoursePage() {
                     </div>
                   </dl>
                   <p className="text-[16px] text-slate-700 leading-[1.6] mb-3">
-                    He records the lessons and built the labs. Focus is production delivery:
+                    He is recording the lessons and built the labs. Focus is production delivery:
                     evals, security, cost, and handover, not tool tours.
                   </p>
                   <ul className="space-y-1.5">
@@ -534,7 +428,7 @@ export default async function FdeCoursePage() {
             </section>
 
             {ratingCount > 0 ? (
-              <section id="reviews" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <section id="reviews" className={`scroll-mt-24 ${COURSE_CARD}`}>
                 <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-5">Student reviews</h2>
                 <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 mb-6">
                   {ratingAvg !== null ? (
@@ -573,7 +467,7 @@ export default async function FdeCoursePage() {
               </section>
             ) : null}
 
-            <section className="border-t border-slate-200 pt-10">
+            <section id="faq" className={`scroll-mt-24 ${COURSE_CARD}`}>
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Frequently asked questions</h2>
               <div className="divide-y divide-slate-200 border border-slate-200">
                 {FDE_FAQS.map((f) => (
@@ -600,19 +494,17 @@ export default async function FdeCoursePage() {
                 </a>
               </p>
             </section>
-          </div>
-        </div>
-      </div>
+      </CourseBody>
 
       <div data-sticky-cta="md" className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white p-3 safe-pb flex items-center gap-3">
         <div className="min-w-0">
           <p className="font-bold text-slate-900 text-sm leading-none">
             <Price />
           </p>
-          <p className="text-[12px] text-slate-500 mt-1 truncate">Early access · Lifetime access</p>
+          <p className="text-[12px] text-slate-500 mt-1 truncate">Launching soon · No payment now</p>
         </div>
         <BuyButton
-          className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-orange-500 text-white"
+          className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-[#c2410c] text-white hover:bg-[#9a3412]"
           track="FDE course: mobile sticky enroll"
         />
       </div>

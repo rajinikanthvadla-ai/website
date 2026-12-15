@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import MasterclassPath from "@/components/masterclass/MasterclassPath";
+import MasterclassCourseShell from "@/components/masterclass/MasterclassCourseShell";
 import MasterclassJobMatch from "@/components/masterclass/MasterclassJobMatch";
 import GlobalClassTimes from "@/components/masterclass/GlobalClassTimes";
 import CoursePricing from "@/components/CoursePricing";
@@ -25,7 +25,6 @@ import {
   MLOPS_CAREER_ROLES,
   MLOPS_MASTERCLASS_DURATION,
   MLOPS_PROGRAM_OVERVIEW,
-  MLOPS_PROGRAM_INCLUDES,
   MLOPS_PREREQUISITES,
   MLOPS_TARGET_AUDIENCE,
   YEARS_EXPERIENCE,
@@ -34,17 +33,7 @@ import {
 
 const PAGE_PATH = "/mlops-aiops-masterclass/";
 const PAGE_URL = `${SITE.url}${PAGE_PATH}`;
-const PREVIEW = COURSE_VIDEOS.masterclass[0];
 const LIVE_INCLUDES = COURSE_PLANS.find((p) => p.id === "live")!.includes;
-const SECTION_LINKS = [
-  { href: "#full-syllabus", label: "Syllabus" },
-  { href: "#hands-on-training", label: "Hands-on training" },
-  { href: "#job-skills", label: "Job skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#class-times", label: "Class times" },
-  { href: "#pricing", label: "Fees" },
-  { href: "#faq", label: "FAQ" },
-];
 
 const TRAINING_TOPICS = [
   {
@@ -60,15 +49,15 @@ const TRAINING_TOPICS = [
     link: "See the private LLM serving module",
   },
   {
-    title: "MLOps training with MLflow and Kubernetes",
-    description: "Track experiments, register a model in MLflow, deploy a prediction API, and add a drift alert. The MLOps capstone connects all four steps.",
-    href: "#module-2",
-    link: "See the cloud and MLOps module",
+    title: "MLOps training: only what jobs ask for",
+    description: "Version data with DVC, run an Airflow pipeline, track and register models in MLflow, and retrain automatically. A new model goes live only if it beats the current one, and rolls back on drift.",
+    href: "#module-3",
+    link: "See the MLOps module",
   },
   {
     title: "AIOps training for DevOps and SRE",
     description: "Start with Prometheus metrics and Grafana dashboards. In the AIOps project, triage an alert, propose a fix for human approval, and write the incident summary and runbook.",
-    href: "#module-9",
+    href: "#module-10",
     link: "See the AIOps module",
   },
   {
@@ -110,7 +99,7 @@ const FAQS = [
   },
   {
     q: "How long is the complete job ready program?",
-    a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Nine modules, labs throughout, and 4 portfolio builds. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
+    a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Eleven modules, a build in every module, and 4 portfolio capstones. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
   },
   {
     q: "Is there a Masterclass completion certificate?",
@@ -223,149 +212,11 @@ function Stars({ rating, size = "sm" }: { rating: number; size?: "sm" | "lg" }) 
   );
 }
 
-function IncludeIcon({ type }: { type: "play" | "folder" | "doc" | "infinity" | "chat" | "clock" }) {
-  const common = "h-4 w-4 shrink-0 text-slate-700";
-  switch (type) {
-    case "play":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "folder":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
-        </svg>
-      );
-    case "doc":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
-          <path d="M14 3v5h5M9 13h6M9 17h6" />
-        </svg>
-      );
-    case "infinity":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M18.2 8.2a4 4 0 010 7.6L12 12l6.2-3.8zM5.8 8.2a4 4 0 000 7.6L12 12 5.8 8.2z" />
-        </svg>
-      );
-    case "chat":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M4 5h16v11H8l-4 3V5z" />
-        </svg>
-      );
-    case "clock":
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </svg>
-      );
-    default: {
-      const _exhaustive: never = type;
-      return _exhaustive;
-    }
-  }
-}
-
-const INCLUDE_ICONS = ["play", "clock", "folder", "chat", "doc", "infinity"] as const;
-
 function EnrollButton({ className, track, children }: { className: string; track: string; children?: ReactNode }) {
   return (
     <a href="#pricing" className={className} data-track={track}>
       {children ?? "See fees & enroll"}
     </a>
-  );
-}
-
-function BuyCard({ ratingAvg, ratingCount }: { ratingAvg: number | null; ratingCount: number }) {
-  return (
-    <aside className="bg-white text-slate-900 rounded-lg border border-slate-200 overflow-hidden shadow-[0_2px_16px_rgba(15,23,42,0.12)]">
-      <div className="relative aspect-video bg-slate-900">
-        {PREVIEW ? (
-          <iframe
-            src={`https://www.youtube.com/embed/${PREVIEW.id}?rel=0`}
-            title={PREVIEW.title}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : (
-          <>
-            <Image
-              src="/assets/rajinikanth-portrait.jpg"
-              alt=""
-              fill
-              className="object-cover opacity-45"
-              sizes="360px"
-              priority
-            />
-            <div className="absolute inset-0 bg-slate-950/35" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-              <p className="text-base font-bold text-white">AI Platform Engineering Masterclass</p>
-              <p className="text-[13px] text-slate-200 mt-1">Live cohort · 150+ hours · mentorship</p>
-            </div>
-          </>
-        )}
-      </div>
-
-      <div className="p-5">
-        <p className="text-[13px] font-bold uppercase tracking-wide text-orange-600 mb-1">
-          Paid live cohort · {LIVE_COHORT.startLabel}
-        </p>
-        <p className="font-sans font-bold text-slate-900 leading-none text-[1.75rem] md:text-[2rem] tracking-tight">
-          <CoursePrice plan="live" />
-        </p>
-        <p className="text-[13px] text-slate-500 mt-2">
-          <span className="px-inr">
-            One-time India fee. Recordings ₹{COURSE_INR.recordings.toLocaleString("en-IN")}.
-          </span>
-          <span className="px-usd">One-time USD fee. Recordings ${COURSE_USD.recordings}.</span>
-        </p>
-        {ratingAvg !== null ? (
-          <p className="mt-2 flex items-center gap-1.5 text-[13px] text-slate-600">
-            <Stars rating={ratingAvg} />
-            <span className="font-bold text-amber-700">{ratingAvg.toFixed(1)}</span>
-            <span className="text-slate-400">Masterclass student reviews ({ratingCount})</span>
-          </p>
-        ) : (
-          <p className="mt-2 text-[13px] text-slate-600">
-            <span className="font-semibold text-slate-800">500+ engineers</span> trained · next cohort {LIVE_COHORT.startLabel}
-          </p>
-        )}
-
-        <EnrollButton
-          className="mt-4 block w-full text-center px-4 py-3.5 rounded-lg text-[15px] font-bold bg-orange-500 text-white hover:bg-orange-600"
-          track="Masterclass: sticky enroll"
-        />
-        <p className="mt-2 text-center text-[12px] text-slate-500">
-          Paid course · live seat or recordings ·{" "}
-          <Link href="/refund-policy/" className="underline hover:text-slate-700">
-            Refund policy
-          </Link>
-        </p>
-
-        <div className="mt-5 border-t border-slate-100 pt-4">
-          <p className="text-[13px] font-bold text-slate-900 mb-3">This course includes:</p>
-          <ul className="space-y-2.5">
-            {MLOPS_PROGRAM_INCLUDES.map((item, i) => (
-              <li key={item.label} className="flex gap-2.5 items-start text-[13px] text-slate-700 leading-snug">
-                <IncludeIcon type={INCLUDE_ICONS[i % INCLUDE_ICONS.length]} />
-                <span>
-                  <span className="font-semibold text-slate-900">{item.label}: </span>
-                  {item.value}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </aside>
   );
 }
 
@@ -392,71 +243,12 @@ export default async function MasterclassPage() {
         ]}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] gap-x-8 lg:gap-x-10">
-        <div className="relative bg-slate-900 text-white -mx-4 sm:-mx-6 lg:mx-0 lg:mt-8 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <nav className="mb-4 text-sm text-blue-200" aria-label="Breadcrumb">
-            <Link href="/courses/" className="hover:underline">All courses</Link>
-          </nav>
-          <p className="mb-2 text-sm font-semibold text-orange-300">
-            {LIVE_COHORT.startLabel} live cohort
-          </p>
-          <h1 className="mb-3 max-w-3xl font-display text-[1.85rem] font-bold leading-tight sm:text-4xl xl:text-[2.65rem]">
-            AI Platform Engineering Masterclass
-          </h1>
-          <p className="max-w-xl text-lg leading-snug text-slate-100">
-            A live AI Platform Engineering course: deploy ML models, serve private LLMs on Kubernetes, and ship RAG apps and agents with evaluation and monitoring.
-          </p>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-            For DevOps, SRE, infrastructure, platform, software and ML engineers in India, the US and worldwide. Covers MLOps, LLMOps, AIOps and AgentOps.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <EnrollButton
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-700 px-4 text-sm font-bold text-white hover:bg-blue-800"
-              track="Masterclass: hero enroll"
-            >
-              View fees &amp; enroll
-            </EnrollButton>
-            <a href="#full-syllabus" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-400 px-4 text-sm font-bold text-white hover:border-white">
-              View syllabus
-            </a>
-          </div>
-          <a href="#course-updates" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-blue-200 underline underline-offset-4">
-            Get course updates
-          </a>
-          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-slate-200">
-            <li>{MLOPS_MASTERCLASS_DURATION}</li>
-            <li>150+ hours</li>
-            <li>4 portfolio projects</li>
-            <li>Live classes in English</li>
-          </ul>
-          <p className="mt-4 max-w-xl rounded-lg border border-slate-600 bg-slate-800/60 px-3 py-2 text-[15px] leading-relaxed text-slate-100">
-            Supportive trainers lead selected DevOps and cloud sessions.
-          </p>
-          <p className="mt-3 text-sm text-slate-300">
-            Led by <a href="#instructor" className="font-semibold text-blue-200 underline underline-offset-2">Rajinikanth Vadla</a>
-            {ratingAvg !== null && (
-              <> · <a href="#reviews" className="text-blue-200 underline underline-offset-2">{ratingAvg.toFixed(1)}/5 · Masterclass student reviews ({ratingCount})</a></>
-            )}
-          </p>
-        </div>
+      <MasterclassCourseShell />
 
-        <div className="hidden lg:block row-span-2 pt-6 md:pt-8 pb-16">
-          <div className="sticky top-24">
-            <BuyCard ratingAvg={ratingAvg} ratingCount={ratingCount} />
-          </div>
-        </div>
-
-        <div className="min-w-0 pb-12 md:pb-16">
-          <nav aria-label="On this page" className="my-5 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
-            {SECTION_LINKS.map(({ href, label }) => (
-              <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-blue-700 hover:border-blue-700 hover:bg-blue-50">
-                {label}
-              </a>
-            ))}
-          </nav>
-
+      <div className="bg-slate-50 pb-16">
+      <div className="mx-auto max-w-5xl px-4 pt-2 sm:px-6 md:pt-4">
           <div className="space-y-10 md:space-y-12">
-            <section id="hands-on-training" className="scroll-mt-24" aria-labelledby="hands-on-training-title">
+            <section id="hands-on-training" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8" aria-labelledby="hands-on-training-title">
               <h2 id="hands-on-training-title" className="mb-2 font-sans text-2xl font-bold text-slate-900">What you’ll build in the Masterclass</h2>
               <p className="mb-4 text-sm text-slate-600">
                 Choose the skill you want to learn first and jump straight to the syllabus module.
@@ -484,28 +276,11 @@ export default async function MasterclassPage() {
               </div>
             </section>
 
-            <section id="full-syllabus" className="scroll-mt-24">
-              <h2 className="font-sans text-2xl font-bold text-slate-900 mb-2">AI Platform Engineering syllabus: 9 modules</h2>
-              <p className="text-sm text-slate-600 mb-4">
-                Start with cloud and MLOps, then build LLM apps, deploy private models, and operate agents in production. Open any module for its topics and build.
-              </p>
-              <MasterclassPath />
-              <p className="text-[13px] text-slate-600 mt-4">
-                Want the detailed PDF syllabus?{" "}
-                <a
-                  href={LINKS.whatsappSyllabus}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-blue-700 hover:underline"
-                >
-                  WhatsApp for syllabus
-                </a>
-              </p>
-            </section>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
+              <MasterclassJobMatch />
+            </div>
 
-            <MasterclassJobMatch />
-
-            <section id="projects" className="scroll-mt-24">
+            <section id="projects" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">4 capstone projects for your portfolio</h2>
               <p className="text-[13px] text-slate-600 mb-4">
                 Four portfolio pieces you can walk through line by line in a technical interview.
@@ -521,9 +296,11 @@ export default async function MasterclassPage() {
               </ul>
             </section>
 
-            <GlobalClassTimes embedded />
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
+              <GlobalClassTimes embedded />
+            </div>
 
-            <section id="pricing" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="pricing" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course fees in India and worldwide</h2>
               <p className="text-[13px] text-slate-600 mb-5">
                 Live{" "}
@@ -558,7 +335,7 @@ export default async function MasterclassPage() {
               </div>
             </section>
 
-            <section>
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">Requirements</h2>
               <ul className="space-y-2 mb-6">
                 {MLOPS_PREREQUISITES.map((item) => (
@@ -613,7 +390,7 @@ export default async function MasterclassPage() {
               </p>
             </section>
 
-            <section id="instructor" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="instructor" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Instructor</h2>
               <div className="flex gap-4 items-start">
                 <Image
@@ -663,7 +440,7 @@ export default async function MasterclassPage() {
             </section>
 
             {ratingCount > 0 ? (
-              <section id="reviews" className="scroll-mt-24 border-t border-slate-200 pt-10">
+              <section id="reviews" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
                 <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-5">Student reviews</h2>
                 <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 mb-6">
                   {ratingAvg !== null ? (
@@ -702,7 +479,7 @@ export default async function MasterclassPage() {
               </section>
             ) : null}
 
-            <section id="course-videos" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="course-videos" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Course videos</h2>
               <p className="text-[13px] text-slate-600 mb-5">
                 Live-class recordings from Rajinikanth Vadla&apos;s YouTube channel.
@@ -725,7 +502,7 @@ export default async function MasterclassPage() {
               </p>
             </section>
 
-            <section id="related" className="scroll-mt-24 border-t border-slate-200 pt-10" aria-labelledby="related-title">
+            <section id="related" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8" aria-labelledby="related-title">
               <h2 id="related-title" className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Plan your path</h2>
               <p className="text-[13px] text-slate-600 mb-4">Free roadmaps and guides to check whether this course fits your next role.</p>
               <ul className="grid gap-2 sm:grid-cols-2">
@@ -740,7 +517,7 @@ export default async function MasterclassPage() {
               </ul>
             </section>
 
-            <section id="faq" className="scroll-mt-24 border-t border-slate-200 pt-10">
+            <section id="faq" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Frequently asked questions</h2>
               <div className="divide-y divide-slate-200 border border-slate-200">
                 {FAQS.map((f) => (
@@ -768,7 +545,7 @@ export default async function MasterclassPage() {
               </p>
             </section>
           </div>
-        </div>
+      </div>
       </div>
 
       <div data-sticky-cta="lg" className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
@@ -779,7 +556,7 @@ export default async function MasterclassPage() {
           <p className="text-[12px] text-slate-500 mt-1 truncate">Paid · {LIVE_COHORT.startLabel} cohort</p>
         </div>
         <EnrollButton
-          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-blue-700 px-3 text-sm font-bold text-white hover:bg-blue-800"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-[#c2410c] px-3 text-sm font-bold text-white hover:bg-[#9a3412]"
           track="Masterclass: mobile sticky enroll"
         >
           Fees &amp; enroll

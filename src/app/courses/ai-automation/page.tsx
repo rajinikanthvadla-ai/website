@@ -4,11 +4,9 @@ import "./automation.css";
 import { LINKS, AI_AUTOMATION_DURATION, STRUCTURED_DATA } from "@/lib/constants";
 import {
   AI_AUTOMATION_TAGLINE,
-  AI_AUTOMATION_HERO_SUB,
   AI_AUTOMATION_HOOK,
   AI_AUTOMATION_PRICE,
   AI_AUTOMATION_PRICE_NOTE,
-  AI_AUTOMATION_INCLUDES,
   AI_AUTOMATION_SHIP_MODE,
   AI_AUTOMATION_TOOLS,
   AI_AUTOMATION_AGENTS,
@@ -24,9 +22,18 @@ import {
   AI_AUTOMATION_EVOLVING_SYLLABUS,
   AI_AUTOMATION_PREREQUISITES,
   AI_AUTOMATION_FAQS,
+  AI_AUTOMATION_SYLLABUS_RICH,
 } from "@/lib/ai-automation-content";
-import AutomationSyllabus from "@/components/automation/AutomationSyllabus";
-import CourseSectionNav from "@/components/automation/CourseSectionNav";
+import Link from "next/link";
+import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
+import {
+  BTN_CARD,
+  BTN_ON_DARK,
+  BTN_PRIMARY,
+  CourseCurriculumLayout,
+  CourseEnrollCard,
+  CourseHero,
+} from "@/components/course/CourseTemplate";
 import StickyEnrollBar from "@/components/automation/StickyEnrollBar";
 import { GfxCard, GfxGrid } from "@/components/automation/GfxCard";
 import AgentFlow from "@/components/automation/AgentFlow";
@@ -62,6 +69,49 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://rajinikanthvadla.com/courses/ai-automation/" },
 };
 
+const AUTOMATION_CURRICULUM: CourseModule[] = AI_AUTOMATION_SYLLABUS_RICH.map((m) => {
+  const labs = m.sections.filter((x) => x.lab);
+  return {
+    n: m.module,
+    title: m.title,
+    when: m.duration.replace(/^Week (\d+)\D+(\d+)$/, "Weeks $1-$2"),
+    count: `${labs.length} hands-on labs`,
+    summary: m.summary,
+    learn: m.sections.map((x) => x.title),
+    labs: labs.map((x) => x.items[0]),
+    tools: m.jdSkills,
+    build: { label: "What you leave with", text: m.outcome },
+    topics: m.sections.map((x) => ({ title: x.title, items: x.items })),
+  };
+});
+const AUTOMATION_LABS = AUTOMATION_CURRICULUM.reduce((n, m) => n + (m.labs?.length ?? 0), 0);
+
+const ENROLL_INCLUDES = [
+  "Lifetime recording access",
+  "1-on-1 mentorship from Rajinikanth",
+  "Org-specific runbook training",
+  "Business metrics and ROI one-pagers",
+  "Syllabus evolves with your ideas",
+  "5 to 6 portfolio agent builds",
+];
+
+function EvolvingSyllabusBox() {
+  return (
+    <div className="mt-8 grid items-center gap-5 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-[180px_1fr]">
+      <Image src={sketch(SECTION_SKETCH.evolvingSyllabus)} alt="Team learning illustration" width={180} height={120} className="mx-auto" />
+      <div>
+        <h3 className="mb-2 text-[17px] font-bold text-slate-900">{AI_AUTOMATION_EVOLVING_SYLLABUS.title}</h3>
+        <p className="mb-3 text-[14.5px] text-slate-600">{AI_AUTOMATION_EVOLVING_SYLLABUS.desc}</p>
+        <ul className="list-disc space-y-1 pl-5 text-[14px] text-slate-700 marker:text-blue-700">
+          {AI_AUTOMATION_EVOLVING_SYLLABUS.examples.map((ex, i) => (
+            <li key={`${i}-${ex}`}>{ex}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function AIAutomationCoursePage() {
   const buildAgents = AI_AUTOMATION_AGENTS.filter((a) => a.buildInCourse);
   const templateAgents = AI_AUTOMATION_AGENTS.filter((a) => !a.buildInCourse);
@@ -70,68 +120,98 @@ export default function AIAutomationCoursePage() {
     <div className="automation-course notion-sketch-theme pb-20 md:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.aiAutomationCourse) }} />
 
-      {/* HERO */}
-      <section className="auto-hero">
-        <div className="auto-hero-grid-bg" aria-hidden />
-        <div className="auto-hero-watermark" aria-hidden>AGENTS</div>
-        <div className="auto-hero-inner">
-          <div className="auto-hero-copy">
-            <span className="auto-label text-orange-400 mb-5 block">AI-Powered Automation Efficiency</span>
-            <div className="flex flex-wrap gap-2 mb-8 justify-center lg:justify-start">
-              <span className="auto-pill auto-pill--hot">Cohort Open</span>
-              <span className="auto-pill">{AI_AUTOMATION_DURATION} Live</span>
-            </div>
-            <h1 className="auto-display font-bold">{AI_AUTOMATION_TAGLINE}</h1>
-            <p className="auto-hero-lead">{AI_AUTOMATION_HERO_SUB}</p>
-            <div className="auto-hero-pillars">
-              {["12 Agents", "Org Runbooks", "Business Metrics", "Vibe Coding", "MCP", "Demo Day"].map((t) => (
-                <span key={t} className="auto-pill">{t}</span>
-              ))}
-            </div>
-            <a href="#enroll" className="auto-hero-cta hidden lg:inline-flex">
-              Enroll {AI_AUTOMATION_PRICE} &rarr;
+      <CourseHero
+        crumbs={[{ label: "All courses", href: "/courses/" }, { label: "AI Automation" }]}
+        badge={`Cohort open · ${AI_AUTOMATION_DURATION} live`}
+        titleLead="AI-Powered"
+        titleAccent="Automation"
+        subtitle={AI_AUTOMATION_TAGLINE}
+        meta={[
+          { icon: "level", text: "For developers, testers, data and MLOps engineers" },
+          { icon: "time", text: `${AI_AUTOMATION_DURATION} live` },
+          { icon: "infinity", text: "Lifetime recordings" },
+          { icon: "chat", text: "1-on-1 mentorship" },
+        ]}
+        byline={
+          <>
+            Led by{" "}
+            <Link href="/about/" className="font-semibold text-white underline underline-offset-2">
+              Rajinikanth Vadla
+            </Link>
+          </>
+        }
+        actions={
+          <>
+            <a href="#enroll" className={BTN_PRIMARY} data-track="AI Automation: hero enroll">
+              Enroll {AI_AUTOMATION_PRICE} <span aria-hidden>→</span>
             </a>
-            <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className="auto-hero-cta-outline hidden lg:inline-flex ml-3">
+            <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className={BTN_ON_DARK} data-track="AI Automation: hero demo">
               Get a free demo link
             </a>
-            <a href="#curriculum" className="auto-hero-cta-outline hidden lg:inline-flex ml-3">
-              View Syllabus
-            </a>
-          </div>
+          </>
+        }
+        stats={[
+          { v: `${AUTOMATION_CURRICULUM.length}`, l: "modules" },
+          { v: `${AUTOMATION_LABS}`, l: "hands-on labs" },
+          { v: `${buildAgents.length}`, l: "agents you build" },
+          { v: AI_AUTOMATION_DURATION, l: "live" },
+        ]}
+        tabs={[
+          { href: "#for-you", label: "Overview", icon: "overview" },
+          { href: "#curriculum", label: "Curriculum", icon: "curriculum" },
+          { href: "#capstone", label: "Projects", icon: "projects" },
+          { href: "#enroll", label: "Fees", icon: "fees" },
+          { href: "#faq", label: "FAQs", icon: "faq" },
+        ]}
+        layers={[
+          { label: "Agents", note: "Company AI agents" },
+          { label: "MCP", note: "Tools and integrations" },
+          { label: "Runbooks", note: "Your org's workflows" },
+          { label: "Ship mode", note: "Vibe coding and GSD" },
+        ]}
+      />
 
-          <div className="auto-price-tower">
-            <p className="auto-label text-orange-400 mb-3">Investment</p>
-            <p className="auto-price-tower-amount">{AI_AUTOMATION_PRICE}</p>
-            <p className="text-slate-400 text-sm mt-2 mb-6">{AI_AUTOMATION_PRICE_NOTE}</p>
-            {[
-              "Lifetime recording access",
-              "1-on-1 mentorship from Rajinikanth",
-              "Org-specific runbook training",
-              "Business metrics and ROI one-pagers",
-              "Syllabus evolves with your ideas",
-              "5 to 6 portfolio agent builds",
-            ].map((text) => (
-              <div key={text} className="auto-price-tower-row">
-                <span className="text-green-400 shrink-0 text-lg">✓</span>
-                {text}
-              </div>
-            ))}
-            <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className="auto-price-tower-btn">
-              Enroll on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <div className="auto-value-strip">
-        {AI_AUTOMATION_INCLUDES.map((item) => (
-          <div key={item.label} className="auto-value-strip-cell">
-            <div className="text-lg mb-1">{item.icon}</div>
-            <div className="text-xs font-bold">{item.value}</div>
-            <div className="text-[10px] opacity-75 uppercase tracking-wide mt-0.5">{item.label}</div>
-          </div>
-        ))}
-      </div>
+      <CourseCurriculumLayout
+        id="curriculum"
+        curriculum={
+          <CourseCurriculum
+            modules={AUTOMATION_CURRICULUM}
+            subline={`${AUTOMATION_CURRICULUM.length} modules over ${AI_AUTOMATION_DURATION}. Every topic, lab and build outcome.`}
+            extra={<EvolvingSyllabusBox />}
+          />
+        }
+        card={
+          <CourseEnrollCard
+            badge="Cohort open"
+            title="Enroll in AI Automation"
+            sub={`${AI_AUTOMATION_DURATION} live · lifetime recordings`}
+            price={AI_AUTOMATION_PRICE}
+            subPrice={AI_AUTOMATION_PRICE_NOTE}
+            cta={
+              <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className={BTN_CARD} data-track="AI Automation: sticky enroll">
+                Enroll on WhatsApp <span aria-hidden>→</span>
+              </a>
+            }
+            finePrint={
+              <>
+                <a href={LINKS.topmate} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 hover:underline">
+                  Book a call on Topmate
+                </a>{" "}
+                ·{" "}
+                <Link href="/refund-policy/" className="underline hover:text-slate-800">
+                  Refund policy
+                </Link>
+              </>
+            }
+            includes={ENROLL_INCLUDES}
+            proof={[
+              { v: `${AUTOMATION_CURRICULUM.length}`, l: "modules" },
+              { v: `${AUTOMATION_LABS}`, l: "labs" },
+              { v: `${buildAgents.length}`, l: "agent builds" },
+            ]}
+          />
+        }
+      />
 
       <CourseVideoSection
         title="Watch the AI Automation course on YouTube"
@@ -147,8 +227,6 @@ export default function AIAutomationCoursePage() {
           ))}
         </div>
       </div>
-
-      <CourseSectionNav />
 
       {/* FOR YOU — graphical cards */}
       <section className="auto-section bg-[#fafafa]" id="for-you">
@@ -344,38 +422,6 @@ export default function AIAutomationCoursePage() {
       </section>
 
       {/* SYLLABUS — flow layout only here */}
-      <section className="auto-section auto-section--syllabus" id="curriculum">
-        <div className="auto-page-col">
-          <div className="notion-section-head">
-            <span className="notion-section-eyebrow notion-section-eyebrow--syllabus">Course syllabus</span>
-            <h2 className="auto-syllabus-title">Full {AI_AUTOMATION_DURATION} Syllabus</h2>
-            <p className="auto-syllabus-sub">
-              6 modules. Every topic, lab, and build outcome. Tap any module to see the full breakdown.
-            </p>
-          </div>
-
-          <div className="notion-syllabus-evolving-box">
-            <Image
-              src={sketch(SECTION_SKETCH.evolvingSyllabus)}
-              alt="Team learning illustration"
-              width={180}
-              height={120}
-              className="mx-auto"
-            />
-            <div>
-              <h3 className="font-bold text-slate-900 mb-2">{AI_AUTOMATION_EVOLVING_SYLLABUS.title}</h3>
-              <p className="text-sm text-slate-600 mb-3">{AI_AUTOMATION_EVOLVING_SYLLABUS.desc}</p>
-              <ul className="notion-board-list">
-                {AI_AUTOMATION_EVOLVING_SYLLABUS.examples.map((ex) => (
-                  <li key={ex}>{ex}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <AutomationSyllabus />
-        </div>
-      </section>
 
       {/* SHIP MODE — cards */}
       <section className="auto-section auto-section--ship">
@@ -441,7 +487,7 @@ export default function AIAutomationCoursePage() {
               ))}
             </ul>
             <div className="flex flex-col gap-3">
-              <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className="bg-orange-500 text-white py-4 rounded-xl font-bold hover:bg-orange-600">
+              <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className="bg-[#c2410c] text-white py-4 rounded-xl font-bold hover:bg-[#9a3412]">
                 WhatsApp Enroll
               </a>
               <a href={LINKS.topmate} target="_blank" rel="noopener noreferrer" className="bg-blue-700 text-white py-4 rounded-xl font-bold hover:bg-blue-800">

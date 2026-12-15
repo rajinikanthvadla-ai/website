@@ -13,7 +13,7 @@ export default function AgenticFdeClosedPage() {
   return (
     <CourseRedirect
       title="This batch is closed"
-      message="The customized Agentic AI and FDE batch is no longer running. Forward Deployed AI Engineering is now a recorded, self-paced course you can start any day."
+      message="The customized Agentic AI and FDE batch is no longer running. Forward Deployed AI Engineering is now a recorded, self-paced course launching soon (free waitlist open)."
       href="/courses/fde/"
       cta="See the FDE course"
     />
