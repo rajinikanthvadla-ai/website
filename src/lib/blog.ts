@@ -66,3 +66,24 @@ export async function getAllArticles(): Promise<BlogArticle[]> {
 export async function getArticleBySlug(slug: string): Promise<BlogArticle | undefined> {
   return (await getAllArticles()).find((a) => a.slug === slug);
 }
+
+/** Pulls "### Question" + answer pairs from an article's "## FAQ" section, for FAQPage JSON-LD that matches visible text. */
+export function extractFaq(content: string): { q: string; a: string }[] {
+  const section = content.split(/^## (?:FAQ|Frequently asked questions)\s*$/im)[1];
+  if (!section) return [];
+  const body = section.split(/^## /m)[0];
+  return body
+    .split(/^### /m)
+    .slice(1)
+    .map((block) => {
+      const [q, ...rest] = block.split("\n");
+      const a = rest
+        .join(" ")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/[*_`>]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      return { q: q.trim(), a };
+    })
+    .filter((f) => f.q && f.a);
+}

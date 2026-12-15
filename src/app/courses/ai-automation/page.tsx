@@ -25,6 +25,7 @@ import {
   AI_AUTOMATION_SYLLABUS_RICH,
 } from "@/lib/ai-automation-content";
 import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
 import {
   BTN_CARD,
@@ -119,6 +120,17 @@ export default function AIAutomationCoursePage() {
   return (
     <div className="automation-course notion-sketch-theme pb-20 md:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.aiAutomationCourse) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: AI_AUTOMATION_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }),
+        }}
+      />
+      <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "AI Automation", path: "/courses/ai-automation/" }]} />
 
       <CourseHero
         crumbs={[{ label: "All courses", href: "/courses/" }, { label: "AI Automation" }]}

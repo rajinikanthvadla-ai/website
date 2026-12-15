@@ -6,7 +6,7 @@ import BlogMarkdown from "@/components/BlogMarkdown";
 import SeoAlias from "@/components/SeoAlias";
 import { ARTICLE_REDIRECTS } from "@/lib/article-redirects";
 import { aliasPageMetadata } from "@/lib/seo-alias";
-import { getAllArticles, getArticleBySlug } from "@/lib/blog";
+import { getAllArticles, getArticleBySlug, extractFaq } from "@/lib/blog";
 
 const SITE_ORIGIN = "https://rajinikanthvadla.com";
 
@@ -101,10 +101,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     },
     keywords: article.tags.join(", "),
   };
+  const faq = extractFaq(article.content);
+  const faqLd = faq.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }
+    : null;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <BreadcrumbJsonLd items={[{ name: "Blog", path: "/blog/" }, { name: article.title, path: articlePath }]} />
 
       <article>
