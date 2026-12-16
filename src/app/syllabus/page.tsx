@@ -1,3 +1,4 @@
+import MasterclassPath from "@/components/masterclass/MasterclassPath";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CoursePrice } from "@/components/LocalPrice";
@@ -119,7 +120,7 @@ export default function SyllabusPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema) }}
       />
 
-      <section className="border-b border-slate-200 bg-white py-10 md:py-14">
+      <section className="catalogHead">
         <div className="max-w-5xl mx-auto px-6">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-2">
             Course syllabus
@@ -128,7 +129,8 @@ export default function SyllabusPage() {
             Compare the AI engineering programs
           </h1>
           <p className="text-slate-600 leading-relaxed max-w-2xl mb-8">
-            Compare the formats below, then explore the masterclass by phase.
+            Compare the formats, then explore the masterclass lessons, labs and
+            tools below.
           </p>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -150,7 +152,7 @@ export default function SyllabusPage() {
                   {course.price}
                 </p>
                 <span className="mt-auto text-sm font-bold text-blue-700">
-                  Open full syllabus &rarr;
+                  Explore program
                 </span>
               </Link>
             ))}
@@ -168,47 +170,15 @@ export default function SyllabusPage() {
           </div>
         </div>
       </section>
-      <section className="journey">
-        <p className="rv-kicker">AI PLATFORM ENGINEERING MASTERCLASS</p>
-        <h2>What you’ll build in 20 weeks</h2>
-        {MLOPS_PHASES.map((ph) => (
-          <div key={ph.phase}>
-            <aside>
-              <small>{ph.weeks}</small>
-              <h3>{ph.label}</h3>
-              <p>{ph.tagline}</p>
-            </aside>
-            <article>
-              {MLOPS_MASTERCLASS_SYLLABUS.filter(
-                (m) => m.phase === ph.phase,
-              ).map((m) => (
-                <details key={m.module}>
-                  <summary>
-                    {m.title}
-                    <small>{m.duration}</small>
-                  </summary>
-                  <p>{m.build}</p>
-                  <p>{m.tools.join(" · ")}</p>
-                  <Link href={"/mlops-aiops-masterclass/#module-" + m.module}>
-                    Explore lessons and labs
-                  </Link>
-                </details>
-              ))}
-            </article>
-          </div>
-        ))}
-        <Link
-          className="notion-btn notion-btn--accent"
-          href="/free-career-call/"
-        >
-          Discuss your learning plan for free
-        </Link>
-      </section>
-
-      <CTASection
-        title="Still deciding which course fits you?"
-        subtitle="Message on WhatsApp with your background. I will recommend masterclass, automation, FDE, or mentorship."
-      />
+      <div className="atlasWrap">
+        <section id="full-syllabus">
+          <MasterclassPath />
+        </section>
+      </div>
+      <div className="endnote">
+        <h2>Which path fits your experience?</h2>
+        <Link href="/free-career-call/">Talk to Rajinikanth for free</Link>
+      </div>
     </>
   );
 }

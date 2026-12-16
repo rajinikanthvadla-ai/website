@@ -38,21 +38,21 @@ export default function MentorshipPricing({ defaultZone }: { defaultZone?: Mento
         </div>
 
         <div
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch"
+          className="grid sm:grid-cols-2 lg:grid-cols-2 gap-5 items-stretch"
           style={{ visibility: ready ? "visible" : "hidden" }}
         >
           {MENTORSHIP_PLANS.map((plan) => {
             const price = plan.prices[zone];
             return (
               <div
-                key={plan.id}
+                key={plan.id} id={"plan-"+plan.id}
                 className={`relative panel p-7 flex flex-col card-hover ${
                   plan.featured ? "border-2 !border-accent-500" : ""
                 }`}
               >
                 {plan.featured && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent-500 text-white text-xs font-bold uppercase tracking-wide px-3 py-1">
-                    Most popular
+                    Weekly guidance
                   </span>
                 )}
                 <h3 className="font-display font-bold text-stone-900 text-xl mb-1">{plan.name}</h3>
