@@ -1,3 +1,4 @@
+import Match from "@/components/Match";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -52,10 +53,11 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.courseList) }} />
       <HeroSection />
       <CareerCallBand />
+      <div className="sample"><a href="https://www.youtube.com/watch?v=4TOt7zUbOuo">Watch a free class on LLM evaluation</a><Link href="/syllabus/">Compare course curricula</Link></div>
       <SiteBanners placement="home" />
       <div className="cv-auto">
         <ProgramsSection />
-        <PathLadderSection />
+        <Match />
         <LearningResources />
       </div>
       <SuccessStories compact />

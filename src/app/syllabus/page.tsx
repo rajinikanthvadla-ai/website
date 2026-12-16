@@ -2,8 +2,17 @@ import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CoursePrice } from "@/components/LocalPrice";
 import Link from "next/link";
-import { LINKS, SITE, MLOPS_MASTERCLASS_DURATION, AI_AUTOMATION_DURATION, AI_AUTOMATION_PRICE } from "@/lib/constants";
-import { MLOPS_MASTERCLASS_SYLLABUS } from "@/lib/masterclass-syllabus";
+import {
+  LINKS,
+  SITE,
+  MLOPS_MASTERCLASS_DURATION,
+  AI_AUTOMATION_DURATION,
+  AI_AUTOMATION_PRICE,
+} from "@/lib/constants";
+import {
+  MLOPS_PHASES,
+  MLOPS_MASTERCLASS_SYLLABUS,
+} from "@/lib/masterclass-syllabus";
 import { AI_AUTOMATION_SYLLABUS_RICH } from "@/lib/ai-automation-content";
 import { FDE_COURSE, FDE_MODULES } from "@/lib/fde-course-content";
 import CTASection from "@/components/CTASection";
@@ -67,7 +76,12 @@ export default function SyllabusPage() {
       badge: "Flagship · live",
       title: "AI Platform Engineering Masterclass",
       detail: `${MLOPS_MASTERCLASS_DURATION} · ${MLOPS_MASTERCLASS_SYLLABUS.length} modules · MLOps, AIOps, LLMOps, AI Agents`,
-      price: <><CoursePrice plan="live" /> live · <CoursePrice plan="recordings" /> recordings</>,
+      price: (
+        <>
+          <CoursePrice plan="live" /> live · <CoursePrice plan="recordings" />{" "}
+          recordings
+        </>
+      ),
       href: "/mlops-aiops-masterclass/#full-syllabus",
     },
     {
@@ -83,24 +97,38 @@ export default function SyllabusPage() {
       badge: "Recorded",
       title: "Forward Deployed AI Engineering",
       detail: `Self-paced · ${FDE_MODULES.length} modules · launching soon`,
-      price: <>{FDE_COURSE.priceDisplay} / {FDE_COURSE.priceUsdDisplay} one-time</>,
+      price: (
+        <>
+          {FDE_COURSE.priceDisplay} / {FDE_COURSE.priceUsdDisplay} one-time
+        </>
+      ),
       href: "/courses/fde/#curriculum",
     },
   ];
 
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "Syllabus", path: "/syllabus/" }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema) }} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Courses", path: "/courses/" },
+          { name: "Syllabus", path: "/syllabus/" },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema) }}
+      />
 
       <section className="border-b border-slate-200 bg-white py-10 md:py-14">
         <div className="max-w-5xl mx-auto px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-2">Course syllabus</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-2">
+            Course syllabus
+          </p>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-[#0f172a] mb-3 leading-tight">
-            Pick a course to see its full syllabus
+            Compare the AI engineering programs
           </h1>
           <p className="text-slate-600 leading-relaxed max-w-2xl mb-8">
-            Each course keeps its module-by-module syllabus on its own page. Choose one below, or ask on WhatsApp which course fits your background.
+            Compare the formats below, then explore the masterclass by phase.
           </p>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -111,11 +139,19 @@ export default function SyllabusPage() {
                 href={course.href}
                 className="flex flex-col rounded-lg border border-slate-200 bg-slate-50 p-5 hover:border-blue-700 scroll-mt-24"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wide text-orange-700">{course.badge}</span>
-                <h2 className="font-display text-lg font-bold text-[#0f172a] mt-2 mb-2">{course.title}</h2>
+                <span className="text-[10px] font-bold uppercase tracking-wide text-orange-700">
+                  {course.badge}
+                </span>
+                <h2 className="font-display text-lg font-bold text-[#0f172a] mt-2 mb-2">
+                  {course.title}
+                </h2>
                 <p className="text-sm text-slate-600 mb-3">{course.detail}</p>
-                <p className="text-sm font-semibold text-[#0f172a] mb-4">{course.price}</p>
-                <span className="mt-auto text-sm font-bold text-blue-700">Open full syllabus &rarr;</span>
+                <p className="text-sm font-semibold text-[#0f172a] mb-4">
+                  {course.price}
+                </p>
+                <span className="mt-auto text-sm font-bold text-blue-700">
+                  Open full syllabus &rarr;
+                </span>
               </Link>
             ))}
           </div>
@@ -131,6 +167,42 @@ export default function SyllabusPage() {
             </a>
           </div>
         </div>
+      </section>
+      <section className="journey">
+        <p className="rv-kicker">AI PLATFORM ENGINEERING MASTERCLASS</p>
+        <h2>What you’ll build in 20 weeks</h2>
+        {MLOPS_PHASES.map((ph) => (
+          <div key={ph.phase}>
+            <aside>
+              <small>{ph.weeks}</small>
+              <h3>{ph.label}</h3>
+              <p>{ph.tagline}</p>
+            </aside>
+            <article>
+              {MLOPS_MASTERCLASS_SYLLABUS.filter(
+                (m) => m.phase === ph.phase,
+              ).map((m) => (
+                <details key={m.module}>
+                  <summary>
+                    {m.title}
+                    <small>{m.duration}</small>
+                  </summary>
+                  <p>{m.build}</p>
+                  <p>{m.tools.join(" · ")}</p>
+                  <Link href={"/mlops-aiops-masterclass/#module-" + m.module}>
+                    Explore lessons and labs
+                  </Link>
+                </details>
+              ))}
+            </article>
+          </div>
+        ))}
+        <Link
+          className="notion-btn notion-btn--accent"
+          href="/free-career-call/"
+        >
+          Discuss your learning plan for free
+        </Link>
       </section>
 
       <CTASection
