@@ -78,7 +78,13 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": `${SITE.url}/feed.xml` },
   },
   // Bing Webmaster Tools ownership check. Keep it: removing it un-verifies the site in Bing.
-  verification: { other: { "msvalidate.01": "1292D163D7DAB4E908D1445F7E87EEE5" } },
+  // business-profile-verification: ChatGPT Business Hub ownership check.
+  verification: {
+    other: {
+      "msvalidate.01": "1292D163D7DAB4E908D1445F7E87EEE5",
+      "business-profile-verification": "FWCMOSg9FNhCy2OG1jOyq3ispz3wE3s0IXXPaIAm6BQ",
+    },
+  },
   icons: {
     icon: [
       { url: "/assets/favicon-32.png?v=hero", sizes: "32x32", type: "image/png" },
