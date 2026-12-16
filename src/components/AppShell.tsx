@@ -42,6 +42,7 @@ export default function AppShell({
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
   const isWhiteboard = pathname.startsWith("/whiteboard");
+  const lockedLab = pathname.startsWith("/devops-labs") || pathname.startsWith("/ai-labs");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -87,7 +88,7 @@ export default function AppShell({
   }
 
   return (
-    <div className="site">
+    <div className={`site${lockedLab ? "" : " site--premium"}`}>
       {announcement ? <AnnouncementBar {...announcement} /> : null}
       <header className={`site-nav${scrolled ? " is-scrolled" : ""}`}>
         <div className="site-nav-inner">
@@ -95,7 +96,7 @@ export default function AppShell({
             <span className="site-nav-mark" aria-hidden>
               RV
             </span>
-            <span className="site-nav-name">Rajinikanth Vadla</span>
+            <span className="site-nav-name">Rajinikanth Vadla<small>AI ENGINEERING ACADEMY</small></span>
           </Link>
 
           <nav className="site-nav-links" aria-label="Primary">
@@ -115,9 +116,7 @@ export default function AppShell({
           </nav>
 
           <div className="site-nav-actions">
-            <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="site-nav-wa">
-              WhatsApp
-            </a>
+            <Link href="/free-career-call/" className="rv-nav-call" data-track="Career call: navigation">Free AI career call</Link>
             <Link href="/enroll/" className="site-nav-cta">
               Enroll
             </Link>
@@ -152,6 +151,7 @@ export default function AppShell({
               })}
             </nav>
             <div className="site-nav-menu-actions">
+              <Link href="/free-career-call/" className="notion-btn notion-btn--ghost">Free AI career call</Link>
               <Link href="/enroll/" className="site-nav-cta site-nav-cta--block">
                 Enroll, see local price
               </Link>
@@ -165,6 +165,7 @@ export default function AppShell({
 
       {open ? <button type="button" className="site-nav-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} /> : null}
 
+      {process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? <div className="rv-preview-notice">Private redesign preview · <a href="https://rajinikanthvadla.com/">Current live website</a></div> : null}
       <RegionStrip />
       <div className="shell-content">{children}</div>
       <Footer />

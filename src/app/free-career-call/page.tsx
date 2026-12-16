@@ -49,7 +49,7 @@ export default function FreeCareerCallPage() {
       <BreadcrumbJsonLd items={[{ name: "Free career call", path: "/free-career-call/" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="border-b-2 border-[#0f172a] bg-[#faf9f6] py-14 md:py-20">
+      <section className="rv-booking-page py-14 md:py-20">
         <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-[1fr_1.1fr] gap-10 items-start">
           <div>
             <span className="inline-block text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#0f172a] border-2 border-[#0f172a] bg-[#fef9c3] px-2.5 py-1 rounded-sm mb-4">
@@ -71,14 +71,16 @@ export default function FreeCareerCallPage() {
                 </li>
               ))}
             </ul>
+            <div className="rv-booking-person"><img src="/assets/rajinikanth-portrait.webp" alt="Rajinikanth Vadla"/><div><strong>Rajinikanth Vadla</strong><span>AI Engineer · Architect · Mentor</span></div></div>
             <p className="text-sm text-slate-500 mt-6">
               With Rajinikanth Vadla, senior MLOps and AIOps engineer with {YEARS_EXPERIENCE} years in production.
             </p>
           </div>
 
-          <div className="bg-white border-2 border-[#0f172a] rounded-sm p-5 md:p-6 shadow-[6px_6px_0_#0f172a]">
+          <div className="rv-booking-card p-5 md:p-8">
             <h2 className="font-display text-xl font-bold text-[#0f172a] mb-1">Book your call</h2>
             <p className="text-sm text-slate-600 mb-4">Takes one minute. I reply within 24 hours.</p>
+            {process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? <p className="rv-preview-booking">The preview does not write to the live leads database. <a href="https://rajinikanthvadla.com/free-career-call/">Open the live booking form</a> or use WhatsApp below.</p> : null}
             <CareerCallForm source="booking page" />
           </div>
         </div>

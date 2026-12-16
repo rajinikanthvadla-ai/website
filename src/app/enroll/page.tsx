@@ -87,6 +87,7 @@ export default function EnrollPage() {
             price shows below — pay and start building production AI systems.
           </p>
           <HeroPayButtons />
+          <div className="mt-6"><Link href="/free-career-call/" className="rv-subtle-link" data-track="Career call: enrollment">Need help choosing? Book a free 15-minute AI career call</Link></div>
         </div>
       </section>
 

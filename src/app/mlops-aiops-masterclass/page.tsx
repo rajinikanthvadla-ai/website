@@ -244,6 +244,7 @@ export default async function MasterclassPage() {
       />
 
       <MasterclassCourseShell />
+      <div className="rv-call-band pb-5"><div className="rv-call-inner"><div><p className="rv-kicker">FREE · 15 MINUTES · 1:1</p><h2>Is this the right program for you?</h2><p>Talk to Rajinikanth about your skills, goals and career path before enrolling.</p></div><Link href="/free-career-call/" className="notion-btn notion-btn--accent" data-track="Career call: masterclass">Book my free call</Link></div></div>
 
       <div className="bg-slate-50 pb-16">
       <div className="mx-auto max-w-5xl px-4 pt-2 sm:px-6 md:pt-4">

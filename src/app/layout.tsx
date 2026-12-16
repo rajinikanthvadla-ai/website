@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     images: [SITE.image],
     creator: "@rajinikanthvadla",
   },
-  robots: {
+  robots: process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? {index: false, follow: false} : {
     index: true,
     follow: true,
     googleBot: {

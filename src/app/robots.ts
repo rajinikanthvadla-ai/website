@@ -48,6 +48,7 @@ const AI_CRAWLERS = [
 ] as const;
 
 export default function robots(): MetadataRoute.Robots {
+  if (process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1") return { rules: { userAgent: "*", disallow: "/" } };
   return {
     rules: [
       {
