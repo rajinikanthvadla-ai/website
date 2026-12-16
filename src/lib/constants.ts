@@ -767,7 +767,8 @@ export const STRUCTURED_DATA = {
       "Jenkins", "CI/CD", "MLflow", "Kubeflow", "Machine Learning Operations",
       "Cloud Computing", "Infrastructure as Code", "Model Context Protocol",
       "Vector Databases", "Prompt Engineering", "Fine-tuning LLMs",
-      "Career mentoring", "Technical mentorship", "Interview preparation",
+      "AI Infrastructure", "LLM Operations", "AgentOps", "Agentic AI Operations", "vLLM", "KServe", "LangGraph",
+      "Career mentoring", "Technical mentorship", "Interview preparation", "AI job support",
     ],
   },
   organization: {
