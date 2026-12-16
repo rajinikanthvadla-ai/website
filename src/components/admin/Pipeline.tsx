@@ -98,8 +98,8 @@ export function Pipeline({
       {visible.map((r) => {
         const a = info(r);
         return (
-          <details key={r.id + JSON.stringify(a)}>
-            <summary>
+          <details open={r.id==="0"} key={r.id + JSON.stringify(a)}>
+            <summary><span className="editLead">Edit lead</span>
               {r.name} · {a.stage} {a.date && " · " + a.date}
               <small>
                 {source(r)} · {r.interest}
@@ -183,6 +183,7 @@ export function Pipeline({
   );
 }
 export function Demo() {
+ const [saved,notice]=useState("");
   const [rows, set] = useState<Row[]>(() =>
     ["Asha", "Sam", "Mira", "Dev", "Riya"].map((name, i) => ({
       name,
@@ -200,11 +201,11 @@ export function Demo() {
   );
   return (
     <div style={{ maxWidth: 1080, margin: "36px auto", padding: 16 }}>
-      <p>CRM demo · Fictional leads · Changes reset on reload</p>
+      <h1 className="text-3xl font-bold">Practice managing a lead</h1><p className="my-3">Open Edit lead, change the stage, choose a follow-up date and save. Select Due to see who needs a reply today. Fictional records reset on refresh.</p><p role="status" className="text-emerald-800 font-semibold">{saved}</p>
       <Pipeline
         rows={rows}
         save={async (id, p) => {
-          set((rs) => rs.map((r) => (r.id === id ? { ...r, ...p } : r)));
+          notice("Saved in this demo. The stage counts have been updated.");set((rs) => rs.map((r) => (r.id === id ? { ...r, ...p } : r)));
           return true;
         }}
       />

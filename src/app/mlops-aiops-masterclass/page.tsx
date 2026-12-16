@@ -125,7 +125,7 @@ const FAQS = [
 
 const SEO_TITLE = "AI Platform Engineering Course: MLOps, LLMOps, AIOps, Agents";
 const SEO_DESCRIPTION =
-  "Live online AI Platform Engineering course for DevOps, SRE and ML engineers in India, the US and worldwide. MLOps, RAG, GPU serving, agents. Starts Jan 2027.";
+  "Live AI Platform Engineering masterclass covering DevOps, MLOps, AIOps, LLMOps, Agentic AI and AgentOps. Build RAG, GPU serving and MCP projects in 20 weeks.";
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },

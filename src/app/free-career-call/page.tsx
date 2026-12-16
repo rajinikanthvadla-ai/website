@@ -80,7 +80,7 @@ export default function FreeCareerCallPage() {
           <div className="rv-booking-card p-5 md:p-8">
             <h2 className="font-display text-xl font-bold text-[#0f172a] mb-1">Book your call</h2>
             <p className="text-sm text-slate-600 mb-4">Takes one minute. I reply within 24 hours.</p>
-            {process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? <p className="rv-preview-booking">Preview mode. Enter your name and goal to draft a WhatsApp message. Contact fields are optional and stay here. <a href="https://rajinikanthvadla.com/free-career-call/">Open the live booking form</a> or use WhatsApp below.</p> : null}
+            {process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? <p className="rv-preview-booking">Preview mode. Enter your name and goal to draft a WhatsApp message. Contact fields are optional and stay here. Send the draft in WhatsApp to complete your request.</p> : null}
             <CareerCallForm source="booking page" />
           </div>
         </div>

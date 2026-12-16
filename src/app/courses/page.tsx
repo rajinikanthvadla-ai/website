@@ -1,3 +1,4 @@
+import Studio from "@/components/masterclass/Studio";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -83,37 +84,8 @@ export default function CoursesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.courseList) }}
       />
 
-      <section className="bg-slate-900 text-white border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
-          <p className="text-xs font-bold uppercase tracking-wide text-orange-400 mb-3">Courses</p>
-          <h1 className="font-display text-4xl md:text-5xl font-bold mb-3 max-w-3xl">
-            Live classes and recorded courses
-          </h1>
-          <p className="text-slate-300 text-lg max-w-2xl mb-7">
-            Join a live cohort with me, or start a recorded program today. Every fee is shown below.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#live-classes"
-              className="inline-flex px-5 py-3 rounded-lg text-sm font-semibold bg-orange-500 text-white hover:bg-orange-600"
-            >
-              Live classes
-            </a>
-            <a
-              href="#recording-classes"
-              className="inline-flex px-5 py-3 rounded-lg text-sm font-semibold border-2 border-slate-500 text-white hover:border-white"
-            >
-              Recorded courses
-            </a>
-            <a
-              href="#compare"
-              className="inline-flex px-5 py-3 rounded-lg text-sm font-semibold border-2 border-slate-500 text-white hover:border-white"
-            >
-              Live vs recorded
-            </a>
-          </div>
-        </div>
-      </section>
+<Studio catalog/>
+
 
       <SiteBanners placement="courses" />
 

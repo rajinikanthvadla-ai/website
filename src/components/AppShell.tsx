@@ -116,7 +116,7 @@ export default function AppShell({
           </nav>
 
           <div className="site-nav-actions">
-            <Link href="/free-career-call/" className="rv-nav-call" data-track="Career call: navigation">Free AI career call</Link>
+            <Link href="/free-career-call/" className="rv-nav-call" onClick={e=>{if(!/^\/(free-career-call|enroll|privacy-policy|terms|refund-policy|student-feedback|crm-preview)/.test(pathname)){e.preventDefault();window.dispatchEvent(new Event("career-open"))}}} data-track="Career call: navigation">Free AI career call</Link>
             <Link href="/enroll/" className="site-nav-cta">
               Enroll
             </Link>
@@ -165,7 +165,7 @@ export default function AppShell({
 
       {open ? <button type="button" className="site-nav-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} /> : null}
 
-      {process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? <div className="rv-preview-notice">Private preview · <Link href="/crm-preview/">Try the CRM demo</Link> · <a href="https://rajinikanthvadla.com/">Current live website</a></div> : null}
+      {process.env.NEXT_PUBLIC_REDESIGN_PREVIEW === "1" ? <div className="rv-preview-notice">Private preview · <Link href="/crm-preview/">Try the CRM demo</Link></div> : null}
       <RegionStrip />
       <div className="shell-content">{children}</div>
       <Footer />

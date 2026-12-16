@@ -33,14 +33,14 @@ export const metadata: Metadata = {
       "AI Platform Engineering Course | MLOps, AIOps | Rajinikanth",
   },
   description:
-    "AI Platform Engineering training for DevOps, SRE and ML engineers: MLOps, AIOps, LLMOps, AI agents and FDE, with 1:1 mentorship. 500+ engineers trained.",
+    "AI Platform Engineering training for DevOps, SRE and ML engineers: DevOps, MLOps, AIOps, LLMOps, Agentic AI, AgentOps and FDE, with 1:1 mentorship. 500+ engineers trained.",
   alternates: {
     canonical: "https://rajinikanthvadla.com/",
     types: { "application/rss+xml": "https://rajinikanthvadla.com/feed.xml" },
   },
 };
 
-const STACK = ["MLOps", "AIOps", "LLMOps", "AI Agents", "FDE"] as const;
+const STACK = ["DevOps", "MLOps", "AIOps", "LLMOps", "Agentic AI", "AgentOps", "FDE"] as const;
 
 export default async function HomePage() {
   const reviews = await fetchApprovedTestimonials().catch(() => []);
