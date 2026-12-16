@@ -261,9 +261,9 @@ export function CourseEnrollCard({ badge, title, sub, price, subPrice, cta, fine
   );
 }
 
-/** Curriculum on the left, sticky enroll card on the right (desktop); card shows above the curriculum on phones. */
+/** Shared curriculum and enrollment details. */
 export function CourseCurriculumLayout({ id = "full-syllabus", curriculum, card }: { id?: string; curriculum: ReactNode; card?: ReactNode }) {
-  return <div className="atlasWrap"><section id={id}>{curriculum}{card&&<details className="planFold"><summary>Enrollment options and what’s included</summary>{card}</details>}</section></div>
+  return <div className="atlasWrap"><section id={id}>{curriculum}{card&&<details className="planFold"><summary><span>Enrollment options</span><span>Details</span></summary>{card}</details>}</section></div>
 }
 /** Light area under the curriculum that holds the white section cards. */
 export function CourseBody({ children }: { children: ReactNode }) {
