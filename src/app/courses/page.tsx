@@ -1,13 +1,12 @@
-import Studio from "@/components/masterclass/Studio";
+import Edition from "@/components/course/Edition";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  LIVE_COURSES,
-  RECORDING_COURSES,
   STRUCTURED_DATA,
 } from "@/lib/constants";
 import CTASection from "@/components/CTASection";
-import CourseBoardCard from "@/components/CourseBoardCard";
+
 import SiteBanners from "@/components/SiteBanners";
 import { CoursePrice } from "@/components/LocalPrice";
 
@@ -37,29 +36,6 @@ export const metadata: Metadata = {
   },
 };
 
-const GOALS = [
-  {
-    who: "I am a DevOps, SRE or ML engineer",
-    pick: "AI Platform Engineering Masterclass",
-    href: "/mlops-aiops-masterclass",
-  },
-  {
-    who: "I want to build AI agents for my company",
-    pick: "AI-Powered Automation Efficiency",
-    href: "/courses/ai-automation",
-  },
-  {
-    who: "I want to ship customer AI projects",
-    pick: "Forward Deployed AI Engineering",
-    href: "/courses/fde",
-  },
-  {
-    who: "I am starting from zero",
-    pick: "Free Python for AI Engineers",
-    href: "/python-course",
-  },
-] as const;
-
 const COMPARE_ROWS = [
   { label: "Full masterclass syllabus and 4 capstones", live: true, recorded: true },
   { label: "Lifetime access to class recordings", live: true, recorded: true },
@@ -84,90 +60,8 @@ export default function CoursesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.courseList) }}
       />
 
-<Studio catalog/>
-
-
+      <Edition />
       <SiteBanners placement="courses" />
-
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 py-8 md:py-10">
-          <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-4">
-            Not sure where to start
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {GOALS.map((g) => (
-              <Link
-                key={g.href}
-                href={g.href}
-                className="block rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-md"
-                data-track={`Courses goal: ${g.href}`}
-              >
-                <p className="text-sm text-slate-600 mb-2 leading-snug">{g.who}</p>
-                <p className="text-sm font-bold text-blue-700 leading-snug">{g.pick}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="live-classes"
-        className="py-16 md:py-20 bg-slate-50 border-b border-slate-200 scroll-mt-24"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-8 md:flex md:items-end md:justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-2">
-                Live with me
-              </p>
-              <h2 className="font-display text-3xl font-bold text-slate-900 mb-2">
-                Cohorts and 1:1 sessions
-              </h2>
-              <p className="text-slate-600">
-                Zoom classes with live Q&amp;A. Cohort recordings stay available after each session.
-              </p>
-            </div>
-            <Link
-              href="/syllabus/"
-              className="hidden md:inline-flex text-sm font-semibold text-blue-700 hover:underline shrink-0"
-            >
-              Full syllabus
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {LIVE_COURSES.map((course) => (
-              <CourseBoardCard key={course.id} course={course} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="recording-classes"
-        className="py-16 md:py-20 bg-white border-b border-slate-200 scroll-mt-24"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-8 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wide text-orange-700 mb-2">
-              Recorded
-            </p>
-            <h2 className="font-display text-3xl font-bold text-slate-900 mb-2">
-              Start any day
-            </h2>
-            <p className="text-slate-600">
-              Self-paced FDE, masterclass recordings, and free Python.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {RECORDING_COURSES.map((course) => (
-              <CourseBoardCard key={course.id} course={course} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="compare" className="py-14 md:py-20 bg-white border-b border-slate-200 scroll-mt-24">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-2">

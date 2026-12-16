@@ -1,3 +1,4 @@
+import Edition from "@/components/course/Edition";
 import type { Metadata } from "next";
 import Image from "next/image";
 import "./automation.css";
@@ -33,7 +34,6 @@ import {
   BTN_PRIMARY,
   CourseCurriculumLayout,
   CourseEnrollCard,
-  CourseHero,
 } from "@/components/course/CourseTemplate";
 import StickyEnrollBar from "@/components/automation/StickyEnrollBar";
 import { GfxCard, GfxGrid } from "@/components/automation/GfxCard";
@@ -132,57 +132,7 @@ export default function AIAutomationCoursePage() {
       />
       <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "AI Automation", path: "/courses/ai-automation/" }]} />
 
-      <CourseHero
-        crumbs={[{ label: "All courses", href: "/courses/" }, { label: "AI Automation" }]}
-        badge={`Cohort open · ${AI_AUTOMATION_DURATION} live`}
-        titleLead="AI-Powered"
-        titleAccent="Automation"
-        subtitle={AI_AUTOMATION_TAGLINE}
-        meta={[
-          { icon: "level", text: "For developers, testers, data and MLOps engineers" },
-          { icon: "time", text: `${AI_AUTOMATION_DURATION} live` },
-          { icon: "infinity", text: "Lifetime recordings" },
-          { icon: "chat", text: "1-on-1 mentorship" },
-        ]}
-        byline={
-          <>
-            Led by{" "}
-            <Link href="/about/" className="font-semibold text-white underline underline-offset-2">
-              Rajinikanth Vadla
-            </Link>
-          </>
-        }
-        actions={
-          <>
-            <a href="#enroll" className={BTN_PRIMARY} data-track="AI Automation: hero enroll">
-              Enroll {AI_AUTOMATION_PRICE} <span aria-hidden>→</span>
-            </a>
-            <a href={LINKS.whatsappAutomation} target="_blank" rel="noopener noreferrer" className={BTN_ON_DARK} data-track="AI Automation: hero demo">
-              Get a free demo link
-            </a>
-          </>
-        }
-        stats={[
-          { v: `${AUTOMATION_CURRICULUM.length}`, l: "modules" },
-          { v: `${AUTOMATION_LABS}`, l: "hands-on labs" },
-          { v: `${buildAgents.length}`, l: "agents you build" },
-          { v: AI_AUTOMATION_DURATION, l: "live" },
-        ]}
-        tabs={[
-          { href: "#for-you", label: "Overview", icon: "overview" },
-          { href: "#curriculum", label: "Curriculum", icon: "curriculum" },
-          { href: "#capstone", label: "Projects", icon: "projects" },
-          { href: "#enroll", label: "Fees", icon: "fees" },
-          { href: "#faq", label: "FAQs", icon: "faq" },
-        ]}
-        layers={[
-          { label: "Agents", note: "Company AI agents" },
-          { label: "MCP", note: "Tools and integrations" },
-          { label: "Runbooks", note: "Your org's workflows" },
-          { label: "Ship mode", note: "Vibe coding and GSD" },
-        ]}
-      />
-
+      <Edition course={1} />
       <CourseCurriculumLayout
         id="curriculum"
         curriculum={

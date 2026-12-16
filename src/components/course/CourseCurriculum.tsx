@@ -1,5 +1,6 @@
 "use client";
 
+import "./edition.css";
 import { useEffect, useState, type ReactNode } from "react";
 import { TOOL_LOGOS } from "@/lib/tool-logos";
 import { CLOUDS } from "@/components/course/clouds";
@@ -133,6 +134,24 @@ export default function CourseCurriculum({
               setTab("Lessons");
             }}
           />
+          <select
+            className="edJump"
+            aria-label="Go to module"
+            value={current?.n ?? ""}
+            disabled={!current}
+            onChange={(e) => {
+              const n = Number(e.target.value);
+              history.replaceState(null, "", "#module-" + n);
+              choose(n);
+            }}
+          >
+            {!current && <option value="">No matches</option>}
+            {filtered.map((m) => (
+              <option key={m.n} value={m.n}>
+                {pad(m.n)} · {m.title}
+              </option>
+            ))}
+          </select>
           <nav aria-label="Course modules">
             {filtered.map((m, i) => {
               const ph = phases?.find((p) => p.phase === m.phase);

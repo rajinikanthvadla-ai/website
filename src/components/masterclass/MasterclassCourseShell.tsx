@@ -1,4 +1,5 @@
-import Studio from "@/components/masterclass/Studio";
+import Edition from "@/components/course/Edition";
+
 import Link from "next/link";
 import MasterclassPath from "@/components/masterclass/MasterclassPath";
 import { CoursePrice } from "@/components/LocalPrice";
@@ -74,7 +75,7 @@ export default function MasterclassCourseShell() {
 
   return (
     <div>
-      <Studio />
+      <Edition course={0} />
       <CourseCurriculumLayout curriculum={<MasterclassPath />} card={card} />
     </div>
   );
