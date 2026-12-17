@@ -1,0 +1,42 @@
+.mentor{--ink:#121d3e;--brand:#603be2;color:var(--ink);background:radial-gradient(ellipse at 82% 16%,#eae6ff,transparent 38%),#fff}
+.mentorHero,.mentorTrack{max-width:1190px;margin:auto;padding:clamp(44px,5vw,75px) 30px}
+.mentorHero{display:grid;grid-template-columns:1.28fr 1fr;gap:7%;align-items:center;scroll-margin-top:95px}
+.mentorBy,.mentorActions,.mentorMonths,.mentorTotal{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mentorBy img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 28%}
+.mentorBy span,.mentorTotal span{display:block;font-size:14px;color:#536182;font-weight:500;letter-spacing:0}
+.mentor h1{font-size:clamp(42px,4.7vw,72px);line-height:1.06;letter-spacing:-.055em;margin:26px 0 22px}
+.mentor h1 em{display:block;color:var(--brand);font-style:normal}
+.mentor p{font-size:17px;line-height:1.7;color:#4a5975;max-width:57ch}
+.mentorHero>div>p{font-size:18px}
+.mentorActions{margin-top:32px;gap:22px}
+.mentorActions button,.mentorPack a,.mentorMonths button{font-weight:650;font-size:15px;background:var(--brand);padding:15px 20px;color:white;border-radius:12px;cursor:pointer;display:block;text-align:center}
+.mentorActions button:hover,.mentorPack a:hover{background:#4122ac}
+.mentorActions a,.mentorTrack details a{font-weight:650;color:#5232c7;font-size:15px}
+.mentorPack{border:1px solid #e0ddf7;border-radius:24px;overflow:hidden;background:white;box-shadow:0 16px 48px #39317c12}
+.mentorPack .edArt svg{height:158px}
+.mentorPack>div+div{padding:24px 28px 26px}
+.mentor small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--brand)}
+.mentorTotal{font-weight:750;letter-spacing:-.04em;font-size:36px;margin:4px 0 14px}
+.mentorPack li{display:flex;gap:9px;margin-bottom:10px;font-size:15px;color:#354363}
+.mentorPack li:before{content:"✓";color:var(--brand);font-weight:750}
+.mentorPack a{background:#141e40;margin-top:19px}
+.mentorRoute{background:#f6f7ff;border-block:1px solid #e8e8f6}
+.mentorRoute h2{font-size:clamp(30px,3vw,44px);margin-bottom:12px}
+.mentorMonths{margin:28px 0 14px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mentorMonths button{color:#45516e;background:#fff;border:1px solid #d9dcf0;padding:13px 4px}
+.mentorMonths button:hover{border-color:#6951ec}
+.mentorMonths button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}
+.mentorWork{display:grid;grid-template-columns:1.65fr 1fr;gap:5%;align-items:center;padding:32px;border-radius:20px;background:white;border:1px solid #dfdff0}
+.mentorWork h3{font-size:26px;margin-bottom:12px}
+.mentorWork>div+div{padding:24px;background:#f1eeff;border-radius:16px}
+.mentorWork strong{display:block;font-size:19px;line-height:1.4;margin-top:8px}
+.mentorTrack details{margin:24px 0 0}
+.mentorTrack summary{cursor:pointer;font-weight:650}
+.mentorTrack details p{margin-top:14px;max-width:80ch}
+.mentoringV5 #pricing{background:white;scroll-margin-top:72px}
+.mentoringV5 #pricing [id^=plan-]{background:#f9faff;box-shadow:none}
+.mentoringV5 #pricing [id=plan-monthly]{background:#f5f2ff;border-color:#bfb0ff!important}
+.mentoringV5 #pricing [id^=plan-] a{padding:14px;border-radius:12px}
+.mentoringV5 #pricing [id^=plan-] ul{border-top:1px solid #dedff0;padding-top:18px}
+.mentoringV5 #pricing [id^=plan-] span.absolute{border-radius:10px;padding:6px 16px}
+@media(max-width:860px){.mentorHero,.mentorWork{grid-template-columns:1fr;gap:25px}.mentorPack{max-width:550px}.mentorMonths{grid-template-columns:repeat(3,1fr)}.mentorWork{padding:22px}.mentorHero,.mentorTrack{padding:36px 20px}.mentor h1{font-size:clamp(34px,8.6vw,54px)}.mentorHero>div>p,.mentor p{font-size:16px}.mentorPack>div+div{padding:20px}.mentorTotal{gap:6px 14px;font-size:31px}.mentorActions{margin-top:22px;gap:16px}.mentorActions>*{width:100%;text-align:center}.mentorMonths button{font-size:14px}.mentorWork>div+div{padding:17px}}

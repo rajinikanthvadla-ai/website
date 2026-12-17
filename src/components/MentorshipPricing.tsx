@@ -26,14 +26,13 @@ export default function MentorshipPricing({ defaultZone }: { defaultZone?: Mento
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent-600 mb-3">
-            Mentorship plans
+            Standalone mentorship
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-stone-900 mb-3">
-            Choose your mentorship plan
+            Already know the technology?
           </h2>
           <p className="text-stone-600">
-            Weekly 1:1 calls, chat support and a plan built for you. Capped at {MENTORSHIP_MONTHLY_CAP} mentees a month
-            so every person gets real time.
+            Start monthly for weekly reviews, or pick Job-Switch for interview and offer preparation. I work with up to {MENTORSHIP_MONTHLY_CAP} mentees per month.
           </p>
         </div>
 
@@ -89,12 +88,12 @@ export default function MentorshipPricing({ defaultZone }: { defaultZone?: Mento
         </div>
 
         <div className="max-w-5xl mx-auto mt-12">
-          <h3 className="font-display text-2xl font-bold text-stone-900 text-center mb-6">What happens after you pay</h3>
+          <h3 className="font-display text-2xl font-bold text-stone-900 text-center mb-6">After you book a standalone session or plan</h3>
           <ol className="grid md:grid-cols-3 gap-3">
             {[
               { step: "1", title: "Instant receipt", desc: "Razorpay emails your payment receipt straight away." },
               { step: "2", title: "I contact you", desc: "Within 24 hours on WhatsApp or email to fix your first call time." },
-              { step: "3", title: "First session", desc: "We map your goal and build your plan. Weekly calls start from here." },
+              { step: "3", title: "First session", desc: "We map your goal and build your plan. For ongoing plans, we schedule your weekly calls." },
             ].map((item) => (
               <li key={item.step} className="panel p-5">
                 <span className="inline-flex items-center justify-center w-8 h-8 bg-stone-900 text-white font-bold text-sm mb-3">

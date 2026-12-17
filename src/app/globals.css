@@ -3249,3 +3249,35 @@ body:has(.wb-shell) {
 .planFold,.cloudReference{margin-top:20px;padding:20px;overflow:auto}.planFold summary{font-size:19px}.planFold aside{margin:15px auto;max-width:650px}
 @media(max-width:850px){.coach,.journal header,.featureStory,.atlasDesk{grid-template-columns:1fr;gap:18px}.coach figure{max-width:370px;margin:auto}.storyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wave{display:none}.atlasDesk aside{position:static}.atlasDesk nav{max-height:215px}.atlasDesk nav h4{margin:12px 0 3px}.atlasDesk nav button{padding:10px}.coach,.journal,.catalogHead>div,.atlasWrap>section{padding:34px 16px}.featureStory img{min-height:0;max-height:220px}.journal header p{margin:0}.coach .rv-subtle-link{display:block}}
 @media(max-width:570px){.storyGrid{grid-template-columns:1fr}.libraryTools input{flex-basis:100%}.libraryTools select{max-width:68%}.choices button,.switcher button{font-size:14px;padding:10px}.atlas article footer button{font-size:14px;padding:9px}.atlasDesk aside{padding:10px}.atlasDesk nav button small{font-size:12px}.endnote{text-align:center}.mentoringV5 #pricing [id^=plan-]{padding:22px}.coach figure{max-width:320px}}
+
+/* Typography for the courses, syllabus and personal coaching pages. */
+.site--premium:has(.edition,.catalogHead,.mentoringV5) {
+  --font-sans:var(--academy),Arial,sans-serif;
+  --font-display:var(--headline),Arial,sans-serif;
+  font-family:var(--font-sans);
+}
+.site--premium:has(.edition,.catalogHead,.mentoringV5) :is(h1,h2,h3,h4,.font-display,.site-nav-name) {
+  font-family:var(--font-display);
+  letter-spacing:-.034em;
+}
+.site--premium:has(.edition,.catalogHead,.mentoringV5) h1{letter-spacing:-.05em}
+.site--premium .chTitle{letter-spacing:-.018em}
+.site--premium .chLessons>li{line-height:1.65}
+.site--premium .chStats,.site--premium .chTitle small{font-family:var(--academy),sans-serif}
+.site--premium .edTile{position:relative}
+.site--premium .edTile .edFull{padding:11px 14px;background:#603ae0}
+.edFull:after{content:"";position:absolute;inset:0}
+.edTile:focus-within{outline:3px solid #a596f7}
+.edTile .edSkip{font-size:15px;color:#5932d5;position:relative;margin-top:10px;font-weight:650;align-self:flex-start}
+.edSkip:hover{text-decoration:underline}
+.site--premium .catalogHead{background:linear-gradient(#fff,#f6f5ff);color:#131e40}
+.site--premium .catalogHead h1{color:#131e40;font-size:clamp(2.4rem,4.8vw,4.5rem)}
+.site--premium .catalogHead>div>p:first-child{color:#5532da}
+.site--premium .catalogHead>div>p{color:#4a5976}
+.site--premium .catalogHead .grid a{overflow:hidden;padding:22px;box-shadow:0 8px 30px #39248108}
+.catalogHead .edArt{margin:-22px -22px 22px}
+.catalogHead .edArt svg{height:158px}
+.site--premium .catalogHead .grid a>span{color:#5932d5;font-size:14px}
+.site--premium .catalogHead .grid a>p{line-height:1.6;font-size:15px}
+.site--premium .catalogHead .grid h2{line-height:1.28}
+@media(max-width:550px){.site--premium .catalogHead>div{padding-inline:20px}.site--premium .catalogHead .grid a{padding:22px}.site--premium .edTile .edFull{font-size:14px}.site--premium .chStats{font-size:13px}}

@@ -63,7 +63,7 @@ export const MENTORSHIP_PLANS: MentorshipPlan[] = [
     name: "Monthly Mentorship",
     cadence: "per month · cancel anytime",
     featured: true,
-    summary: "Ongoing guidance every week until you land the role you are aiming for.",
+    summary: "Weekly reviews of your code, projects and interview preparation.",
     includes: [
       "4 × 60-min 1:1 calls every month",
       "WhatsApp chat support (reply within 24 hours)",
@@ -78,7 +78,7 @@ export const MENTORSHIP_PLANS: MentorshipPlan[] = [
     id: "quarterly",
     name: "3-Month Mentorship",
     cadence: "paid upfront · save ~15%",
-    summary: "Everything in Monthly for 3 months — the usual time it takes to switch roles.",
+    summary: "Build a portfolio project over three months with weekly reviews.",
     includes: ["Everything in Monthly Mentorship", "12 × 60-min 1:1 calls", "2 full mock interview loops"],
     prices: { A: { main: "$1,499" }, C: { main: "₹19,999" } },
   },
@@ -86,7 +86,7 @@ export const MENTORSHIP_PLANS: MentorshipPlan[] = [
     id: "job-switch",
     name: "Job-Switch Program",
     cadence: "3 months · end-to-end",
-    summary: "From resume to offer letter: the full package for a move into AI, MLOps or LLMOps.",
+    summary: "Target AI or MLOps roles with a résumé rewrite, mock interviews and offer coaching.",
     includes: [
       "Everything in 3-Month Mentorship",
       "Resume + LinkedIn fully rewritten",

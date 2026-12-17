@@ -64,7 +64,7 @@ const palettes = [
   ["#dcfffa", "#97e4de", "#00aba4", "#065572"],
   ["#fff1df", "#ffc2a4", "#ff765a", "#aa2549"],
 ];
-function Cover({ i }: { i: number }) {
+export function Cover({ i }: { i: number }) {
   const [a, b, c, d] = palettes[i],
     id = "sculpt" + i,
     paint = (k: string) => "url(#" + id + k + ")";
@@ -298,10 +298,9 @@ export default function Edition({
           <div className="edGrid">
             {programs.map((p, i) =>
               (filter === 1 && i === 2) || (recorded && i === 1) ? null : (
-                <a
+                <article
                   className="edTile"
                   key={i}
-                  href={p.path + (!i && recorded ? "#recordings" : "")}
                 >
                   <Cover i={i} />
                   <div className="edBody">
@@ -330,10 +329,11 @@ export default function Edition({
                         {!i && !filter && "From "}
                         <Price i={i} recorded={filter !== 1} />
                       </strong>
-                      <span>View course ↗</span>
+                      <a className="edFull" href={p.path + (!i && recorded ? "#recordings" : "")} aria-label={"View course: "+p.name+" "+p.accent}>View course →</a>
                     </div>
+                    <a className="edSkip" href={p.path+"#"+p.nav[0][1]}>See curriculum ↓</a>
                   </div>
-                </a>
+                </article>
               ),
             )}
           </div>

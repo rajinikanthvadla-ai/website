@@ -87,7 +87,9 @@ export default function CareerCallPopup() {
       setMode("teaser");
       track("Career call: popup shown");
     };
-    const timer = window.setTimeout(show, DELAY_MS);
+    // Keep the program details and primary CTA clear while visitors read.
+    const scrollOnly = /^\/(mentorship|courses|syllabus|mlops-aiops-masterclass)(\/|$)/.test(pathname);
+    const timer = scrollOnly ? undefined : window.setTimeout(show, DELAY_MS);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0 && window.scrollY / max >= SCROLL_RATIO) show();

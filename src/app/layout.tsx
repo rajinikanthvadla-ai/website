@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { ZONE_SCRIPT } from "@/lib/zone-script";
-import { Libre_Baskerville, Source_Sans_3 } from "next/font/google";
+import { Libre_Baskerville, Source_Sans_3, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE, STRUCTURED_DATA } from "@/lib/constants";
 import { getActivity, getActivityStats, getAnnouncement } from "@/lib/cms";
+
+const academy = Inter({ subsets: ["latin"], variable: "--academy", preload: false, display: "swap" });
+const headline = Manrope({ subsets: ["latin"], variable: "--headline", preload: false, display: "swap" });
 
 const display = Libre_Baskerville({
   subsets: ["latin"],
@@ -103,7 +106,7 @@ export default async function RootLayout({
 }) {
   const [announcement, activityStats, activity] = await Promise.all([getAnnouncement(), getActivityStats(), getActivity()]);
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${academy.variable} ${headline.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ZONE_SCRIPT }} />
         <link rel="icon" href="/assets/favicon.ico?v=hero" sizes="any" />

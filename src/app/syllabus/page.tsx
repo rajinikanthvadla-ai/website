@@ -1,3 +1,4 @@
+import { Cover } from "@/components/course/Edition";
 import MasterclassPath from "@/components/masterclass/MasterclassPath";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -126,21 +127,21 @@ export default function SyllabusPage() {
             Course syllabus
           </p>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-[#0f172a] mb-3 leading-tight">
-            Compare the AI engineering programs
+            AI engineering syllabi
           </h1>
           <p className="text-slate-600 leading-relaxed max-w-2xl mb-8">
-            Compare the formats, then explore the masterclass lessons, labs and
-            tools below.
+            Choose a course to jump straight to the lessons, labs and projects.
           </p>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {courses.map((course) => (
+            {courses.map((course,i) => (
               <Link
                 key={course.id}
                 id={course.id}
                 href={course.href}
                 className="flex flex-col rounded-lg border border-slate-200 bg-slate-50 p-5 hover:border-blue-700 scroll-mt-24"
               >
+                <Cover i={i}/>
                 <span className="text-[10px] font-bold uppercase tracking-wide text-orange-700">
                   {course.badge}
                 </span>
@@ -152,7 +153,7 @@ export default function SyllabusPage() {
                   {course.price}
                 </p>
                 <span className="mt-auto text-sm font-bold text-blue-700">
-                  Explore program
+                  Explore curriculum ↓
                 </span>
               </Link>
             ))}
