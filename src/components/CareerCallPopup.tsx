@@ -121,9 +121,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
             <li>How to switch roles, in India or abroad</li>
           </ul>
           <div className="cc-who">
-            <span className="cc-avatar" aria-hidden>
-              RV
-            </span>
+            <img src="/assets/academy-mark.svg" alt="" width="34" height="34" />
             <span>
               <strong>Rajinikanth Vadla</strong>
               <br />

@@ -95,10 +95,8 @@ export default function AppShell({
       <header className={`site-nav${scrolled ? " is-scrolled" : ""}`}>
         <div className="site-nav-inner">
           <Link href="/" className="site-nav-logo" aria-label="Rajinikanth Vadla, home">
-            <span className="site-nav-mark" aria-hidden>
-              RV
-            </span>
-            <span className="site-nav-name">Rajinikanth Vadla{!utility && <small>AI ENGINEERING ACADEMY</small>}</span>
+            <img src="/assets/academy-mark.svg" alt="" width="42" height="42" className="academy-mark" />
+            <span className="site-nav-name">Rajinikanth Vadla</span>
           </Link>
 
           <nav className="site-nav-links" aria-label="Primary">

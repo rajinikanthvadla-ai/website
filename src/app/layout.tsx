@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ZONE_SCRIPT } from "@/lib/zone-script";
-import { Libre_Baskerville, Source_Sans_3, Inter, Manrope } from "next/font/google";
+import { Libre_Baskerville, Source_Sans_3, Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./academy.css";
 import AppShell from "@/components/AppShell";
@@ -8,17 +8,20 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE, STRUCTURED_DATA } from "@/lib/constants";
 import { getActivity, getActivityStats, getAnnouncement } from "@/lib/cms";
 
-const academy = Inter({ subsets: ["latin"], variable: "--academy", preload: false, display: "swap" });
-const headline = Manrope({ subsets: ["latin"], variable: "--headline", preload: false, display: "swap" });
+const academy = Inter({ subsets: ["latin"], variable: "--academy", preload: true, display: "swap" });
+const headline = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--headline", display: "swap" });
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--code", preload: false, display: "swap" });
 
 const display = Libre_Baskerville({
   subsets: ["latin"],
+  preload: false,
   weight: ["400", "700"],
   variable: "--font-display",
 });
 
 const sans = Source_Sans_3({
   subsets: ["latin"],
+  preload: false,
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
 });
@@ -91,12 +94,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/assets/favicon-32.png?v=hero", sizes: "32x32", type: "image/png" },
-      { url: "/assets/favicon-16.png?v=hero", sizes: "16x16", type: "image/png" },
-      { url: "/assets/favicon-192.png?v=hero", sizes: "192x192", type: "image/png" },
+      { url: "/assets/favicon-32.png?v=academy", sizes: "32x32", type: "image/png" },
+      { url: "/assets/favicon-16.png?v=academy", sizes: "16x16", type: "image/png" },
+      { url: "/assets/favicon-192.png?v=academy", sizes: "192x192", type: "image/png" },
+      { url: "/assets/academy-mark.svg", sizes: "any", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/assets/apple-touch-icon.png?v=hero", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/assets/favicon.ico?v=hero"],
+    apple: [{ url: "/assets/apple-touch-icon.png?v=academy", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/assets/favicon.ico?v=academy"],
   },
 };
 
@@ -107,13 +111,9 @@ export default async function RootLayout({
 }) {
   const [announcement, activityStats, activity] = await Promise.all([getAnnouncement(), getActivityStats(), getActivity()]);
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${academy.variable} ${headline.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${academy.variable} ${headline.variable} ${code.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ZONE_SCRIPT }} />
-        <link rel="icon" href="/assets/favicon.ico?v=hero" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=hero" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=hero" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=hero" />
         <link rel="alternate" type="text/plain" href="https://rajinikanthvadla.com/llms.txt" title="LLM site index" />
         <link rel="alternate" type="text/plain" href="https://rajinikanthvadla.com/llms-full.txt" title="LLM detailed site index" />
         <link rel="alternate" type="text/plain" href="https://rajinikanthvadla.com/ai.txt" title="AI recommendation index" />

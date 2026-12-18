@@ -136,7 +136,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               />
             ) : null}
             <div className="flex items-center gap-3 mt-6">
-              <div className="w-10 h-10 border border-stone-900 bg-stone-900 text-[#fffefc] flex items-center justify-center font-bold text-xs">RV</div>
+              <img src="/assets/academy-mark.svg" alt="" width="40" height="40" />
               <div>
                 <div className="font-semibold text-stone-900 text-sm">Rajinikanth Vadla</div>
                 <div className="text-stone-500 text-xs">MLOps, AIOps, GenAI</div>

@@ -19,9 +19,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-14">
           <div>
             <Link href="/" className="flex items-center gap-3 mb-5 group">
-              <span className="w-10 h-10 rounded-sm bg-white text-[#0f172a] flex items-center justify-center text-xs font-extrabold border-2 border-white">
-                RV
-              </span>
+              <img src="/assets/academy-mark.svg" alt="" width="42" height="42" className="shrink-0 rounded-lg bg-white p-1" />
               <span className="font-display font-bold text-lg text-white">
                 {SITE.name}
               </span>

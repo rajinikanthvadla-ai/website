@@ -6,16 +6,8 @@ import path from "node:path";
 const dir = path.resolve("public/assets");
 const src = (f) => path.join(dir, f);
 
-// Square face crop of the portrait photo (864x1184) for icons and logo.
-const face = { left: 152, top: 180, width: 560, height: 560 };
-
-for (const [name, size] of [
-  ["favicon-32.png", 32],
-  ["apple-touch-icon.png", 180],
-  ["logo-512.png", 512],
-]) {
-  await sharp(src("pic-1.png")).extract(face).resize(size, size).png({ compressionLevel: 9, palette: true }).toFile(src(name));
-}
+// Keep browser and site icons in sync with the vector mark.
+await import("./brand-icons.mjs");
 
 // 1200x630 social share card: photo on the left, text on the right.
 const W = 1200;
