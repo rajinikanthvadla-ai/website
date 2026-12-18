@@ -1,3 +1,4 @@
+import { Cover } from "@/components/course/Edition";
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -29,15 +30,14 @@ export default async function WorkWithMePage() {
     <>
       <BreadcrumbJsonLd items={[{ name: "Work with me", path: "/work-with-me/" }]} />
 
-      <section className="notion-hero">
-        <div className="max-w-5xl mx-auto px-6 py-14 md:py-20">
+      <section className="rvBusiness">
+        <div className="businessHero"><div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700 mb-3">Consulting · Builds · Team training</p>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-[#0f172a] leading-tight mb-5 max-w-3xl">
-            I build AI agents and MLOps platforms that run in production.
+            Build an AI platform <em>with me</em>
           </h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mb-7">
-            Senior MLOps and AIOps engineer with {YEARS_EXPERIENCE} years in production systems. I have shipped multi-agent incident
-            triage, RAG support bots for 80,000+ users and fraud detection pipelines. Now I help companies do the same.
+            I help teams deploy AI agents, run private LLMs and automate model delivery. Bring a specific problem or book a workshop for your engineers.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="#request" className="notion-btn notion-btn--accent">
@@ -50,6 +50,11 @@ export default async function WorkWithMePage() {
               WhatsApp
             </a>
           </div>
+        </div>
+        <a className="businessArt" href="/projects/">
+            <Cover i={0} />
+            <span>See recent projects <b aria-hidden>→</b></span>
+          </a>
         </div>
       </section>
 

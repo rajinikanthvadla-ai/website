@@ -1,45 +1,47 @@
+import { masterclassSchema } from "@/lib/masterclass-schema";
+import { Call, Cover } from "@/components/course/Edition";
+import { CoursePrice } from "@/components/LocalPrice";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
-  LINKS,
   STATS,
-  COURSES,
+
   STRUCTURED_DATA,
   HOME_PAGE_FAQS,
-  MLOPS_MASTERCLASS_DURATION,
   YEARS_EXPERIENCE,
 } from "@/lib/constants";
-import { LinkedInIcon, InstagramIcon, YouTubeIcon } from "@/components/Icons";
+
 import SectionHeader from "@/components/SectionHeader";
 import CTASection from "@/components/CTASection";
 import SuccessStories from "@/components/SuccessStories";
 import StudentFeedbacks from "@/components/StudentFeedbacks";
 import YoutubePlaylist from "@/components/YoutubePlaylist";
-import MentorshipHomeSection from "@/components/MentorshipHomeSection";
+
 import DiscoverLinksSection from "@/components/DiscoverLinksSection";
 import CommunityBanner from "@/components/CommunityBanner";
 import LeadForm from "@/components/LeadForm";
-import { MLOPS_MASTERCLASS_SYLLABUS } from "@/lib/masterclass-syllabus";
+import { MLOPS_MASTERCLASS_SYLLABUS } from "@/lib/masterclass-outline";
 import { fetchApprovedTestimonials } from "@/lib/student-testimonials";
 import { getProjects, type PortfolioProject } from "@/lib/cms";
 import ProjectCard from "@/components/ProjectCard";
 import SiteBanners from "@/components/SiteBanners";
 import type { Metadata } from "next";
 
+const homeTitle = "AI Platform Engineering Training | Rajinikanth Vadla";
+const homeDescription = "Learn MLOps, LLMOps, AIOps and AgenticOps with Rajinikanth Vadla. Build and deploy AI systems on Kubernetes in a live masterclass with personal mentorship.";
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "AI Platform Engineering Course | MLOps, AIOps | Rajinikanth",
-  },
-  description:
-    "AI Platform Engineering training for DevOps, SRE and ML engineers: MLOps, AIOps, LLMOps, AI agents and FDE, with 1:1 mentorship. 500+ engineers trained.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  openGraph: {title:homeTitle, description:homeDescription, url:"https://rajinikanthvadla.com/",type:"website",images:["https://rajinikanthvadla.com/assets/og-image.jpg"]},
+  twitter: {card:"summary_large_image",title:homeTitle,description:homeDescription,images:["https://rajinikanthvadla.com/assets/og-image.jpg"]},
   alternates: {
     canonical: "https://rajinikanthvadla.com/",
     types: { "application/rss+xml": "https://rajinikanthvadla.com/feed.xml" },
   },
 };
 
-const STACK = ["MLOps", "AIOps", "LLMOps", "AI Agents", "FDE"] as const;
+const STACK = [["DevOps",1],["MLOps",3],["LLMOps",6],["AIOps",10],["Agentic AI",7],["AgenticOps",8]] as const;
 
 export default async function HomePage() {
   const reviews = await fetchApprovedTestimonials().catch(() => []);
@@ -47,21 +49,25 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.faq) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(masterclassSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.aiAutomationCourse) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.courseList) }} />
       <HeroSection />
+
       <SiteBanners placement="home" />
       <div className="cv-auto">
-        <ProgramsSection />
-        <PathLadderSection />
+        <div id="start-here"><ProgramsSection /></div>
+      <div className="sample"><a href="https://www.youtube.com/watch?v=4TOt7zUbOuo">Watch a free class on LLM evaluation</a><Link href="/syllabus/">Compare course curricula</Link></div>
+
+        <LearningResources />
       </div>
+      <CareerCallBand />
       <SuccessStories compact />
       <div className="cv-auto">
         <BuiltInProductionSection projects={featured} />
         <StudentFeedbacks initial={reviews} />
         <SyllabusPreviewSection />
-        <MentorshipHomeSection />
+
         <YoutubePlaylist />
         <FAQSection />
         <LeadForm />
@@ -78,256 +84,71 @@ export default async function HomePage() {
 
 function HeroSection() {
   return (
-    <section className="notion-hero home-hero !py-12 md:!py-16">
-      <div className="notion-hero-inner !gap-10 !pt-2 lg:!pt-4">
-        <div className="hero-enter">
-          <p className="home-hero-brand">Rajinikanth Vadla</p>
-          <p className="home-hero-live">
-            <span className="hero-live-dot" aria-hidden />
-            Live online · AI Platform Engineering
-          </p>
-          <h1 className="font-display text-3xl md:text-5xl font-bold text-[#0f172a] leading-[1.08] mb-3">
-            AI Platform Engineering
-            <span className="home-hero-bracket">
-              {" "}
-              (DevOps / SRE / ML → production AI platforms)
-            </span>
-          </h1>
-          <p className="text-base md:text-lg text-slate-700 leading-relaxed max-w-xl mb-3">
-            One live path that still covers{" "}
-            <span className="font-semibold text-[#0f172a]">
-              {STACK.join(" · ")}
-            </span>
-            . Real labs, mentorship, and portfolio work — not slide decks.
-          </p>
-          <p className="text-sm md:text-base text-slate-600 leading-relaxed max-w-xl mb-6">
-            Built for engineers who want to ship models, agents, and platforms in production —
-            with {YEARS_EXPERIENCE} years of enterprise practice behind the teaching.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <Link href="/enroll/" className="notion-btn notion-btn--accent">
-              Enroll — see local price
-            </Link>
-            <Link href="/mlops-aiops-masterclass/#full-syllabus" className="notion-btn notion-btn--ink">
-              Full syllabus
-            </Link>
+    <section className="rv-home-hero">
+      <div className="rv-home-inner">
+        <div className="rv-hero-copy">
+          <p className="rv-overline"><span className="rv-live-dot" /> LIVE ONLINE · 20 WEEKS · 4 CAPSTONES</p>
+          <h1>AI Platform <br/>Engineering <br/><span>Masterclass</span></h1>
+          <p className="rv-hero-description">Deploy a private LLM on Kubernetes. Build an AI agent that investigates incidents. Learn how to run both in production with Rajinikanth Vadla.</p>
+          <div className="rv-topics">{STACK.map(([x,n]) => <a href={"/mlops-aiops-masterclass/#module-"+n} key={x}>{x}</a>)}</div>
+          <div className="rv-hero-actions">
+            <Link href="/mlops-aiops-masterclass/" className="notion-btn notion-btn--accent">Explore masterclass →</Link>
+            <Call/>
           </div>
-          <p className="text-sm text-slate-600 mb-7">
-            Questions first?{" "}
-            <a
-              href={LINKS.whatsappSyllabus}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-950"
-            >
-              WhatsApp batch details
-            </a>
-            {" · "}
-            <Link href="/roadmap/ai-platform-engineer/" className="font-semibold text-[#0f172a] underline underline-offset-2 decoration-slate-300 hover:decoration-[#0f172a]">
-              Free AI Platform roadmap
-            </Link>
-          </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700 mb-8" aria-label="What every enrollment includes">
-            {["Completion certificate", "Lifetime recordings", "Move batch anytime"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <span className="text-teal-700 font-bold" aria-hidden>
-                  ✓
-                </span>
-                {t}
-              </li>
-            ))}
-            <li>
-              <Link
-                href="/refund-policy/"
-                className="underline decoration-slate-300 underline-offset-2 text-slate-500 hover:text-[#0f172a]"
-              >
-                Refund policy
-              </Link>
-            </li>
-          </ul>
-          <div className="flex flex-wrap gap-6">
-            {STATS.slice(0, 3).map((s) => (
-              <div key={s.label}>
-                <div className="font-display text-2xl font-bold text-[#0f172a]">{s.value}</div>
-                <div className="text-xs text-slate-500">
-                  {s.href ? (
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline decoration-slate-300 underline-offset-2 hover:text-[#0f172a]">
-                      {s.label}
-                    </a>
-                  ) : (
-                    s.label
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          <div className="rvFee"><b>Live <CoursePrice plan="live"/></b><span>Recordings only <CoursePrice plan="recordings"/></span></div>
+          <a className="rv-subtle-link" href="/mlops-aiops-masterclass/#full-syllabus">Browse all 11 modules →</a>
         </div>
-
-        <div className="flex flex-col items-stretch gap-4 max-w-md mx-auto w-full">
-          <div className="overflow-hidden rounded-lg border-2 border-[#0f172a] bg-[#2a2a2a] shadow-sm">
-            <Image
-              src="/assets/rajinikanth-portrait.webp"
-              alt="Rajinikanth Vadla, AI Platform Engineering mentor for MLOps, AIOps, LLMOps, Agents and FDE"
-              width={640}
-              height={800}
-              className="w-full object-cover object-top h-[340px] lg:h-[420px]"
-              priority
-            />
+        <div className="rv-portrait-stage">
+          <div className="rv-stage-top"><span>YOUR INSTRUCTOR</span><span>RAJINIKANTH VADLA</span></div>
+          <Image src="/assets/rajinikanth-portrait.webp" alt="Rajinikanth Vadla, AI Platform Engineering mentor" width={640} height={640} priority className="rv-hero-portrait" />
+          <div className="rv-tech-stack">
+            {([["AI agents","LangGraph · MCP",7],["LLM serving","GPU · vLLM",6],["AI platform","Kubernetes · MLOps",1]] as const).map(([title,detail,n],i) => <a className="rv-tech-card" key={title} href={"/mlops-aiops-masterclass/#module-"+n}><span><Cover i={i}/></span><div><b>{title}</b><small>{detail}</small></div></a>)}
           </div>
-          <p className="text-center text-xs font-semibold tracking-wide text-slate-600 uppercase">
-            Mentor · practitioner · live cohorts worldwide
-          </p>
-          <div className="hero-fade flex gap-2 justify-center">
-            {[
-              { href: LINKS.linkedin, icon: <LinkedInIcon size={18} />, label: "LinkedIn" },
-              { href: LINKS.youtube, icon: <YouTubeIcon size={18} />, label: "YouTube" },
-              { href: LINKS.instagram, icon: <InstagramIcon size={18} />, label: "Instagram" },
-            ].map((s) => (
-              <a
-                key={s.href}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-md border border-slate-300 flex items-center justify-center text-slate-700 hover:border-teal-600 hover:text-teal-700 transition-colors"
-                aria-label={s.label}
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
+          <div className="rv-person"><div><strong>Rajinikanth Vadla</strong><small>AI Engineer · Architect · Mentor</small></div><Link href="/about/" className="rv-subtle-link">Meet Rajinikanth</Link></div>
         </div>
       </div>
+      <div className="rv-proof"><div>{[...STATS.slice(0,3), { value: YEARS_EXPERIENCE + " yrs", label: "Enterprise experience", href: "" }].map(s => <div className="rv-proof-item" key={s.label}><strong>{s.value}</strong><span>{s.href ? <a href={s.href}>{s.label}</a> : s.label}</span></div>)}</div></div>
     </section>
   );
 }
 
-function PathLadderSection() {
-  const steps = [
-    {
-      title: "Orient free",
-      body: "Roadmaps, Python course, architecture diagrams — start without paying.",
-      href: "/roadmap/ai-platform-engineer/",
-      cta: "AI Platform roadmap",
-    },
-    {
-      title: "Talk / community",
-      body: "WhatsApp batch details or the free community before you commit.",
-      href: LINKS.whatsappSyllabus,
-      cta: "WhatsApp",
-      external: true,
-    },
-    {
-      title: "Mentorship",
-      body: "1:1 career and interview guidance if you need a personal plan first.",
-      href: "/mentorship/",
-      cta: "Mentorship",
-    },
-    {
-      title: "Masterclass",
-      body: "Full AI Platform Engineering path: MLOps → AIOps → LLMOps → Agents → FDE.",
-      href: "/enroll/",
-      cta: "Enroll",
-    },
-  ];
+function CareerCallBand(){
+  return <section className="rv-call-band"><div className="rv-call-inner"><div className="rv-call-avatar"><Image src="/assets/rajinikanth-portrait.webp" alt="" width={72} height={72}/></div><div><p className="rv-kicker">FREE · 15 MINUTES · 1:1</p><h2>Not sure which AI career path fits you?</h2><p>Talk to me directly. Get one clear next step based on your background, without committing to a course.</p></div><Link className="notion-btn notion-btn--accent" href="/free-career-call/" data-track="Career call: homepage trust band">Book my free call</Link></div></section>
+}
 
-  return (
-    <section className="notion-section notion-section--paper" id="start-here">
-      <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader
-          tag="How to start"
-          title="A clear ladder — not five equal offers"
-          subtitle="Move from free orientation to paid depth. Keep MLOps through FDE inside the flagship path."
-        />
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {steps.map((step, index) => (
-            <li key={step.title} className="home-ladder-step">
-              <span className="home-ladder-num" aria-hidden>
-                {index + 1}
-              </span>
-              <h3 className="font-display font-bold text-[#0f172a] text-base mb-1">{step.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed mb-3 flex-1">{step.body}</p>
-              {step.external ? (
-                <a
-                  href={step.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-bold text-teal-800 underline underline-offset-2"
-                >
-                  {step.cta}
-                </a>
-              ) : (
-                <Link href={step.href} className="text-sm font-bold text-teal-800 underline underline-offset-2">
-                  {step.cta}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
+function LearningResources(){
+ const items = [
+ ["LLM Labs", "Practice inference and LLM workflows", "/ai-labs/"],
+ ["DevOps Labs", "Learn Kubernetes with hands-on exercises", "/devops-labs/"],
+ ["Architecture diagrams", "Understand production systems visually", "/architecture/"],
+ ["Career roadmaps", "Explore your next engineering role", "/roadmap/"],
+ ["Interview questions", "Prepare for technical interviews", "/interview-questions/"],
+ ["Free Python", "Practice programming fundamentals", "/python-course/"],
+ ];
+ return <section className="notion-section notion-section--paper"><div className="max-w-7xl mx-auto px-6"><SectionHeader tag="Free learning resources" title="Start building today." subtitle="Learn from practical labs and engineering resources before enrolling."/><div className="rv-resource-grid">{items.map(([title,desc,href]) => <Link key={href} href={href} className="rv-resource-card"><strong>{title}</strong><span>{desc}</span><small>Explore resource</small></Link>)}</div></div></section>
 }
 
 function ProgramsSection() {
-  const programs = COURSES.filter(
-    (c) =>
-      c.showOnHome !== false &&
-      (c.href.startsWith("/courses") || c.href === "/mlops-aiops-masterclass" || c.href === "/mentorship"),
-  );
-
-  return (
-    <section className="notion-section notion-section--white" id="programs">
-      <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader
-          tag="Programs"
-          title="Flagship platform path + faster automation + 1:1"
-          subtitle="AI Platform Engineering stays the main career offer. Automation is the shorter agents track. Mentorship is private guidance."
-        />
-        <div className="grid md:grid-cols-3 gap-5">
-          {programs.map((c) => (
-            <article
-              key={c.title}
-              className={`lift bg-white border rounded-lg p-6 flex flex-col ${
-                c.featured ? "border-[#0f172a] border-2 shadow-sm" : "border-slate-200"
-              }`}
-            >
-              <span className="text-[10px] font-bold uppercase tracking-wide text-orange-700 mb-2">
-                {c.badge}
-              </span>
-              <h2 className="font-display font-bold text-xl text-[#0f172a] mb-2">{c.title}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-4 flex-1">{c.description}</p>
-              <ul className="space-y-1.5 mb-5">
-                {c.features.slice(0, 4).map((f) => (
-                  <li key={f} className="text-sm text-slate-700 flex gap-2">
-                    <span className="text-teal-600">·</span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={c.href}
-                className={`notion-btn text-center ${c.featured ? "notion-btn--accent" : "notion-btn--ink"}`}
-              >
-                {c.ctaText}
-              </Link>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="programs" className="startChoice">
+    <h2>Where should you start?</h2>
+    <div id="mentorship">
+      <Link href="/courses/"><b>Learn AI engineering</b><p>Compare live classes and recordings. See the labs before choosing a course.</p><strong>Browse courses →</strong></Link>
+      <Link href="/mentorship/#plan-job-switch"><b>Get career coaching</b><p>Already building projects? Work with me on interviews, your résumé and offers.</p><strong>See job-switch coaching →</strong></Link>
+      <Link href="/mentorship/#plan-six-month"><b>Learn with a personal mentor</b><p>Join the live masterclass and meet with me twice a month for six months. ₹69,999 in India.</p><strong>See the combined plan →</strong></Link>
+    </div>
+  </section>;
 }
 
 function SyllabusPreviewSection() {
-  const modules = MLOPS_MASTERCLASS_SYLLABUS.slice(0, 6);
+  const modules = MLOPS_MASTERCLASS_SYLLABUS.filter(m=>[1,3,6,7,8,10].includes(m.module));
 
   return (
     <section className="notion-section notion-section--paper">
       <div className="max-w-5xl mx-auto px-6">
         <SectionHeader
           tag="Syllabus"
-          title="What you learn, module by module"
-          subtitle={`${MLOPS_MASTERCLASS_DURATION} masterclass for AI Platform Engineering — MLOps through FDE. Open any module on the full syllabus.`}
+          title="Six highlights from the masterclass"
+          subtitle="Select a module to read its lessons, practice tasks and tools."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
           {modules.map((mod) => (
@@ -354,7 +175,7 @@ function SyllabusPreviewSection() {
 }
 
 function FAQSection() {
-  const faqs = HOME_PAGE_FAQS.slice(0, 6);
+  const faqs = HOME_PAGE_FAQS;
 
   return (
     <section className="notion-section notion-section--white">

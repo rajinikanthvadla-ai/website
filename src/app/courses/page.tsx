@@ -120,10 +120,10 @@ export default function CoursesPage() {
               View fees and enroll
             </Link>
             <Link
-              href="/mentorship/#pricing"
+              href="/mentorship/#plan-six-month"
               className="inline-flex px-5 py-3 rounded-lg text-sm font-semibold border-2 border-slate-300 text-slate-700 hover:border-slate-500"
             >
-              Explore mentorship options →
+              Explore six months of personal mentorship →
             </Link>
           </div>
         </div>

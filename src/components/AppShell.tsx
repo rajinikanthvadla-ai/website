@@ -41,6 +41,8 @@ export default function AppShell({
 }) {
   const pathname = usePathname();
   const coursePage = /^\/(courses(?:\/(?:ai-automation|fde))?|syllabus|mlops-aiops-masterclass)\/?$/.test(pathname);
+  const utility = /^\/(devops-labs|ai-labs|whiteboard|admin)(\/|$)/.test(pathname);
+  const useForm = !utility && !/^\/(free-career-call|student-feedback|enroll|privacy-policy|terms|refund-policy)(\/|$)/.test(pathname);
   const isAdmin = pathname.startsWith("/admin");
   const isWhiteboard = pathname.startsWith("/whiteboard");
   const [open, setOpen] = useState(false);
@@ -88,7 +90,7 @@ export default function AppShell({
   }
 
   return (
-    <div className={coursePage ? "site site--premium" : "site"}>
+    <div className={utility ? "site" : "site site--premium" + (coursePage ? "" : " academy-pages")} >
       {announcement ? <AnnouncementBar {...announcement} /> : null}
       <header className={`site-nav${scrolled ? " is-scrolled" : ""}`}>
         <div className="site-nav-inner">
@@ -96,7 +98,7 @@ export default function AppShell({
             <span className="site-nav-mark" aria-hidden>
               RV
             </span>
-            <span className="site-nav-name">Rajinikanth Vadla{coursePage && <small>AI ENGINEERING ACADEMY</small>}</span>
+            <span className="site-nav-name">Rajinikanth Vadla{!utility && <small>AI ENGINEERING ACADEMY</small>}</span>
           </Link>
 
           <nav className="site-nav-links" aria-label="Primary">
@@ -116,10 +118,10 @@ export default function AppShell({
           </nav>
 
           <div className="site-nav-actions">
-            {coursePage ? (
-              <Link href="/free-career-call/" className="rv-nav-call" data-track="Career call: navigation"
+            {!utility ? (
+              <Link href={pathname.startsWith("/free-career-call") ? "#request-call" : "/free-career-call/"} className="rv-nav-call" data-track="Career call: navigation"
                 onClick={e => {
-                  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                  if (!useForm || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                   e.preventDefault();
                   window.dispatchEvent(new Event("career-open"));
                 }}>
@@ -164,7 +166,7 @@ export default function AppShell({
               })}
             </nav>
             <div className="site-nav-menu-actions">
-              {coursePage && <Link href="/free-career-call/" className="notion-btn notion-btn--ghost">Free AI career call</Link>}
+              {!utility && <Link href="/free-career-call/" className="notion-btn notion-btn--ghost">Free AI career call</Link>}
               <Link href="/enroll/" className="site-nav-cta site-nav-cta--block">
                 Enroll, see local price
               </Link>
@@ -185,7 +187,7 @@ export default function AppShell({
       <SiteAnalytics />
       <ClarityAnalytics />
       <ActivityToast stats={activityStats} activity={activity} />
-      <CareerCallPopup key={pathname} coursePage={coursePage} />
+      <CareerCallPopup key={pathname} coursePage={coursePage || pathname.startsWith("/python-course") || pathname.startsWith("/mentorship")} />
     </div>
   );
 }

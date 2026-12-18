@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ZONE_SCRIPT } from "@/lib/zone-script";
 import { Libre_Baskerville, Source_Sans_3, Inter, Manrope } from "next/font/google";
 import "./globals.css";
+import "./academy.css";
 import AppShell from "@/components/AppShell";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE, STRUCTURED_DATA } from "@/lib/constants";

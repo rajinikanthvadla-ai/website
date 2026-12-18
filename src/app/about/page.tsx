@@ -17,11 +17,11 @@ export default function AboutPage() {
       <section className="relative border-b border-stone-200 bg-stone-100 surface-paper py-20 md:py-24">
         <div className="relative text-center max-w-3xl mx-auto px-6">
           <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent-600 mb-3">Background</span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">About me</h1>
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">I’m Rajinikanth Vadla</h1>
           <p className="text-lg text-stone-600">
-            Practical training and mentorship from someone who still cares about the craft of running systems. People
-            from many countries book time for career direction as well as technical depth.
+            I build AI platforms and teach engineers how to run them. In my classes, we work through deployments, failed releases and real incidents together.
           </p>
+          <div className="rvLinks"><a href="/projects/">See my work</a><a href="/free-career-call/">Talk about your career</a></div>
         </div>
       </section>
 
@@ -43,8 +43,7 @@ export default function AboutPage() {
             <div>
               <h2 className="font-display text-2xl font-bold text-stone-900 mb-4">Who I am</h2>
               <p className="text-stone-600 leading-relaxed text-lg mb-4">
-                I&apos;m Rajinikanth Vadla, an AI/ML Operations Engineer, Cloud Architect, and passionate mentor with over
-                {YEARS_EXPERIENCE} years of hands-on experience in enterprise technology.
+                I&apos;m Rajinikanth Vadla, an AI/ML Operations Engineer, Cloud Architect, and passionate mentor with {YEARS_EXPERIENCE} years of hands-on experience in enterprise technology.
               </p>
               <p className="text-stone-600 leading-relaxed text-lg mb-10">
                 My real passion? Teaching. I believe everyone deserves access to quality, real-world training. That&apos;s

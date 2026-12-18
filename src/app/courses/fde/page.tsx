@@ -175,6 +175,7 @@ export default async function FdeCoursePage() {
       />
 
       <Edition course={2} waitlist={<BuyButton className="edWait" track="FDE course: hero enroll" />} />
+      <div id="syllabus" aria-hidden="true" className="scroll-mt-28" />
       <CourseCurriculumLayout
         id="curriculum"
         curriculum={

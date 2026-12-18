@@ -10,16 +10,16 @@ import {
 import { SITE } from "@/lib/constants";
 import CTASection from "@/components/CTASection";
 import ContinueLearning from "@/components/python-course/ContinueLearning";
-import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
+import CourseCurriculum, { type CourseModule } from "@/components/course/CourseOutline";
 import {
   BTN_ON_DARK,
   BTN_PRIMARY,
   COURSE_CARD,
   CourseBody,
-  CourseCurriculumLayout,
-  CourseEnrollCard,
+
   CourseHero,
 } from "@/components/course/CourseTemplate";
+import { CourseCurriculumLayout, CourseEnrollCard } from "@/components/course/CourseEnrollment";
 import { buildWeeks } from "@/lib/python-course/weeks";
 
 const CANONICAL = `${SITE.url}/python-course/`;

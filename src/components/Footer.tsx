@@ -27,7 +27,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 mb-6">
-              Live programs in MLOps, AIOps, GenAI, and AI-Powered Automation, plus 1:1 mentorship for career and role transformation worldwide.
+              Learn to deploy models and run AI agents in production. Join a live course or work with me one-to-one.
             </p>
             <div className="flex gap-2">
               <SocialLink href={LINKS.linkedin} label="LinkedIn"><LinkedInIcon /></SocialLink>
@@ -39,6 +39,8 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
           <div>
             <h3 className="text-white font-bold mb-4 text-xs uppercase tracking-[0.12em]">Training</h3>
             <ul className="space-y-2.5 text-sm">
+              <li><Link href="/courses/">All courses</Link></li>
+              <li><Link href="/free-career-call/">Free AI career call</Link></li>
               <li><Link href="/ai-labs/" className="hover:text-orange-400 transition-colors">LLM Labs</Link></li>
               <li><Link href="/devops-labs/" className="hover:text-orange-400 transition-colors">DevOps Labs <span className="bg-orange-700 text-white text-[8px] font-bold py-0 px-1.5 rounded-sm uppercase ml-1">NEW</span></Link></li>
               <li><Link href="/python-course/" className="hover:text-orange-400 transition-colors">Free Python Course <span className="bg-orange-700 text-white text-[8px] font-bold py-0 px-1.5 rounded-sm uppercase ml-1">FREE</span></Link></li>
@@ -47,7 +49,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
               <li><Link href="/interview-questions/" className="hover:text-orange-400 transition-colors">Interview Questions <span className="bg-orange-700 text-white text-[8px] font-bold py-0 px-1.5 rounded-sm uppercase ml-1">NEW</span></Link></li>
               <li><Link href="/courses/fde/" className="hover:text-orange-400 transition-colors">FDE Course <span className="bg-orange-700 text-white text-[8px] font-bold py-0 px-1.5 rounded-sm uppercase ml-1">NEW</span></Link></li>
               <li><Link href="/courses/ai-automation" className="hover:text-white transition-colors">AI Automation</Link></li>
-              <li><Link href="/mlops-aiops-masterclass" className="hover:text-[#dbeafe] transition-colors">MLOps Masterclass</Link></li>
+              <li><Link href="/mlops-aiops-masterclass" className="hover:text-[#dbeafe] transition-colors">AI Platform Masterclass</Link></li>
               <li><Link href="/mentorship" className="hover:text-white transition-colors">Mentorship</Link></li>
             </ul>
           </div>
@@ -73,7 +75,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
               <li><Link href="/resume-prep/" className="hover:text-orange-400 transition-colors">Resume Prep <span className="bg-orange-700 text-white text-[8px] font-bold py-0 px-1.5 rounded-sm uppercase ml-1">NEW</span></Link></li>
               <li><Link href="/community/" className="hover:text-orange-400 transition-colors">AI Engineers Insider</Link></li>
               <li><Link href="/mentorship/" className="hover:text-white transition-colors">Mentorship</Link></li>
-              <li><Link href="/mlops-aiops-masterclass" className="hover:text-white transition-colors">MLOps Masterclass</Link></li>
+              <li><Link href="/mlops-aiops-masterclass" className="hover:text-white transition-colors">AI Platform Masterclass</Link></li>
               <li><Link href="/courses/ai-automation" className="hover:text-white transition-colors">AI Automation</Link></li>
             </ul>
           </div>

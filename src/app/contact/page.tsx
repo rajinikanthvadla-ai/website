@@ -15,11 +15,11 @@ export default function ContactPage() {
       <section className="relative border-b border-stone-200 bg-stone-100 surface-paper py-20 md:py-24">
         <div className="relative text-center max-w-3xl mx-auto px-6">
           <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent-700 mb-3">Reach out</span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">Contact</h1>
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">Talk to Rajinikanth</h1>
           <p className="text-lg text-stone-600">
-            Pick a channel you already use - I answer in plain language, usually within a day. Mentorship and career
-            questions are welcome from anywhere in the world; say your time zone when you write.
+            Choose a free career call for guidance on your next role. For consulting or team training, tell me about your project.
           </p>
+          <div className="rvLinks"><a href="/free-career-call/">Free AI career call</a><a href="/work-with-me/#request">Discuss a project</a></div>
         </div>
       </section>
 

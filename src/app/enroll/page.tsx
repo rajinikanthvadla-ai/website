@@ -80,13 +80,13 @@ export default function EnrollPage() {
       <section className="bg-gradient-to-b from-blue-50 to-white py-16 md:py-24 border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h1 className="font-display text-3xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
-            Enroll in the MLOps, AIOps, LLMOps &amp; Agentic AI course
+            AI Platform Engineering Masterclass
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-6">
-            Live cohort or self-paced recordings with Rajinikanth Vadla. Same instructor, same 150+ hours. Your local
-            price shows below — pay and start building production AI systems.
+            Choose live classes with mentorship or study at your own pace with recordings. Both cover the full 150+ hours of DevOps, MLOps, LLMOps, AIOps and AgenticOps.
           </p>
           <HeroPayButtons />
+          <div className="mt-6"><Link href="/free-career-call/" className="rv-subtle-link" data-track="Career call: enrollment">Need help choosing? Book a free 15-minute AI career call</Link></div>
         </div>
       </section>
 

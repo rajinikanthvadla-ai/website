@@ -116,10 +116,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <BreadcrumbJsonLd items={[{ name: "Blog", path: "/blog/" }, { name: article.title, path: articlePath }]} />
 
-      <article>
-        <section className="relative border-b border-stone-200 bg-stone-100 surface-paper py-16 md:py-20">
+      <article className="reading">
+        <section className="relative border-b border-stone-200 bg-stone-100  py-16 md:py-20">
           <div className="relative max-w-3xl mx-auto px-6">
-            <Link href="/blog" className="text-accent-600 font-semibold text-sm mb-6 inline-block hover:underline underline-offset-4">&larr; Back to blog</Link>
+            <Link href="/blog" className="text-accent-600 font-semibold text-sm mb-6 inline-block hover:underline underline-offset-4">All articles</Link>
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="border border-stone-300 bg-white text-stone-700 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide">{article.category}</span>
               <span className="text-stone-500 text-sm">{article.date}</span>

@@ -175,8 +175,8 @@ export default function CourseCurriculum({
         </label>
       </div>
       <div className="outlineActions">
-        <select aria-label="Jump to module" value="" onChange={e => visit(Number(e.target.value))}>
-          <option value="" disabled>Jump to module</option>
+        <select aria-label={"Jump to " + unit.toLowerCase()} value="" onChange={e => visit(Number(e.target.value))}>
+          <option value="" disabled>Jump to {unit.toLowerCase()}</option>
           {modules.map(m => <option key={m.n} value={m.n}>{pad(m.n)} · {m.title}</option>)}
         </select>
         {term ? <button onClick={() => search("")}>Clear</button> :

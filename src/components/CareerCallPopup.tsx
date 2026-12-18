@@ -43,14 +43,14 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
   const blocked = !coursePage && HIDE_ON.some((r) => r.test(pathname));
 
   useEffect(() => {
-    if (!coursePage) return;
+    if (blocked) return;
     const open = () => {
       setMode("form");
       track("Career call: manual open");
     };
     window.addEventListener("career-open", open);
     return () => window.removeEventListener("career-open", open);
-  }, [coursePage]);
+  }, [blocked]);
 
   useEffect(() => {
     // Keep the fees and lessons unobstructed. The course header and each module open the form.
@@ -64,7 +64,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
 
     let done = false;
     const show = () => {
-      if (done) return;
+      if (done || document.activeElement?.closest("form")) return;
       done = true;
       session?.setItem(SEEN_KEY, "1");
       setMode("teaser");
