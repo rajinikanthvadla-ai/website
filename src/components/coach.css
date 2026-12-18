@@ -17,7 +17,7 @@
 .mentorPack>div+div{padding:24px 28px 26px}
 .mentor small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--brand)}
 .mentorTotal{font-weight:750;letter-spacing:-.04em;font-size:36px;margin:4px 0 14px}
-.mentorPack li{display:flex;gap:9px;margin-bottom:10px;font-size:15px;color:#354363}
+.mentorPack li{line-height:1.6;display:flex;gap:9px;margin-bottom:10px;font-size:15px;color:#354363}
 .mentorPack li:before{content:"✓";color:var(--brand);font-weight:750}
 .mentorPack a{background:#141e40;margin-top:19px}
 .mentorRoute{background:#f6f7ff;border-block:1px solid #e8e8f6}
@@ -42,7 +42,7 @@
 @media(max-width:860px){.mentorHero,.mentorWork{grid-template-columns:1fr;gap:25px}.mentorPack{max-width:550px}.mentorMonths{grid-template-columns:repeat(3,1fr)}.mentorWork{padding:22px}.mentorHero,.mentorTrack{padding:36px 20px}.mentor h1{font-size:clamp(34px,8.6vw,54px)}.mentorHero>div>p,.mentor p{font-size:16px}.mentorPack>div+div{padding:20px}.mentorTotal{gap:6px 14px;font-size:31px}.mentorActions{margin-top:22px;gap:16px}.mentorActions>*{width:100%;text-align:center}.mentorMonths button{font-size:14px}.mentorWork>div+div{padding:17px}}
 
 .planHero{gap:6%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-block:48px}
-.mentor .planHero h1{font-size:clamp(2.4rem,4.1vw,3.9rem);line-height:1.08;margin:22px 0 26px}
+.mentor .planHero h1{font-size:var(--page-title);line-height:1.14;margin:22px 0 26px}
 .mentor .planHero h1 em{display:inline}
 .pickGoals button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:15px 20px;border-radius:15px;margin:10px 0;background:white;border:1px solid #dcdfed;cursor:pointer;scroll-margin-top:100px;color:#19254a}
 .pickGoals button:hover{border-color:#9f8bed}

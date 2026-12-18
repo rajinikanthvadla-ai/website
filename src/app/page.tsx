@@ -99,7 +99,7 @@ function HeroSection() {
           <p className="rv-hero-description">Deploy a private LLM on Kubernetes. Build an AI agent that investigates incidents. Learn how to run both in production with Rajinikanth Vadla.</p>
           <div className="rv-topics">{STACK.map(([x,n]) => <a href={"/mlops-aiops-masterclass/#module-"+n} key={x}>{x}</a>)}</div>
           <div className="rv-hero-actions">
-            <Link href="/mlops-aiops-masterclass/" className="notion-btn notion-btn--accent">Explore masterclass →</Link>
+            <Link href="/mlops-aiops-masterclass/" className="notion-btn notion-btn--accent">Explore masterclass <span aria-hidden="true">→</span></Link>
             <Call/>
           </div>
           <div className="rvFee"><b>Live <CoursePrice plan="live"/></b><span>Recordings only <CoursePrice plan="recordings"/></span></div>

@@ -24,7 +24,7 @@
 .outlineTitle,.outlineSearch,.outlineActions,.outlineRow,.lessonRow,.outlineHelp {display:flex;align-items:center;gap:14px}
 .outlineTitle,.outlineHelp {justify-content:space-between}
 .outlineTitle {flex-wrap:wrap;gap:16px}
-.outlineTitle h2 {font-size:clamp(2rem,3vw,2.6rem);line-height:1.12;font-weight:750;letter-spacing:-.04em}
+.outlineTitle h2 {font-size:var(--section-title);line-height:1.18;font-weight:710;letter-spacing:-.03em}
 .outlineTitle h2 span,.outlineActions button,.outlineHelp button,.outlineCloud summary,.lessonRow a {color:var(--accent)}
 .outlineTitle p,.outlineResults {font-size:.94rem;color:var(--muted);margin-top:9px}
 .outlineSearch {gap:9px;background:white;border:1px solid #d0d6e7;border-radius:10px;padding:0 13px;color:var(--muted)}
@@ -44,8 +44,8 @@
 #study-pane.courseOutline:empty {display:none}
 .courseOutline article {scroll-margin-top:92px}
 .courseOutline article+article {border-top:1px solid var(--line)}
-#study-pane.courseOutline h3 {margin:0;letter-spacing:normal;font-size:1.0625rem;line-height:1.4;font-weight:690}
-.outlineRow {width:100%;text-align:left;padding:18px 20px;min-height:70px;background:#fff;letter-spacing:-.012em}
+#study-pane.courseOutline h3 {margin:0;letter-spacing:normal;font-size:calc(.75rem + 5px);line-height:1.45;font-weight:650}
+.outlineRow {width:100%;text-align:left;padding:18px 20px;min-height:72px;background:#fff;letter-spacing:-.008em}
 .outlineRow[aria-expanded=true] {background:#f1efff;border-bottom:1px solid #e4e1fa}
 .outlineRow:hover {background:#f6f5ff}
 .outlineNumber {
@@ -55,7 +55,8 @@
 }
 .outlineRow[aria-expanded=true] .outlineNumber {background:#603be3;color:white}
 .outlineName,.lessonRow>span:nth-child(3) {flex:1;min-width:0}
-.outlineMeta {font-size:.84rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+.outlineName {text-wrap:pretty;overflow-wrap:anywhere}
+.outlineMeta {font-size:calc(.5rem + 6px);font-weight:450;letter-spacing:0;color:var(--muted)}
 .outlineRow svg,.lessonRow svg {flex-shrink:0;color:#596689}
 .outlineRow[aria-expanded=true]>svg,details[open]>.lessonRow>svg:last-child {transform:rotate(180deg);color:var(--accent)}
 .outlineContent {padding:0 24px}
@@ -65,15 +66,15 @@
 .outlineOutcome strong {font-weight:700;color:var(--ink);margin-right:6px}
 .lessonList {list-style:none;padding:0;margin:0;border-bottom:1px solid #e9ecf4}
 .lessonList>li {border-top:1px solid #e9ecf4}
-.lessonRow {font-weight:500;line-height:1.5;gap:12px;min-height:51px;padding:12px 0;list-style:none;scroll-margin-block:100px}
+.lessonRow {font-size:calc(.75rem + 4px);font-weight:500;line-height:1.6;letter-spacing:normal;gap:12px;min-height:54px;padding:13px 0;list-style:none;scroll-margin-block:100px}
 .lessonRow::-webkit-details-marker {display:none}
 .lessonRow>svg {width:17px;height:17px}
-.lessonIndex {font-size:.8rem;font-variant-numeric:tabular-nums;color:#616f8a;min-width:19px}
+.lessonIndex {font-size:calc(.5rem + 5px);font-variant-numeric:tabular-nums;color:#616f8a;min-width:19px}
 summary.lessonRow:hover,details[open]>.lessonRow {color:var(--accent)}
 .lessonLab {font-size:.68rem;font-weight:750;line-height:1.55;letter-spacing:.06em;
   text-transform:uppercase;border-radius:5px;background:#dcf8eb;color:#086445;padding:2px 7px}
 .lessonExercise {align-items:baseline}
-.lessonList details ul {margin:0 0 17px 60px;list-style:disc;padding-left:18px;color:#3f506e;font-size:.96rem}
+.lessonList details ul {margin:0 0 17px 60px;list-style:disc;padding-left:18px;color:#3f506e;font-size:calc(.75rem + 3px);line-height:1.7}
 .lessonList details ul li {padding:3px 0 3px 3px}
 .lessonList details ul li::marker {color:#8873d7}
 .outlineTools {padding:18px 0 8px}
@@ -103,9 +104,10 @@ summary.lessonRow:hover,details[open]>.lessonRow {color:var(--accent)}
   .outlineNumber {height:30px;grid-row:1/3;align-self:start}
   .outlineRow>svg {grid-column:3;grid-row:1/3}
   .outlineMeta {grid-column:2}
-  #study-pane.courseOutline h3 {font-size:1rem}
+  #study-pane.courseOutline h3 {font-size:calc(.75rem + 4px)}
   .outlineContent {padding:0 15px}
-  .lessonRow {gap:8px;font-size:1rem}
+  .lessonRow {gap:8px;font-size:calc(.75rem + 4px);align-items:baseline}
+  .lessonRow>svg:last-child {align-self:center}
   .lessonRow>svg:nth-child(2) {display:none}
   .lessonList details ul {margin-left:21px}
   .outlineTools ul li {padding:5px 8px}
