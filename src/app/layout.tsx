@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ZONE_SCRIPT } from "@/lib/zone-script";
-import { Libre_Baskerville, Source_Sans_3, Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Libre_Baskerville, Source_Sans_3, DM_Sans, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./academy.css";
 import AppShell from "@/components/AppShell";
@@ -8,8 +8,14 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE, STRUCTURED_DATA } from "@/lib/constants";
 import { getActivity, getActivityStats, getAnnouncement } from "@/lib/cms";
 
-const academy = Inter({ subsets: ["latin"], variable: "--academy", preload: true, display: "swap" });
-const headline = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--headline", display: "swap" });
+const academy = DM_Sans({ subsets: ["latin"], variable: "--academy", preload: true, display: "swap" });
+const headline = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--headline",
+  display: "swap",
+});
 const code = JetBrains_Mono({ subsets: ["latin"], variable: "--code", preload: false, display: "swap" });
 
 const display = Libre_Baskerville({
