@@ -1,12 +1,13 @@
 import { masterclassSchema } from "@/lib/masterclass-schema";
 import { Call, Cover } from "@/components/course/Edition";
+import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/Icons";
 import { CoursePrice } from "@/components/LocalPrice";
 
 import Image from "next/image";
 import Link from "next/link";
 import {
+  LINKS,
   STATS,
-
   STRUCTURED_DATA,
   HOME_PAGE_FAQS,
   YEARS_EXPERIENCE,
@@ -82,6 +83,12 @@ export default async function HomePage() {
   );
 }
 
+const profiles = [
+  { name: "LinkedIn", href: LINKS.linkedin, Icon: LinkedInIcon, color: "#0a66c2" },
+  { name: "Instagram", href: LINKS.instagram, Icon: InstagramIcon, color: "#cf2778" },
+  { name: "YouTube", href: LINKS.youtube, Icon: YouTubeIcon, color: "#ed1515" },
+];
+
 function HeroSection() {
   return (
     <section className="rv-home-hero">
@@ -99,12 +106,29 @@ function HeroSection() {
           <a className="rv-subtle-link" href="/mlops-aiops-masterclass/#full-syllabus">Browse all 11 modules →</a>
         </div>
         <div className="rv-portrait-stage">
-          <div className="rv-stage-top"><span>YOUR INSTRUCTOR</span><span>RAJINIKANTH VADLA</span></div>
-          <Image src="/assets/rajinikanth-portrait.webp" alt="Rajinikanth Vadla, AI Platform Engineering mentor" width={640} height={640} priority className="rv-hero-portrait" />
-          <div className="rv-tech-stack">
-            {([["AI agents","LangGraph · MCP",7],["LLM serving","GPU · vLLM",6],["AI platform","Kubernetes · MLOps",1]] as const).map(([title,detail,n],i) => <a className="rv-tech-card" key={title} href={"/mlops-aiops-masterclass/#module-"+n}><span><Cover i={i}/></span><div><b>{title}</b><small>{detail}</small></div></a>)}
+          <div className="rv-portrait-art">
+            <div className="rv-stage-top"><span>YOUR INSTRUCTOR</span><span>RAJINIKANTH VADLA</span></div>
+            <Image src="/assets/rajinikanth-portrait.webp" alt="Rajinikanth Vadla, AI Platform Engineering mentor" width={640} height={640} priority className="rv-hero-portrait" />
+            <div className="rv-tech-stack">
+              {([["AI agents","LangGraph · MCP",7],["LLM serving","GPU · vLLM",6],["AI platform","Kubernetes · MLOps",1]] as const).map(([title,detail,n],i) => <a className="rv-tech-card" key={title} href={"/mlops-aiops-masterclass/#module-"+n}><span><Cover i={i}/></span><div><b>{title}</b><small>{detail}</small></div></a>)}
+            </div>
           </div>
-          <div className="rv-person"><div><strong>Rajinikanth Vadla</strong><small>AI Engineer · Architect · Mentor</small></div><Link href="/about/" className="rv-subtle-link">Meet Rajinikanth</Link></div>
+          <div className="rv-person">
+            <div className="rv-person-heading">
+              <div><strong>Rajinikanth Vadla</strong><small>AI Engineer · Architect · Mentor</small></div>
+              <Link href="/about/" className="rv-subtle-link">Meet Rajinikanth</Link>
+            </div>
+            <nav aria-label="Rajinikanth Vadla’s social profiles" className="rv-profiles">
+              {profiles.map(({ name, href, Icon, color }) => (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer me"
+                  aria-label={`Rajinikanth Vadla on ${name} (opens in a new tab)`}
+                  data-track={`Homepage instructor: ${name}`}>
+                  <span aria-hidden="true" style={{ color }}><Icon size={22} /></span>
+                  {name}
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
       </div>
       <div className="rv-proof"><div>{[...STATS.slice(0,3), { value: YEARS_EXPERIENCE + " yrs", label: "Enterprise experience", href: "" }].map(s => <div className="rv-proof-item" key={s.label}><strong>{s.value}</strong><span>{s.href ? <a href={s.href}>{s.label}</a> : s.label}</span></div>)}</div></div>
