@@ -1,18 +1,17 @@
+import Edition from "@/components/course/Edition";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
+import CourseCurriculum, { type CourseModule } from "@/components/course/CourseOutline";
 import {
   BTN_CARD,
   BTN_ON_DARK,
   BTN_PRIMARY,
   COURSE_CARD,
   CourseBody,
-  CourseCurriculumLayout,
-  CourseEnrollCard,
-  CourseHero,
 } from "@/components/course/CourseTemplate";
+import { CourseCurriculumLayout, CourseEnrollCard } from "@/components/course/CourseEnrollment";
 import { fetchApprovedTestimonials } from "@/lib/student-testimonials";
 import { LINKS, SITE, YEARS_EXPERIENCE } from "@/lib/constants";
 import {
@@ -164,7 +163,7 @@ export default async function FdeCoursePage() {
       : null;
 
   return (
-    <div className="pb-24 md:pb-0 bg-slate-50 relative">
+    <div className="pb-24 lg:pb-0 bg-slate-50 relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FDE_WEBPAGE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FDE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -175,68 +174,13 @@ export default async function FdeCoursePage() {
         ]}
       />
 
-      <CourseHero
-        crumbs={[{ label: "All courses", href: "/courses/" }, { label: "Forward Deployed Engineering" }]}
-        badge="Launching soon · Self-paced video course"
-        badgeTone="orange"
-        titleLead="Forward Deployed AI"
-        titleAccent="Engineering"
-        subtitle={FDE_COURSE.tagline}
-        meta={[
-          { icon: "level", text: FDE_COURSE.level },
-          { icon: "time", text: `${FDE_MODULES.length} modules · self-paced` },
-          { icon: "code", text: `${FDE_MODULES.length} hands-on labs` },
-          { icon: "infinity", text: "Lifetime access" },
-        ]}
-        byline={
-          <>
-            Created by{" "}
-            <a href="#instructor" className="font-semibold text-white underline underline-offset-2">
-              {FDE_COURSE.instructorName}
-            </a>{" "}
-            · Last updated {FDE_COURSE.lastUpdatedLabel} · {FDE_COURSE.language}
-            {ratingAvg !== null ? (
-              <>
-                {" "}
-                · <span className="font-semibold text-amber-300">★ {ratingAvg.toFixed(1)}</span> ({ratingCount} ratings)
-              </>
-            ) : null}
-          </>
-        }
-        actions={
-          <>
-            <BuyButton className={BTN_PRIMARY} track="FDE course: hero enroll" />
-            <a href="#curriculum" className={BTN_ON_DARK} data-track="FDE course: hero syllabus">
-              See the syllabus
-            </a>
-          </>
-        }
-        stats={[
-          { v: `${FDE_MODULES.length}`, l: "modules" },
-          { v: `${FDE_MODULES.length}`, l: "hands-on labs" },
-          { v: "1", l: "customer project, start to finish" },
-          { v: "Lifetime", l: "access and updates" },
-        ]}
-        tabs={[
-          { href: "#overview", label: "Overview", icon: "overview" },
-          { href: "#curriculum", label: "Curriculum", icon: "curriculum" },
-          { href: "#instructor", label: "Instructor", icon: "instructor" },
-          { href: "#faq", label: "FAQs", icon: "faq" },
-        ]}
-        layers={[
-          { label: "Hand over", note: "Runbook and handover" },
-          { label: "Ship", note: "Evals and cloud deploy" },
-          { label: "Build", note: "Agents, RAG and MCP" },
-          { label: "Discover", note: "Customer brief" },
-        ]}
-      />
-
+      <Edition course={2} waitlist={<BuyButton className="edWait" track="FDE course: hero enroll" />} />
       <CourseCurriculumLayout
         id="curriculum"
         curriculum={
           <CourseCurriculum
             modules={FDE_CURRICULUM}
-            subline={`${FDE_MODULES.length} modules on one customer case. Every module has a hands-on lab and ends with something you ship.`}
+            subline={`${FDE_MODULES.length} modules · ${FDE_MODULES.length} hands-on labs · 1 customer project`}
             learnLabel="Lessons"
             labsLabel="Hands-on lab"
           />
@@ -496,15 +440,15 @@ export default async function FdeCoursePage() {
             </section>
       </CourseBody>
 
-      <div data-sticky-cta="md" className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white p-3 safe-pb flex items-center gap-3">
+      <div data-sticky-cta="lg" className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white p-3 safe-pb flex items-center gap-3">
         <div className="min-w-0">
           <p className="font-bold text-slate-900 text-sm leading-none">
             <Price />
           </p>
-          <p className="text-[12px] text-slate-500 mt-1 truncate">Launching soon · No payment now</p>
+          <p className="text-[12px] text-slate-600 mt-1">No payment now</p>
         </div>
         <BuyButton
-          className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-[#c2410c] text-white hover:bg-[#9a3412]"
+          className="ml-auto shrink-0 px-5 py-3 rounded-lg text-sm font-bold bg-[#603be3] text-white hover:bg-[#4723af]"
           track="FDE course: mobile sticky enroll"
         />
       </div>

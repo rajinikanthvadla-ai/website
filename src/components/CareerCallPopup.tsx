@@ -37,13 +37,24 @@ function storage(kind: "local" | "session") {
  * Slides in after 10 seconds or a third of the page, never covers the page on landing
  * (Google penalises intrusive pop-ups on mobile), and stays quiet once dismissed or sent.
  */
-export default function CareerCallPopup() {
+export default function CareerCallPopup({ coursePage = false }: { coursePage?: boolean }) {
   const pathname = usePathname() || "/";
   const [mode, setMode] = useState<"hidden" | "teaser" | "form">("hidden");
-  const blocked = HIDE_ON.some((r) => r.test(pathname));
+  const blocked = !coursePage && HIDE_ON.some((r) => r.test(pathname));
 
   useEffect(() => {
-    if (blocked || mode !== "hidden") return;
+    if (!coursePage) return;
+    const open = () => {
+      setMode("form");
+      track("Career call: manual open");
+    };
+    window.addEventListener("career-open", open);
+    return () => window.removeEventListener("career-open", open);
+  }, [coursePage]);
+
+  useEffect(() => {
+    // Keep the fees and lessons unobstructed. The course header and each module open the form.
+    if (coursePage || blocked || mode !== "hidden") return;
     const local = storage("local");
     const session = storage("session");
     if (local?.getItem(CAREER_CALL_DONE_KEY)) return;
@@ -70,7 +81,7 @@ export default function CareerCallPopup() {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [blocked, mode]);
+  }, [blocked, mode, coursePage]);
 
   useEffect(() => {
     if (mode === "hidden") return;

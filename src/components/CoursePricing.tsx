@@ -112,6 +112,7 @@ export default function CoursePricing({ defaultZone, embedded = false }: Props =
       </div>
 
       <div
+        id={embedded ? "recording-plan" : undefined} style={{scrollMarginTop:100}}
         className={`bg-white ${
           embedded ? "rounded-lg border border-slate-200 p-4 sm:p-5" : "lg:col-span-2 rounded-xl border border-slate-200 p-8"
         }`}

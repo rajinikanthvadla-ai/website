@@ -40,6 +40,7 @@ export default function AppShell({
   activity?: ActivityItem[];
 }) {
   const pathname = usePathname();
+  const coursePage = /^\/(courses(?:\/(?:ai-automation|fde))?|syllabus|mlops-aiops-masterclass)\/?$/.test(pathname);
   const isAdmin = pathname.startsWith("/admin");
   const isWhiteboard = pathname.startsWith("/whiteboard");
   const [open, setOpen] = useState(false);
@@ -87,7 +88,7 @@ export default function AppShell({
   }
 
   return (
-    <div className="site">
+    <div className={coursePage ? "site site--premium" : "site"}>
       {announcement ? <AnnouncementBar {...announcement} /> : null}
       <header className={`site-nav${scrolled ? " is-scrolled" : ""}`}>
         <div className="site-nav-inner">
@@ -95,7 +96,7 @@ export default function AppShell({
             <span className="site-nav-mark" aria-hidden>
               RV
             </span>
-            <span className="site-nav-name">Rajinikanth Vadla</span>
+            <span className="site-nav-name">Rajinikanth Vadla{coursePage && <small>AI ENGINEERING ACADEMY</small>}</span>
           </Link>
 
           <nav className="site-nav-links" aria-label="Primary">
@@ -115,9 +116,20 @@ export default function AppShell({
           </nav>
 
           <div className="site-nav-actions">
-            <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="site-nav-wa">
-              WhatsApp
-            </a>
+            {coursePage ? (
+              <Link href="/free-career-call/" className="rv-nav-call" data-track="Career call: navigation"
+                onClick={e => {
+                  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  window.dispatchEvent(new Event("career-open"));
+                }}>
+                Free AI career call
+              </Link>
+            ) : (
+              <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="site-nav-wa">
+                WhatsApp
+              </a>
+            )}
             <Link href="/enroll/" className="site-nav-cta">
               Enroll
             </Link>
@@ -152,6 +164,7 @@ export default function AppShell({
               })}
             </nav>
             <div className="site-nav-menu-actions">
+              {coursePage && <Link href="/free-career-call/" className="notion-btn notion-btn--ghost">Free AI career call</Link>}
               <Link href="/enroll/" className="site-nav-cta site-nav-cta--block">
                 Enroll, see local price
               </Link>
@@ -172,7 +185,7 @@ export default function AppShell({
       <SiteAnalytics />
       <ClarityAnalytics />
       <ActivityToast stats={activityStats} activity={activity} />
-      <CareerCallPopup />
+      <CareerCallPopup key={pathname} coursePage={coursePage} />
     </div>
   );
 }

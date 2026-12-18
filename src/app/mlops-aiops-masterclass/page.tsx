@@ -1,3 +1,4 @@
+import { masterclassSchema } from "@/lib/masterclass-schema";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -123,9 +124,9 @@ const FAQS = [
   },
 ] as const;
 
-const SEO_TITLE = "AI Platform Engineering Course: MLOps, LLMOps, AIOps, Agents";
+const SEO_TITLE = "AI Platform Engineering Course | MLOps, LLMOps & AgenticOps";
 const SEO_DESCRIPTION =
-  "Live online AI Platform Engineering course for DevOps, SRE and ML engineers in India, the US and worldwide. MLOps, RAG, GPU serving, agents. Starts Jan 2027.";
+  "Explore 11 modules in DevOps, MLOps, LLMOps, AIOps and AgenticOps. Build four capstones in 20 weeks. Live training ₹50,000 in India, recordings only ₹35,000.";
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -149,8 +150,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     title: "AI Platform Engineering Masterclass (Live) | Rajinikanth Vadla",
-    description:
-      "4-5 month live course: MLOps, LLMOps, RAG, private LLM serving on Kubernetes, AI agents with MCP, AIOps. 150+ hours, 4 capstone projects, mentorship. India and worldwide.",
+    description: SEO_DESCRIPTION,
     url: PAGE_URL,
     type: "website",
     siteName: SITE.name,
@@ -234,7 +234,7 @@ export default async function MasterclassPage() {
   return (
     <div className="pb-24 lg:pb-0 bg-white relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(masterclassSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <BreadcrumbJsonLd
         items={[
@@ -244,6 +244,7 @@ export default async function MasterclassPage() {
       />
 
       <MasterclassCourseShell />
+      <div className="rv-call-band pb-5"><div className="rv-call-inner"><div><p className="rv-kicker">FREE · 15 MINUTES · 1:1</p><h2>Is this the right program for you?</h2><p>Talk to Rajinikanth about your skills, goals and career path before enrolling.</p></div><Link href="/free-career-call/" className="notion-btn notion-btn--accent" data-track="Career call: masterclass">Book my free call</Link></div></div>
 
       <div className="bg-slate-50 pb-16">
       <div className="mx-auto max-w-5xl px-4 pt-2 sm:px-6 md:pt-4">
@@ -551,15 +552,15 @@ export default async function MasterclassPage() {
       <div data-sticky-cta="lg" className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
         <div className="min-w-0">
           <p className="font-bold text-slate-900 text-sm leading-none">
-            <CoursePrice plan="live" />
+            Live <CoursePrice plan="live" />
           </p>
-          <p className="text-[12px] text-slate-500 mt-1 truncate">Paid · {LIVE_COHORT.startLabel} cohort</p>
+          <p className="text-[13px] text-slate-600 mt-1">Recordings only <CoursePrice plan="recordings" /></p>
         </div>
         <EnrollButton
-          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-[#c2410c] px-3 text-sm font-bold text-white hover:bg-[#9a3412]"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-lg bg-[#603be3] px-3 text-sm font-bold text-white hover:bg-[#4723af]"
           track="Masterclass: mobile sticky enroll"
         >
-          Fees &amp; enroll
+          View fees
         </EnrollButton>
       </div>
     </div>

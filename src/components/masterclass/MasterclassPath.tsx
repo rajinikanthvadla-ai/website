@@ -1,6 +1,6 @@
-import CourseCurriculum, { type CourseModule } from "@/components/course/CourseCurriculum";
+import CourseCurriculum, { type CourseModule } from "@/components/course/CourseOutline";
 import { CLOUDS } from "@/components/course/clouds";
-import { CLOUD_AI_SERVICE_MAP, MLOPS_MASTERCLASS_SYLLABUS, MLOPS_PHASES } from "@/lib/masterclass-syllabus";
+import { CLOUD_AI_SERVICE_MAP, MLOPS_MASTERCLASS_SYLLABUS, MLOPS_PHASES } from "@/lib/masterclass-outline";
 
 const MODULES: CourseModule[] = MLOPS_MASTERCLASS_SYLLABUS.map((m) => {
   const labs = m.sections.filter((s) => s.lab);
@@ -16,7 +16,7 @@ const MODULES: CourseModule[] = MLOPS_MASTERCLASS_SYLLABUS.map((m) => {
     tools: m.tools,
     cloud: m.cloud,
     build: { label: "Real-world build", text: m.build },
-    topics: m.sections.map((s) => ({ title: s.title, items: s.items })),
+    topics: m.sections.map((s) => ({ title: s.title, items: s.items, lab: !!s.lab })),
   };
 });
 
@@ -66,8 +66,7 @@ export default function MasterclassPath() {
     <CourseCurriculum
       modules={MODULES}
       phases={MLOPS_PHASES}
-      subline={`${MODULES.length} modules · ${MLOPS_PHASES.length} phases · checked against 21 real 2026 job posts`}
-      journeyIntro="A hands-on path from DevOps basics to agents in production."
+      subline={`${MODULES.length} modules · 150+ hours · ${MODULES.reduce((sum,m) => sum + (m.labs?.length ?? 0), 0)} hands-on labs · 4 capstones`}
       extra={<CloudTable />}
     />
   );

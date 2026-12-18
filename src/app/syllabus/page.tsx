@@ -1,17 +1,28 @@
+import { Cover } from "@/components/course/Edition";
+import MasterclassPath from "@/components/masterclass/MasterclassPath";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CoursePrice } from "@/components/LocalPrice";
 import Link from "next/link";
-import { LINKS, SITE, MLOPS_MASTERCLASS_DURATION, AI_AUTOMATION_DURATION, AI_AUTOMATION_PRICE } from "@/lib/constants";
-import { MLOPS_MASTERCLASS_SYLLABUS } from "@/lib/masterclass-syllabus";
+import {
+  LINKS,
+  SITE,
+  MLOPS_MASTERCLASS_DURATION,
+  AI_AUTOMATION_DURATION,
+  AI_AUTOMATION_PRICE,
+} from "@/lib/constants";
+import {
+  MLOPS_PHASES,
+  MLOPS_MASTERCLASS_SYLLABUS,
+} from "@/lib/masterclass-outline";
 import { AI_AUTOMATION_SYLLABUS_RICH } from "@/lib/ai-automation-content";
 import { FDE_COURSE, FDE_MODULES } from "@/lib/fde-course-content";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "Course Syllabus | MLOps, AIOps, LLMOps, AI Agents & FDE",
+  title: {absolute: "AI Engineering Syllabus | MLOps, LLMOps, AIOps & AgenticOps"},
   description:
-    "Pick a course and open its full syllabus: AI Platform Engineering masterclass (MLOps, AIOps, LLMOps, AI Agents), AI Automation, and Forward Deployed AI Engineering.",
+    "Pick a course and open its full syllabus: AI Platform Engineering masterclass (MLOps, AIOps, LLMOps, AgenticOps), AI Automation, and Forward Deployed AI Engineering.",
   keywords: [
     "MLOps syllabus",
     "AIOps syllabus",
@@ -24,7 +35,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE.url}/syllabus/` },
   openGraph: {
-    title: "MLOps, AIOps, LLMOps, AI Agents & FDE Course Syllabus",
+    title: "MLOps, AIOps, LLMOps, AgenticOps & FDE Course Syllabus",
     description:
       "Full module syllabus for the job-ready AI engineering masterclass and AI Automation course. Clear curriculum for students before they enroll.",
     url: `${SITE.url}/syllabus/`,
@@ -40,7 +51,7 @@ const courseListSchema = {
     {
       "@type": "ListItem",
       position: 1,
-      name: "MLOps, AIOps, LLMOps, AI Agents & FDE Masterclass Syllabus",
+      name: "MLOps, AIOps, LLMOps, AgenticOps & FDE Masterclass Syllabus",
       url: `${SITE.url}/mlops-aiops-masterclass/#full-syllabus`,
     },
     {
@@ -66,8 +77,13 @@ export default function SyllabusPage() {
       id: "masterclass",
       badge: "Flagship · live",
       title: "AI Platform Engineering Masterclass",
-      detail: `${MLOPS_MASTERCLASS_DURATION} · ${MLOPS_MASTERCLASS_SYLLABUS.length} modules · MLOps, AIOps, LLMOps, AI Agents`,
-      price: <><CoursePrice plan="live" /> live · <CoursePrice plan="recordings" /> recordings</>,
+      detail: `${MLOPS_MASTERCLASS_DURATION} · ${MLOPS_MASTERCLASS_SYLLABUS.length} modules · MLOps, AIOps, LLMOps, AgenticOps`,
+      price: (
+        <>
+          <CoursePrice plan="live" /> live · <CoursePrice plan="recordings" />{" "}
+          recordings only
+        </>
+      ),
       href: "/mlops-aiops-masterclass/#full-syllabus",
     },
     {
@@ -83,39 +99,62 @@ export default function SyllabusPage() {
       badge: "Recorded",
       title: "Forward Deployed AI Engineering",
       detail: `Self-paced · ${FDE_MODULES.length} modules · launching soon`,
-      price: <>{FDE_COURSE.priceDisplay} / {FDE_COURSE.priceUsdDisplay} one-time</>,
+      price: (
+        <>
+          {FDE_COURSE.priceDisplay} / {FDE_COURSE.priceUsdDisplay} one-time
+        </>
+      ),
       href: "/courses/fde/#curriculum",
     },
   ];
 
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "Syllabus", path: "/syllabus/" }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema) }} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Courses", path: "/courses/" },
+          { name: "Syllabus", path: "/syllabus/" },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema) }}
+      />
 
-      <section className="border-b border-slate-200 bg-white py-10 md:py-14">
+      <section className="catalogHead">
         <div className="max-w-5xl mx-auto px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-2">Course syllabus</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700 mb-2">
+            Course syllabus
+          </p>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-[#0f172a] mb-3 leading-tight">
-            Pick a course to see its full syllabus
+            AI engineering syllabi
           </h1>
           <p className="text-slate-600 leading-relaxed max-w-2xl mb-8">
-            Each course keeps its module-by-module syllabus on its own page. Choose one below, or ask on WhatsApp which course fits your background.
+            Choose a course to jump straight to the lessons, labs and projects.
           </p>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {courses.map((course) => (
+            {courses.map((course,i) => (
               <Link
                 key={course.id}
                 id={course.id}
                 href={course.href}
                 className="flex flex-col rounded-lg border border-slate-200 bg-slate-50 p-5 hover:border-blue-700 scroll-mt-24"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wide text-orange-700">{course.badge}</span>
-                <h2 className="font-display text-lg font-bold text-[#0f172a] mt-2 mb-2">{course.title}</h2>
+                <Cover i={i}/>
+                <span className="text-[10px] font-bold uppercase tracking-wide text-orange-700">
+                  {course.badge}
+                </span>
+                <h2 className="font-display text-lg font-bold text-[#0f172a] mt-2 mb-2">
+                  {course.title}
+                </h2>
                 <p className="text-sm text-slate-600 mb-3">{course.detail}</p>
-                <p className="text-sm font-semibold text-[#0f172a] mb-4">{course.price}</p>
-                <span className="mt-auto text-sm font-bold text-blue-700">Open full syllabus &rarr;</span>
+                <p className="text-sm font-semibold text-[#0f172a] mb-4">
+                  {course.price}
+                </p>
+                <span className="mt-auto text-sm font-bold text-blue-700">
+                  Explore curriculum ↓
+                </span>
               </Link>
             ))}
           </div>
@@ -132,11 +171,15 @@ export default function SyllabusPage() {
           </div>
         </div>
       </section>
-
-      <CTASection
-        title="Still deciding which course fits you?"
-        subtitle="Message on WhatsApp with your background. I will recommend masterclass, automation, FDE, or mentorship."
-      />
+      <div className="atlasWrap">
+        <section id="full-syllabus">
+          <MasterclassPath />
+        </section>
+      </div>
+      <div className="endnote">
+        <h2>Which path fits your experience?</h2>
+        <Link href="/free-career-call/">Talk to Rajinikanth for free</Link>
+      </div>
     </>
   );
 }
