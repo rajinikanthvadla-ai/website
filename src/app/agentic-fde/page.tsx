@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CourseRedirect from "@/components/CourseRedirect";
+import SeoAlias from "@/components/SeoAlias";
 
 // The customized Agentic AI & FDE batch was stopped. Keep the URL so links already
 // shared on WhatsApp land on the live FDE cohort instead of a 404.
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AgenticFdeClosedPage() {
   return (
-    <CourseRedirect
+    <SeoAlias
       title="This batch is closed"
       message="The customized Agentic AI and FDE batch is no longer running. Forward Deployed AI Engineering is now a recorded, self-paced course launching soon (free waitlist open)."
       href="/courses/fde/"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CourseRedirect from "@/components/CourseRedirect";
+import SeoAlias from "@/components/SeoAlias";
 
 export const metadata: Metadata = {
   title: "Enterprise MLOps Training",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function EnterpriseMLOpsCoursePage() {
   return (
-    <CourseRedirect
+    <SeoAlias
       title="MLOps masterclass"
       message="This program is now the unified MLOps, AIOps, LLMOps and AI Agents masterclass."
       href="/mlops-aiops-masterclass/"

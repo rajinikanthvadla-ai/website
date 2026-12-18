@@ -11,9 +11,9 @@ import SiteBanners from "@/components/SiteBanners";
 import { CoursePrice } from "@/components/LocalPrice";
 
 export const metadata: Metadata = {
-  title: "AI and MLOps Courses: Live and Recorded",
+  title: "Online AI Courses for Engineers",
   description:
-    "Compare live and recorded AI engineering courses. Explore MLOps, LLMOps, AIOps and AgenticOps, AI automation, FDE, fees and hands-on labs.",
+    "Compare online AI courses for DevOps, SRE and software engineers. Explore MLOps, LLMOps, AI agents and FDE through projects, syllabi, live classes and fees.",
   keywords: [
     "MLOps course",
     "FDE course",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://rajinikanthvadla.com/courses/" },
   openGraph: {
-    title: "Live Classes and Recording Courses | Rajinikanth Vadla",
+    title: "Online AI Courses for Engineers | Rajinikanth Vadla",
     description:
       "Compare live and recorded AI engineering courses, browse hands-on labs and check fees before you enroll.",
     url: "https://rajinikanthvadla.com/courses/",
@@ -62,6 +62,24 @@ export default function CoursesPage() {
 
       <Edition />
       <SiteBanners placement="courses" />
+      <section className="max-w-4xl mx-auto px-6 py-10 border-b border-slate-200">
+        <h2 className="font-display text-3xl font-bold text-slate-900 mb-5">Which AI course fits my role?</h2>
+        <dl className="divide-y divide-slate-200 text-slate-700 leading-relaxed">
+          <div className="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-5 py-4">
+            <dt className="font-semibold text-slate-900">DevOps or SRE</dt>
+            <dd>Already running Kubernetes? Learn to deploy models, serve LLMs and monitor production systems in the <Link className="text-violet-800 underline underline-offset-4" href="/mlops-aiops-masterclass/">AI Platform Engineering Masterclass</Link>.</dd>
+          </div>
+          <div className="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-5 py-4">
+            <dt className="font-semibold text-slate-900">Software developer</dt>
+            <dd>Build an agent that searches runbooks and calls tools through MCP. The live <Link className="text-violet-800 underline underline-offset-4" href="/courses/ai-automation/">AI automation course</Link> covers retrieval and tool integration over two months.</dd>
+          </div>
+          <div className="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-5 py-4">
+            <dt className="font-semibold text-slate-900">Customer-facing engineer</dt>
+            <dd>Take an incident triage assistant from customer discovery to handover in 10 labs. Explore the <Link className="text-violet-800 underline underline-offset-4" href="/courses/fde/">Forward Deployed AI Engineering syllabus</Link> and join the free waitlist.</dd>
+          </div>
+        </dl>
+        <p className="mt-3">New to production ML? <Link className="text-violet-800 underline underline-offset-4" href="/student-guide/">Read the beginner’s guide to MLOps</Link></p>
+      </section>
       <section id="compare" className="py-14 md:py-20 bg-white border-b border-slate-200 scroll-mt-24">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-2">

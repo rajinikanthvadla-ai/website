@@ -276,7 +276,7 @@ export default function Edition({
                 AI engineering <em>courses</em>
               </h1>
               <p>
-                Choose what you want to build. Each course includes a complete syllabus.
+                Compare online courses by project, syllabus, format and fee.
               </p>
             </div>
             <Call />

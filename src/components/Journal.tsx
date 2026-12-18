@@ -29,7 +29,8 @@ export default function Journal({
         </div>
         <p>
           Field notes on deploying models, running agents and building a career
-          in AI infrastructure.
+          in AI infrastructure.{" "}
+          <Link className="underline underline-offset-4" href="/news/">See workshops and batch updates</Link>
         </p>
       </header>
       <div className="libraryTools">

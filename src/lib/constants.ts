@@ -951,18 +951,14 @@ export const STRUCTURED_DATA = {
   aiAutomationCourse: {
     "@context": "https://schema.org",
     "@type": "Course",
+    "@id": "https://rajinikanthvadla.com/courses/ai-automation/#course",
+    url: "https://rajinikanthvadla.com/courses/ai-automation/",
+    inLanguage: "en",
     name: "AI-Powered Automation: Build Company AI Agents",
     description:
       "2-month live course building company AI agents — incident, RAG, MCP, HR, onboarding. ₹20,000 with lifetime recordings and 1-on-1 mentorship. By Rajinikanth Vadla.",
-    provider: {
-      "@type": "Organization",
-      name: "Rajinikanth Vadla Training",
-      sameAs: "https://rajinikanthvadla.com/",
-    },
-    instructor: {
-      "@type": "Person",
-      name: "Rajinikanth Vadla",
-    },
+    provider: { "@id": "https://rajinikanthvadla.com/#organization" },
+    instructor: { "@id": "https://rajinikanthvadla.com/#person" },
     teaches: [
       "AI Agents", "RAG Agent", "MCP", "Incident Automation", "HR Automation",
       "Cursor IDE", "OpenAI Codex", "Vibe Coding", "AWS Bedrock",
@@ -971,7 +967,7 @@ export const STRUCTURED_DATA = {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      instructor: { "@type": "Person", name: "Rajinikanth Vadla" },
+      instructor: { "@id": "https://rajinikanthvadla.com/#person" },
       duration: "P2M",
     },
     offers: {
@@ -985,18 +981,12 @@ export const STRUCTURED_DATA = {
   courseList: {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Rajinikanth Vadla Live Classes and Recording Courses",
+    name: "AI engineering courses by Rajinikanth Vadla",
+    url: "https://rajinikanthvadla.com/courses/",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "AI Platform Engineering Masterclass (Live)", url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
-      { "@type": "ListItem", position: 2, name: "AI-Powered Automation Course (Live)", url: "https://rajinikanthvadla.com/courses/ai-automation/" },
-      { "@type": "ListItem", position: 3, name: "1:1 Career Mentorship (Live)", url: "https://rajinikanthvadla.com/mentorship/" },
-      { "@type": "ListItem", position: 4, name: "Forward Deployed AI Engineering Course (Recorded)", url: "https://rajinikanthvadla.com/courses/fde/" },
-      { "@type": "ListItem", position: 5, name: "Masterclass Recordings (Self-Learning)", url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
-      { "@type": "ListItem", position: 6, name: "Free Python Course", url: "https://rajinikanthvadla.com/python-course/" },
-      { "@type": "ListItem", position: 7, name: "GenAI Course", url: "https://rajinikanthvadla.com/genai-course/" },
-      { "@type": "ListItem", position: 8, name: "AI Agents Course", url: "https://rajinikanthvadla.com/ai-agents-course/" },
-      { "@type": "ListItem", position: 9, name: "AIOps Training", url: "https://rajinikanthvadla.com/aiops-training/" },
-      { "@type": "ListItem", position: 10, name: "AI Career Roadmaps", url: "https://rajinikanthvadla.com/roadmap/" },
+      { "@type": "ListItem", position: 1, name: "AI Platform Engineering Masterclass", url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/" },
+      { "@type": "ListItem", position: 2, name: "AI-Powered Automation", url: "https://rajinikanthvadla.com/courses/ai-automation/" },
+      { "@type": "ListItem", position: 3, name: "Forward Deployed AI Engineering", url: "https://rajinikanthvadla.com/courses/fde/" },
     ],
   },
   /** Mirrors the FAQ visible on the homepage (HOME_PAGE_FAQS.slice(0, 6)). FAQ markup must match on-page text. */

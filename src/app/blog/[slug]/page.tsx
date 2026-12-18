@@ -64,13 +64,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     );
   }
   const article = articles.find((a) => a.slug === slug);
-  const relatedArticles = articles.filter((a) => a.slug !== slug).slice(0, 3);
-  const isFdeArticle =
-    !!article &&
-    (article.slug.includes("forward-deployed") ||
-      article.slug.includes("fde") ||
-      article.tags.some((t) => /fde|forward deployed/i.test(t)));
-
   if (!article) {
     return (
       <section className="py-28 text-center px-6">
@@ -79,6 +72,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </section>
     );
   }
+
+  const tags = new Set(article.tags.map((tag) => tag.toLowerCase()));
+  const relatedArticles = articles
+    .filter((other) => other.slug !== slug)
+    .map((other) => ({
+      other,
+      score: Number(other.category === article.category) +
+        2 * other.tags.filter((tag) => tags.has(tag.toLowerCase())).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ other }) => other);
+  const topic = [article.title, ...article.tags].join(" ");
+  const isFdeArticle = /\bfde\b|forward[ -]deployed/i.test(topic);
+  const isAutomationArticle = /\b(mcp|rag|n8n|langgraph|ai automation|ai agents?)\b/i.test(topic)
+    && !/kubernetes|mlops|agentops|llmops/i.test(article.title);
 
   const articlePath = `/blog/${article.slug}/`;
   const articleUrl = `${SITE_ORIGIN}${articlePath}`;
@@ -159,37 +168,39 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   Ready for the FDE course?
                 </h3>
                 <p className="text-stone-600 mb-6 text-sm md:text-base">
-                  Recorded and self-paced. Start any day. ₹12,999 in India or $299 outside India, with lifetime access.
+                  Follow one customer case across 10 hands-on labs. The self-paced course is coming soon. Join the free waitlist with no payment.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
                   <Link
                     href="/courses/fde/"
                     className="bg-orange-500 text-white px-7 py-3 text-sm font-semibold hover:bg-orange-600 transition-colors"
                   >
-                    View FDE course
+                    Explore the FDE syllabus
                   </Link>
                   <a
-                    href={LINKS.whatsappFde}
+                    href={LINKS.whatsappFdeWaitlist}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-emerald-700 text-white px-7 py-3 text-sm font-semibold hover:bg-emerald-800 transition-colors"
                   >
-                    WhatsApp to enroll
+                    Join the WhatsApp waitlist
                   </a>
                 </div>
               </>
             ) : (
               <>
-                <h3 className="font-display text-xl md:text-2xl font-bold text-stone-900 mb-3">Want this as guided work?</h3>
+                <h3 className="font-display text-xl md:text-2xl font-bold text-stone-900 mb-3">{isAutomationArticle ? "Build an AI agent for your team" : "Deploy AI systems in production"}</h3>
                 <p className="text-stone-600 mb-6 text-sm md:text-base">
-                  The masterclass is where these threads get tied into a coherent story for interviews and delivery.
+                  {isAutomationArticle
+                    ? "Connect an agent to your documents and tools with RAG and MCP in a two-month live course."
+                    : "Practice model deployment, LLM serving and monitoring on Kubernetes through four masterclass projects."}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
                   <Link
-                    href="/mlops-aiops-masterclass/"
+                    href={isAutomationArticle ? "/courses/ai-automation/" : "/mlops-aiops-masterclass/"}
                     className="bg-stone-900 text-white px-7 py-3 text-sm font-semibold hover:bg-stone-800 transition-colors"
                   >
-                    View masterclass
+                    {isAutomationArticle ? "Explore the AI automation course" : "Explore the AI Platform Engineering Masterclass"}
                   </Link>
                   <a
                     href={LINKS.whatsapp}
@@ -207,7 +218,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <section className="py-14 md:py-16 bg-white border-b border-stone-200">
           <div className="max-w-5xl mx-auto px-6">
-            <h3 className="font-display text-2xl font-bold text-stone-900 mb-6">Related reads for MLOps, LLMOps, and AI Agents</h3>
+            <h3 className="font-display text-2xl font-bold text-stone-900 mb-6">Related articles</h3>
             <div className="grid gap-4 md:grid-cols-3">
               {relatedArticles.map((item) => (
                 <Link

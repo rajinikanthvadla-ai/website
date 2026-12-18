@@ -1,3 +1,5 @@
+import SeoAlias from "@/components/SeoAlias";
+import { aliasPageMetadata } from "@/lib/seo-alias";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,12 +9,17 @@ import { RESUME_SERVICE_TIERS } from "@/lib/resume-service";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// These two shorter links appeared in older editions of the public course guide.
+const legacySlugs = ["mlops-engineer", "ai-engineer"];
+const resumePath = (slug: string) => `/resume-prep/${slug}-resume/`;
+
 export function generateStaticParams() {
-  return RESUME_ROLES.map((r) => ({ slug: r.slug }));
+  return [...RESUME_ROLES.map((r) => r.slug), ...legacySlugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  if (legacySlugs.includes(slug)) return aliasPageMetadata(resumePath(slug));
   const role = RESUME_ROLES.find((r) => r.slug === slug);
   if (!role) return {};
   return {
@@ -33,6 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ResumeRolePage({ params }: Props) {
   const { slug } = await params;
   const role = RESUME_ROLES.find((r) => r.slug === slug);
+  if (legacySlugs.includes(slug)) {
+    return <SeoAlias href={resumePath(slug)} title="Resume guide" message="This guide has moved." cta="Read the guide" />;
+  }
   if (!role) notFound();
 
   const others = RESUME_ROLES.filter((r) => r.slug !== role.slug).slice(0, 6);

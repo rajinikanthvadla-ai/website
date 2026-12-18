@@ -2,7 +2,8 @@ import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import CoursePricing from "@/components/CoursePricing";
 import type { SeoLanding } from "@/lib/seo-landings";
-import { LINKS, STRUCTURED_DATA } from "@/lib/constants";
+import { masterclassSchema } from "@/lib/masterclass-schema";
+import { LINKS } from "@/lib/constants";
 import CourseVideoSection from "@/components/CourseVideoSection";
 
 type Props = {
@@ -15,7 +16,7 @@ export default function SeoCourseLanding({ landing }: Props) {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: landing.title, path: `/${landing.slug}/` }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA.course) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(masterclassSchema) }} />
       <section className="border-b border-slate-200 bg-slate-50 py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6">
           <p className="text-xs font-bold uppercase tracking-widest text-blue-700 mb-3">Rajinikanth Vadla Training</p>

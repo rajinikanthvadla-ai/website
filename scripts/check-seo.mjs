@@ -1,0 +1,65 @@
+// Inspect the HTML that a crawler receives from GitHub Pages, without JavaScript.
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const origin = "https://rajinikanthvadla.com";
+const read = (path) => readFileSync(`out/${path}`, "utf8");
+const page = (url) => {
+  const target = new URL(url);
+  assert.equal(target.origin, origin, url);
+  assert(target.pathname.endsWith("/") && target.origin + target.pathname === url, url);
+  return read(target.pathname.slice(1) + "index.html").split("<script>self.__next_f")[0];
+};
+
+const urls = Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
+const indexed = new Set(urls);
+assert.equal(indexed.size, urls.length, "Duplicate URL in sitemap");
+const courses = ["/mlops-aiops-masterclass/", "/courses/ai-automation/", "/courses/fde/"];
+for (const path of ["/", "/courses/", "/syllabus/", "/mentorship/", ...courses]) {
+  assert(indexed.has(origin + path), `Missing sitemap entry for ${path}`);
+}
+const data = new Map();
+for (const url of urls) {
+  const html = page(url);
+  assert.match(html, /<title>[^<]+<\/title>/, url);
+  assert.match(html, /<meta name="description" content="[^"]+"/, url);
+  assert.doesNotMatch(html, /<meta (?:name="(?:robots|googlebot)"[^>]*noindex|http-equiv="refresh")/i, url);
+  const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+  assert.deepEqual(canonicals.map(([, href]) => href), [url], `Canonical mismatch on ${url}`);
+  const scripts = html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs);
+  data.set(url, Array.from(scripts, ([, json]) => JSON.parse(json)));
+}
+
+const catalog = origin + "/courses/";
+const list = data.get(catalog).find((item) => item["@type"] === "ItemList");
+assert.deepEqual(list?.itemListElement.map(({ url, position }) => [url, position]),
+  courses.map((path, index) => [origin + path, index + 1]), "Course list mismatch");
+for (const path of courses) {
+  const url = origin + path;
+  assert(page(catalog).includes(`href="${path}"`), `Missing course link for ${path}`);
+  assert(data.get(url).some((item) => item["@type"] === "Course" && item.url === url &&
+    item.name && item.description && item.provider), `Check course metadata on ${path}`);
+}
+
+const redirects = {
+  "/agentic-fde/": "/courses/fde/",
+  "/courses/mlops-masterclass/": "/mlops-aiops-masterclass/",
+  "/courses/ai-agents-genai/": "/ai-agents-course/",
+  "/resume-prep/mlops-engineer/": "/resume-prep/mlops-engineer-resume/",
+  "/resume-prep/ai-engineer/": "/resume-prep/ai-engineer-resume/",
+};
+for (const [from, to] of Object.entries(redirects)) {
+  const html = page(origin + from);
+  assert(indexed.has(origin + to), `Missing destination for ${from}`);
+  assert(html.includes(`rel="canonical" href="${origin + to}"`) &&
+    html.includes(`http-equiv="refresh" content="0;url=${origin + to}"`) &&
+    html.includes(`href="${to}"`), `Check redirect for ${from}`);
+}
+console.log(`SEO checked ${urls.length} sitemap pages, ${courses.length} courses and ${Object.keys(redirects).length} legacy links.`);
+
+for (const guide of ["ai.txt", "llms.txt", "llms-full.txt"]) {
+  const paths = new Set(Array.from(read(guide).matchAll(/https:\/\/rajinikanthvadla\.com(\/[a-z0-9/-]+\/)(?=[\s)#.,|]|$)/gi), ([, path]) => path));
+  for (const path of paths) {
+    assert(indexed.has(origin + path), `Check public link in ${guide}: ${path}`);
+  }
+}

@@ -5,9 +5,9 @@
   "scripts": {
     "clean": "node ./scripts/clean-next.mjs",
     "dev": "node ./scripts/dev.mjs",
-    "build": "next build",
+    "build": "next build && node scripts/check-seo.mjs",
     "dev:clean": "node ./scripts/dev.mjs",
-    "build:clean": "npm run clean && next build",
+    "build:clean": "npm run clean && npm run build",
     "start": "next start",
     "lint": "next lint",
     "generate-ads": "node ./scripts/generate-social-ads.mjs",
