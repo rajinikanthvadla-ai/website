@@ -106,9 +106,9 @@ export const ROADMAPS: Record<RoadmapSlug, CareerRoadmap> = {
     slug: "fde-engineer",
     title: "Forward Deployed Engineer (FDE) Roadmap 2026",
     shortTitle: "FDE",
-    metaTitle: "Forward Deployed Engineer Roadmap 2026: Skills & Career Path",
+    metaTitle: "Forward Deployed Engineer Roadmap | Skills, Labs & FDE Course",
     metaDescription:
-      "Forward Deployed Engineer career roadmap: customer-facing AI/ML delivery, rapid prototyping, enterprise integration. Salary ₹18–45 LPA. Step-by-step FDE learning path.",
+      "Plan your move into FDE with a step-by-step roadmap. Compare self-study with a 10-lab online course in India, try a free lesson and see the launch fee.",
     keywords: [
       "forward deployed engineer roadmap",
       "FDE career path",
@@ -166,7 +166,7 @@ export const ROADMAPS: Record<RoadmapSlug, CareerRoadmap> = {
       },
       {
         q: "Is there an FDE course in India?",
-        a: "Yes. Rajinikanth Vadla teaches Forward Deployed AI Engineering, a recorded, self-paced course at https://rajinikanthvadla.com/courses/fde/ (₹12,999 in India, $299 outside India, lifetime access). It is project training for engineers who already know Python and APIs.",
+        a: "Yes. My online course is for engineers who know Python and APIs. It is self-paced after launch, with 10 labs on one customer case. The launch fee is ₹12,999 in India or $299 internationally. The waitlist is free.",
       },
     ],
   },

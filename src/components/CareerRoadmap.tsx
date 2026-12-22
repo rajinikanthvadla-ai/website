@@ -7,6 +7,7 @@ type Props = {
 };
 
 export default function CareerRoadmapPage({ roadmap }: Props) {
+  const fde = roadmap.slug === "fde-engineer";
   const canonical = `${SITE.url}/roadmap/${roadmap.slug}/`;
 
   const jsonLd = {
@@ -18,7 +19,7 @@ export default function CareerRoadmapPage({ roadmap }: Props) {
     publisher: { "@type": "Organization", name: "Rajinikanth Vadla Training", url: SITE.url },
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
     keywords: roadmap.keywords.join(", "),
-    dateModified: "2026-08-06",
+    dateModified: fde ? "2026-12-22" : "2026-08-06",
     datePublished: "2026-08-06",
   };
 
@@ -44,12 +45,28 @@ export default function CareerRoadmapPage({ roadmap }: Props) {
           </Link>
           <span className="notion-eyebrow mb-3">
             <span className="notion-eyebrow-dot" />
-            Career Roadmap · Updated Aug 2026
+            Career Roadmap · Updated {fde ? "Dec" : "Aug"} 2026
           </span>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-slate-900 leading-tight mb-5">
             {roadmap.title}
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed mb-8">{roadmap.intro}</p>
+          {fde && <section className="mb-7 rounded-2xl bg-white border border-violet-200 p-6" aria-labelledby="fde-options">
+            <h2 id="fde-options" className="text-2xl font-bold mb-4">How should I learn FDE?</h2>
+            <div className="grid sm:grid-cols-2 gap-5 text-slate-700 leading-relaxed">
+              <div>
+                <h3 className="font-bold text-slate-900 mb-1">Use this free roadmap</h3>
+                <p>Choose this route if you want to learn Python and APIs first or already have a customer problem to work on. Follow the four phases below at your own pace.</p>
+                <Link href="#learning-phases" className="mt-3 inline-block font-semibold text-violet-800">See the learning phases ↓</Link>
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 mb-1">Practice on a customer case</h3>
+                <p>Already code in Python? Build an incident triage assistant in 10 labs, from discovery to handover. Online and self-paced at launch. ₹12,999 in India. Free waitlist.</p>
+                <Link href="/courses/fde/#free-preview" className="mt-3 inline-block font-semibold text-violet-800" data-track="FDE roadmap: sample">Try the free discovery lesson →</Link>
+                <br/><Link href="/courses/fde/#curriculum" className="mt-2 inline-block text-violet-800 underline underline-offset-4">Compare all 10 course modules</Link>
+              </div>
+            </div>
+          </section>}
           <div className="flex flex-wrap gap-4">
             <div className="bg-white border-2 border-slate-900 rounded-lg px-5 py-3 shadow-[3px_3px_0_#0f172a]">
               <div className="text-xs font-bold uppercase tracking-wide text-slate-500">India Salary</div>
@@ -79,7 +96,7 @@ export default function CareerRoadmapPage({ roadmap }: Props) {
 
       <section className="py-16 md:py-20 bg-slate-50 border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-6">
-          <h2 className="font-display text-2xl font-bold text-slate-900 mb-2">Step-by-step learning path</h2>
+          <h2 id="learning-phases" style={{ scrollMarginTop: 110 }} className="font-display text-2xl font-bold text-slate-900 mb-2">Step-by-step learning path</h2>
           <p className="text-slate-600 mb-10 text-sm">Follow these phases in order. Each builds on the previous.</p>
           <div className="space-y-6">
             {roadmap.phases.map((phase, i) => (
@@ -161,7 +178,7 @@ export default function CareerRoadmapPage({ roadmap }: Props) {
             Ready to follow this roadmap with guidance?
           </h2>
           <p className="text-blue-100 mb-8 max-w-xl mx-auto">
-            Rajinikanth Vadla&apos;s live cohorts cover the skills in this roadmap with hands-on labs, capstone projects, and 1-on-1 mentorship.
+            {fde ? "Try the free lesson and review the complete project before joining the waitlist." : "Rajinikanth Vadla’s live cohorts cover the skills in this roadmap with hands-on labs, capstone projects, and 1-on-1 mentorship."}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link

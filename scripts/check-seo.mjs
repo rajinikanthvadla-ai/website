@@ -63,3 +63,12 @@ for (const guide of ["ai.txt", "llms.txt", "llms-full.txt"]) {
     assert(indexed.has(origin + path), `Check public link in ${guide}: ${path}`);
   }
 }
+
+for (const path of [...courses, "/projects/"]) {
+  const html = page(origin + path);
+  assert(html.includes('id="free-preview"') && html.includes('id="practice-body"'), `Missing practice on ${path}`);
+}
+for (const path of ["/", "/courses/"]) {
+  assert(page(origin + path).includes('href="/path/"'), `Check assessment link on ${path}`);
+}
+assert(page(origin + "/roadmap/fde-engineer/").includes('href="/courses/fde/#free-preview"'), "Missing FDE roadmap lesson link");

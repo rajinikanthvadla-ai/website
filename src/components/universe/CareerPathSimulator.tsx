@@ -1,99 +1,101 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { STARTING_POINTS, TARGET_ROLES, CAREER_TRANSITIONS, getRole } from "@/lib/knowledge-graph";
+import { tracks, requestCall, type Track } from "@/lib/academy-path";
+import "./advisor.css";
+
+const backgrounds: Record<string, string> = {
+  "software-developer": "Start with an API you maintain and add a test for its failure path.",
+  "devops-engineer": "Use a deployment pipeline you know. Add a test that can stop a bad release.",
+  "cloud-engineer": "Start with a service you can deploy. Set an access policy and a cost limit.",
+  sre: "Take a familiar incident and write down which signals let you diagnose it.",
+  "data-engineer": "Use a pipeline you know. Add a data quality check before the next stage.",
+  "ml-engineer": "Turn a notebook prediction into an API with a repeatable test.",
+  "mlops-engineer": "Reuse your model release process and define a quality gate for generated answers.",
+  beginner: "Learn to read a JSON response in Python, then call an API and handle an error.",
+};
+const goals: Record<string, { track: Track; project: string; steps: string[] }> = {
+  "devops-engineer": { track: "platform", project: "Deploy a small API and demonstrate a rollback after a failed health check.", steps: ["Linux and Git", "Docker", "CI/CD", "Kubernetes"] },
+  "mlops-engineer": { track: "platform", project: "Version a model in MLflow, serve it with KServe and catch a drop in prediction quality.", steps: ["Python for ML", "MLflow", "Model serving", "Drift monitoring"] },
+  "llmops-engineer": { track: "platform", project: "Serve an LLM with vLLM and compare latency and answer quality before a release.", steps: ["LLM APIs", "Retrieval", "Evaluation", "vLLM", "Monitoring"] },
+  "ai-infrastructure-engineer": { track: "platform", project: "Design a GPU queue for two teams and show how you would handle a full cluster.", steps: ["Kubernetes", "GPU scheduling", "Inference serving", "Capacity planning"] },
+  "ai-engineer": { track: "automation", project: "Build a runbook agent that cites its evidence and asks before changing a system.", steps: ["Python APIs", "Retrieval", "Tool calls", "Evaluation"] },
+  "fde-engineer": { track: "fde", project: "Turn a vague support request into an incident triage demo with a handover guide.", steps: ["Python and APIs", "Customer discovery", "RAG and MCP", "Evaluation", "Handover"] },
+  "ai-platform-engineer": { track: "platform", project: "Create a reusable service template for shipping models with monitoring and rollbacks.", steps: ["Kubernetes", "CI/CD", "Model serving", "Platform observability"] },
+  "aiops-engineer": { track: "platform", project: "Group duplicate alerts and test an incident summary against a runbook.", steps: ["Observability", "Incident data", "Tool calling", "Human approval"] },
+};
+const levels = ["0–1 years", "2–4 years", "5–8 years", "9+ years"];
+const depth = [
+  "Start locally with sample data. Explain each step before moving to the cloud.",
+  "Add an automated test and record a short walkthrough of the working demo.",
+  "Test a failure, document the recovery steps and measure the impact.",
+  "Compare two designs on cost and reliability, then write a rollout plan for your team.",
+];
+const starts = [...STARTING_POINTS, { id: "mlops-engineer", label: "MLOps Engineer" }];
+const targets = [...TARGET_ROLES, { id: "ai-platform-engineer", label: "AI Platform Engineer" }, { id: "aiops-engineer", label: "AIOps Engineer" }];
 
 export default function CareerPathSimulator() {
   const [from, setFrom] = useState("devops-engineer");
   const [to, setTo] = useState("mlops-engineer");
-
-  const transition = useMemo(
-    () => CAREER_TRANSITIONS.find((t) => t.from === from && t.to === to),
-    [from, to],
-  );
-
-  const targetRole = getRole(to);
-
+  const [level, setLevel] = useState(1);
+  const [known, setKnown] = useState<string[]>([]);
+  const role = getRole(to);
+  const goal = goals[to];
+  const target = targets.find((r) => r.id === to)!.label;
+  const background = starts.find((s) => s.id === from)!.label;
+  const transition = CAREER_TRANSITIONS.find((item) => item.from === from && item.to === to);
+  const skills = transition?.path ?? goal.steps;
+  const remaining = skills.filter((skill) => !known.includes(skill));
+  const course = tracks[goal.track];
+  const beginner = from === "beginner" && !known.includes(skills[0]);
+  const roadmap = role?.roadmapSlug ?? (to === "ai-platform-engineer" ? to : undefined);
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12">
-      <div className="grid md:grid-cols-2 gap-6 mb-10">
-        <div>
-          <label className="text-xs font-bold uppercase text-slate-500 mb-2 block">Where are you today?</label>
-          <select
-            value={from}
-            onChange={(e) => setFrom(e.target.value)}
-            className="w-full border-2 border-slate-900 rounded-lg px-4 py-3 text-sm font-semibold bg-white"
-          >
-            {STARTING_POINTS.map((p) => (
-              <option key={p.id} value={p.id}>{p.label}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className="text-xs font-bold uppercase text-slate-500 mb-2 block">Where do you want to go?</label>
-          <select
-            value={to}
-            onChange={(e) => setTo(e.target.value)}
-            className="w-full border-2 border-slate-900 rounded-lg px-4 py-3 text-sm font-semibold bg-white"
-          >
-            {TARGET_ROLES.map((r) => (
-              <option key={r.id} value={r.id}>{r.label}</option>
-            ))}
-          </select>
-        </div>
+    <section className="rvAdvisor" aria-label="AI career assessment">
+      <div className="rvPicker">
+        <label>Current role<select value={from} onChange={(e) => { setFrom(e.target.value); setKnown([]); }}>
+          {starts.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select></label>
+        <label>Experience<select value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+          {levels.map((label, i) => <option key={label} value={i}>{label}</option>)}
+        </select></label>
+        <label>Target role<select value={to} onChange={(e) => { setTo(e.target.value); setKnown([]); }}>
+          {targets.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select></label>
       </div>
-
-      {transition ? (
-        <div className="border-2 border-slate-900 rounded-lg p-6 shadow-[4px_4px_0_#0f172a] bg-white mb-8">
-          <h2 className="font-display text-xl font-bold text-slate-900 mb-4">Your fastest path</h2>
-          <div className="flex flex-col items-center gap-1 mb-6">
-            {transition.path.map((step, i) => (
-              <div key={step} className="flex flex-col items-center w-full">
-                <div className="bg-blue-700 text-white text-sm font-bold px-6 py-2 rounded-lg w-full max-w-xs text-center">
-                  {step}
-                </div>
-                {i < transition.path.length - 1 && <span className="text-slate-400 text-lg py-1">↓</span>}
-              </div>
-            ))}
-          </div>
-          {transition.skipIfKnown.length > 0 && (
-            <p className="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3">
-              <strong>Skip if you know:</strong> {transition.skipIfKnown.join(", ")}
-            </p>
-          )}
-          <p className="text-sm text-orange-800 bg-orange-50 border border-orange-200 rounded-lg p-3">
-            <strong>Must learn:</strong> {transition.additionalSkills.join(", ")}
+      <div className="rvAdvice">
+        <div>
+          <small>YOUR LEARNING PLAN</small>
+          <h2>{target}</h2>
+          <p>{backgrounds[from]}</p>
+          <fieldset>
+            <legend>Mark the skills you already use</legend>
+            {skills.map((skill) => <button type="button" key={skill} aria-pressed={known.includes(skill)}
+              onClick={() => setKnown(known.includes(skill) ? known.filter((s) => s !== skill) : [...known, skill])}>
+              {known.includes(skill) ? "✓ " : "+ "}{skill}
+            </button>)}
+          </fieldset>
+          <p aria-live="polite"><b>{remaining.length ? "Learn next" : "Ready to practice"}</b><br/>
+            {remaining.length ? remaining.join(" → ") : "Try the project below and identify one area to improve."}
           </p>
+          <h3>Portfolio project</h3>
+          <p>{goal.project} {depth[level]}</p>
+          {roadmap && <Link href={`/roadmap/${roadmap}/`}>Read the full role roadmap →</Link>}
+          {role && <details><summary>Role skills and priorities</summary><ul>{role.dna.map((d) => <li key={d.label}>{d.label} · {d.score}/10</li>)}</ul></details>}
         </div>
-      ) : (
-        <div className="border border-slate-200 rounded-lg p-6 bg-slate-50 mb-8 text-sm text-slate-600">
-          No pre-built path for this combination yet. Explore the{" "}
-          <Link href="/universe/" className="text-blue-700 font-semibold hover:underline">AI Universe</Link>{" "}
-          or browse <Link href="/roadmap/" className="text-blue-700 font-semibold hover:underline">role roadmaps</Link>.
-        </div>
-      )}
-
-      {targetRole && (
-        <div className="border border-slate-200 rounded-lg p-6 bg-slate-50">
-          <h3 className="font-bold text-slate-900 mb-2">{targetRole.name} — Role DNA</h3>
-          <div className="space-y-2 mb-4">
-            {targetRole.dna.map((d) => (
-              <div key={d.label} className="flex items-center gap-3">
-                <span className="text-xs text-slate-600 w-36 shrink-0">{d.label}</span>
-                <div className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-blue-700 rounded-full" style={{ width: `${d.score * 10}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-          {targetRole.roadmapSlug && (
-            <Link href={`/roadmap/${targetRole.roadmapSlug}/`} className="text-sm font-bold text-blue-700 hover:underline">
-              Full {targetRole.name} roadmap →
-            </Link>
-          )}
-        </div>
-      )}
-    </div>
+        <aside>
+          <small>{beginner ? "START WITH THE BASICS" : "RECOMMENDED COURSE"}</small>
+          <h3>{beginner ? "Free Python lessons" : course.name}</h3>
+          <p>{beginner ? "Practice Python and APIs first. Then try the course project." : course.format}</p>
+          <Link className="notion-btn notion-btn--accent" href={beginner ? "/python-course/" : course.path + "#free-preview"} data-track={`Career plan: ${beginner ? "Python" : course.topic}`}>{beginner ? "Start free lessons" : "Try the free lab"} →</Link>
+          <Link href={course.path}>{beginner ? course.name : "View course and fees"} →</Link>
+          <hr/>
+          <p>Want to talk through this plan with me?</p>
+          <button type="button" onClick={() => requestCall({ goal: target, topic: course.topic, background: background + " · " + levels[level] })}>Free 15-minute career call →</button>
+          <p className="rvDisclosure">The call form includes your role, experience and target. Your skill selections stay on this page.</p>
+        </aside>
+      </div>
+    </section>
   );
 }

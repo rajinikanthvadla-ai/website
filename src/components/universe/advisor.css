@@ -1,0 +1,21 @@
+.rvAdvisor{max-width:1080px;margin:32px auto 65px;padding:0 22px;color:#172249;font-family:var(--academy),sans-serif}
+.rvPicker,.rvAdvice{display:grid;gap:20px;grid-template-columns:1fr}
+.rvPicker{grid-template-columns:1.2fr .76fr 1.25fr}
+.rvPicker label,.rvAdvice legend,.rvAdvice summary{font-size:15px;font-weight:650}
+.rvPicker select{display:block;width:100%;min-width:0;padding:13px 10px;margin-top:7px;background:white;font-weight:500;font-size:16px;border:1px solid #bfc6dc;border-radius:10px}
+.rvAdvisor :is(select,button,a,summary):focus-visible{outline:3px solid #7050d7;outline-offset:3px}
+.rvAdvice{grid-template-columns:1.65fr 1fr;gap:30px;border:1px solid #dedff0;border-radius:22px;padding:clamp(18px,3vw,34px);margin-top:24px;background:white;box-shadow:0 12px 35px #30256309}
+.rvAdvice aside{background:#f3f1ff;padding:24px;border-radius:16px;align-self:start}
+.rvAdvice small{font-weight:750;letter-spacing:.11em;color:#6140ba}
+.rvAdvice h2{font-size:clamp(28px,3vw,40px);line-height:1.16;margin:8px 0 14px}
+.rvAdvice h3{font-size:21px;font-weight:700;margin:18px 0 6px;line-height:1.25}
+.rvAdvice p{font-size:16px;line-height:1.6;color:#425070}
+.rvAdvice :is(fieldset,hr){margin:22px 0;border-color:#dedbf1}
+.rvAdvice fieldset button{padding:9px 13px;border:1px solid #d4d8e7;border-radius:24px;margin:8px 6px 0 0;font-size:14px}
+.rvAdvice button,.rvAdvice summary{cursor:pointer}
+.rvAdvice button[aria-pressed=true]{background:#362278;color:white;border-color:#362278}
+.rvAdvice :is(aside button,a:not(.notion-btn)){display:block;text-align:left;color:#5739b2;font-weight:650;margin-top:16px}
+.rvAdvice .notion-btn{margin-top:22px}
+.rvAdvice .rvDisclosure{margin-top:12px;font-size:13px}
+.rvAdvice details{margin-top:20px;line-height:1.8;font-size:15px}
+@media(max-width:760px){.rvPicker,.rvAdvice{grid-template-columns:minmax(0,1fr);gap:14px}.rvAdvisor{padding:0 16px}.rvAdvice aside{padding:18px}}

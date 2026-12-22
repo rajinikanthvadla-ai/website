@@ -1,3 +1,4 @@
+import PracticePreview from "@/components/course/PracticePreview";
 import Edition from "@/components/course/Edition";
 
 import Link from "next/link";
@@ -75,6 +76,7 @@ export default function MasterclassCourseShell() {
   return (
     <div>
       <Edition course={0} />
+      <PracticePreview course="platform" />
       <CourseCurriculumLayout curriculum={<MasterclassPath />} card={card} />
     </div>
   );

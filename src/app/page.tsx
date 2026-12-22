@@ -56,7 +56,7 @@ export default async function HomePage() {
       <SiteBanners placement="home" />
       <div className="cv-auto">
         <div id="start-here"><ProgramsSection /></div>
-      <div className="sample"><a href="https://www.youtube.com/watch?v=4TOt7zUbOuo">Watch a free class on LLM evaluation</a><Link href="/syllabus/">Compare course curricula</Link></div>
+      <div className="sample"><a href="https://www.youtube.com/watch?v=4TOt7zUbOuo">Watch a free class on LLM evaluation</a><Link href="/path/" data-track="Career plan: home">Find my AI career path →</Link><Link href="/syllabus/">Compare course curricula</Link></div>
 
         <LearningResources />
       </div>

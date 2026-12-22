@@ -1,3 +1,4 @@
+import PracticePreview from "@/components/course/PracticePreview";
 import { Cover } from "@/components/course/Edition";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default async function ProjectsPage() {
             AI systems I’ve built <em>in production</em>
           </h1>
           <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
-            Explore the problem, architecture and measured results behind each project. Search by a tool you use or a system you want to build.
+            Try a simulated engineering decision, then explore the architecture and results of my production projects below.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/work-with-me/#request" className="notion-btn notion-btn--accent">
@@ -42,6 +43,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
+      <PracticePreview />
       <PortfolioList projects={projects} />
     </>
   );

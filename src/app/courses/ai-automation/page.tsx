@@ -1,3 +1,4 @@
+import PracticePreview from "@/components/course/PracticePreview";
 import Edition from "@/components/course/Edition";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -132,6 +133,7 @@ export default function AIAutomationCoursePage() {
       <BreadcrumbJsonLd items={[{ name: "Courses", path: "/courses/" }, { name: "AI Automation", path: "/courses/ai-automation/" }]} />
 
       <Edition course={1} />
+      <PracticePreview course="automation" />
       <CourseCurriculumLayout
         id="curriculum"
         curriculum={

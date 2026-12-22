@@ -1,3 +1,4 @@
+import PracticePreview from "@/components/course/PracticePreview";
 import Edition from "@/components/course/Edition";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -33,8 +34,8 @@ const FDE_PAY = [
   { zone: "zone-in", href: LINKS.razorpayFdeIndia, price: FDE_COURSE.priceDisplay },
   { zone: "zone-gl", href: LINKS.razorpayFdeGlobal, price: FDE_COURSE.priceUsdDisplay },
 ] as const;
-const SEO_TITLE = "Forward Deployed Engineer (FDE) Course | Rajinikanth Vadla";
-const SEO_DESCRIPTION = "Self-paced Forward Deployed Engineer training. Build and deploy an agentic AI incident triage assistant with RAG and MCP in 10 hands-on labs.";
+const SEO_TITLE = "Forward Deployed Engineer Course in India | 10 FDE Labs";
+const SEO_DESCRIPTION = "Try a free FDE lesson and explore 10 labs from customer discovery to AI deployment. Self-paced at launch, ₹12,999 in India. Join the free waitlist.";
 
 const COURSE_INCLUDES = [
   { label: "10 modules, 10 hands-on labs (new modules weekly)", icon: "play" },
@@ -175,6 +176,7 @@ export default async function FdeCoursePage() {
       />
 
       <Edition course={2} waitlist={<BuyButton className="edWait" track="FDE course: hero enroll" />} />
+      <PracticePreview course="fde" />
       <div id="syllabus" aria-hidden="true" className="scroll-mt-28" />
       <CourseCurriculumLayout
         id="curriculum"

@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://rajinikanthvadla.com";
   // Omit lastmod when a page has no reliable content date.
-  const courseUpdate = "2026-12-18";
+  const courseUpdate = "2026-12-22";
   // Real content dates for money pages. A build-time "now" on every URL teaches Google to ignore lastmod.
   const pricing = new Date(PRICING_LAST_UPDATED).toISOString();
   const articles = await getAllArticles();
@@ -24,20 +24,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/enroll/`, lastModified: pricing, changeFrequency: "daily", priority: 0.99 },
     { url: `${base}/refund-policy/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/work-with-me/`, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/projects/`, changeFrequency: "weekly", priority: 0.93 },
+    { url: `${base}/projects/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.93 },
     { url: `${base}/news/`, changeFrequency: "daily", priority: 0.8 },
     { url: `${base}/student-guide/`, changeFrequency: "weekly", priority: 0.94 },
     { url: `${base}/architecture/`, changeFrequency: "weekly", priority: 0.93 },
     { url: `${base}/whiteboard/`, changeFrequency: "weekly", priority: 0.86 },
     { url: `${base}/roadmap/`, changeFrequency: "weekly", priority: 0.92 },
     { url: `${base}/universe/`, changeFrequency: "weekly", priority: 0.98 },
-    { url: `${base}/path/`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/path/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/compare/`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/courses/fde/`, lastModified: pricing, changeFrequency: "daily", priority: 0.99 },
+    { url: `${base}/courses/fde/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
     { url: `${base}/courses/ai-automation/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
-    { url: `${base}/mlops-aiops-masterclass/`, lastModified: pricing, changeFrequency: "daily", priority: 0.99 },
+    { url: `${base}/mlops-aiops-masterclass/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
     { url: `${base}/global-training/`, changeFrequency: "weekly", priority: 0.97 },
-    { url: `${base}/free-career-call/`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/free-career-call/`, lastModified: courseUpdate, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/privacy-policy/`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms/`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/resume-prep/`, changeFrequency: "weekly", priority: 0.95 },
@@ -49,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/community/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/about/`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/contact/`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/blog/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.85 },
+    { url: `${base}/blog/`, lastModified: "2026-12-18", changeFrequency: "daily", priority: 0.85 },
     { url: `${base}/ai-labs/`, changeFrequency: "weekly", priority: 0.94 },
     { url: `${base}/devops-labs/`, changeFrequency: "weekly", priority: 0.94 },
     { url: `${base}/python-course/`, changeFrequency: "weekly", priority: 0.97 },
@@ -72,6 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const roadmapRoutes: MetadataRoute.Sitemap = ROADMAP_SLUGS.map((slug) => ({
     url: `${base}/roadmap/${slug}/`,
+    lastModified: slug === "fde-engineer" ? courseUpdate : undefined,
     changeFrequency: "monthly" as const,
     priority: 0.88,
   }));

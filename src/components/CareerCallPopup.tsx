@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import CareerCallForm, { CAREER_CALL_DONE_KEY, track } from "@/components/CareerCallForm";
+import { tracks, type CallContext } from "@/lib/academy-path";
 import { YEARS_EXPERIENCE } from "@/lib/constants";
 
 const SEEN_KEY = "rv-career-call-seen"; // sessionStorage: shown once per visit
@@ -40,21 +41,24 @@ function storage(kind: "local" | "session") {
 export default function CareerCallPopup({ coursePage = false }: { coursePage?: boolean }) {
   const pathname = usePathname() || "/";
   const [mode, setMode] = useState<"hidden" | "teaser" | "form">("hidden");
+  const [context, setContext] = useState<CallContext>();
   const blocked = !coursePage && HIDE_ON.some((r) => r.test(pathname));
 
   useEffect(() => {
     if (blocked) return;
-    const open = () => {
+    const open = (event: Event) => {
+      const course = Object.values(tracks).find((c) => c.path === pathname);
+      setContext((event as CustomEvent<CallContext>).detail ?? (course ? { topic: course.topic, goal: "" } : undefined));
       setMode("form");
       track("Career call: manual open");
     };
     window.addEventListener("career-open", open);
     return () => window.removeEventListener("career-open", open);
-  }, [blocked]);
+  }, [blocked, pathname]);
 
   useEffect(() => {
     // Keep the fees and lessons unobstructed. The course header and each module open the form.
-    if (coursePage || blocked || mode !== "hidden") return;
+    if (coursePage || blocked || pathname.startsWith("/path") || pathname.startsWith("/projects") || mode !== "hidden") return;
     const local = storage("local");
     const session = storage("session");
     if (local?.getItem(CAREER_CALL_DONE_KEY)) return;
@@ -81,7 +85,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [blocked, mode, coursePage]);
+  }, [blocked, mode, coursePage, pathname]);
 
   useEffect(() => {
     if (mode === "hidden") return;
@@ -147,7 +151,8 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
       ) : (
         <>
           <p className="cc-text">Tell me a little about you. I'll message you within 24 hours to fix a time.</p>
-          <CareerCallForm compact source="popup" />
+          {context?.background && <p className="mb-3 text-sm text-violet-800">{context.background}</p>}
+          <CareerCallForm compact key={context?.goal} context={context} source={context?.background ? "career plan" : "popup"} />
           <p className="cc-foot">
             Prefer a full page? <Link href="/free-career-call/">Open the booking page</Link>
           </p>

@@ -30,7 +30,7 @@ export const FDE_COURSE = {
   },
   priceNote: "Price at launch. One-time payment, lifetime access, free updates. No payment now.",
   earlyAccessNote:
-    "Launching soon: recording starts this month. Join the free waitlist and get Module 1 on WhatsApp the day it releases. New modules follow every week.",
+    "Join the free waitlist and get Module 1 on WhatsApp the day it releases. New modules follow every week.",
   language: "English",
   level: "Intermediate",
   lastUpdatedLabel: "12/2026",
@@ -409,7 +409,7 @@ export const FDE_ENROL_STEPS = [
 export const FDE_FAQS = [
   {
     q: "Is this a live course?",
-    a: "No. It is a recorded, self-paced course. After launch you can start any day and watch the lessons on your own schedule. There are no fixed class times. It is launching soon: recording starts this month and new modules release every week after launch. Join the free waitlist to get Module 1 first.",
+    a: "No. It is a recorded, self-paced course. After launch you can start any day and watch the lessons on your own schedule. There are no fixed class times. New modules release weekly after launch. Join the free waitlist to get Module 1 first.",
   },
   {
     q: "How long do I get access?",

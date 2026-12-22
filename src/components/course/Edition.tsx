@@ -441,6 +441,7 @@ export default function Edition({
         </div>
       </div>
       <nav aria-label="On this course page">
+        <a href="#free-preview">Free lesson</a>
         {p.nav.map(([name, id]) => (
           <a key={id} href={"#" + id}>
             {name}
