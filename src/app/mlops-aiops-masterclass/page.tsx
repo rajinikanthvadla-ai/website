@@ -321,8 +321,8 @@ export default async function MasterclassPage() {
                 </div>
                 <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3">
                   <dt className="text-sm font-semibold text-blue-800">Upcoming live batch</dt>
-                  <dd className="mt-1 text-base font-bold text-slate-900">12 students enrolled early</dd>
-                  <dd className="mt-1 text-sm text-slate-600">Classes start in {LIVE_COHORT.startLabel}.</dd>
+                  <dd className="mt-1 text-base font-bold text-slate-900">{LIVE_COHORT.startLabel} · 6:30 AM IST</dd>
+                  <dd className="mt-1 text-sm text-slate-600"><Link className="font-semibold underline underline-offset-2 text-blue-800" href="/global-training/">Check the first class in your city →</Link></dd>
                 </div>
               </dl>
               <CoursePricing embedded />
