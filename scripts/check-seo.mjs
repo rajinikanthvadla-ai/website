@@ -72,3 +72,15 @@ for (const path of ["/", "/courses/"]) {
   assert(page(origin + path).includes('href="/path/"'), `Check assessment link on ${path}`);
 }
 assert(page(origin + "/roadmap/fde-engineer/").includes('href="/courses/fde/#free-preview"'), "Missing FDE roadmap lesson link");
+
+for (const route of ["/global-training/", "/es/curso-ingenieria-ia/"]) {
+  assert(indexed.has(origin + route), "Missing planner in sitemap");
+  const html = page(origin + route);
+  for (const [lang, link] of [["en","/global-training/"], ["es","/es/curso-ingenieria-ia/"], ["x-default","/global-training/"]]) {
+    assert(html.toLowerCase().includes(`hreflang="${lang}" href="${origin + link}"`), "Check alternates on " + route);
+  }
+  assert(html.includes('id="rv-city"') && html.includes("America/Mexico_City"), "Missing schedule");
+}
+const live = page(origin + "/mlops-aiops-masterclass/");
+for (const id of ["full-syllabus", "recording-plan", "free-preview"]) assert(live.includes(`id="${id}"`));
+assert(live.includes("2027-01-06") && !/9:45 PM IST|Mon-Fri evenings IST|20:00-21:45/.test(live), "Check live class start time");

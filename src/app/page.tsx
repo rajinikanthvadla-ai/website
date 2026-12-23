@@ -92,7 +92,7 @@ function HeroSection() {
     <section className="rv-home-hero">
       <div className="rv-home-inner">
         <div className="rv-hero-copy">
-          <p className="rv-overline"><span className="rv-live-dot" /> LIVE ONLINE · 20 WEEKS · 4 CAPSTONES</p>
+          <p className="rv-overline"><span className="rv-live-dot" /> 6 JAN 2027 · 6:30 AM IST · 20 WEEKS</p>
           <h1>AI Platform <br/>Engineering <br/><span>Masterclass</span></h1>
           <p className="rv-hero-description">Deploy a private LLM on Kubernetes. Build an AI agent that investigates incidents. Learn how to run both in production with Rajinikanth Vadla.</p>
           <div className="rv-topics">{STACK.map(([x,n]) => <a href={"/mlops-aiops-masterclass/#module-"+n} key={x}>{x}</a>)}</div>
@@ -102,6 +102,7 @@ function HeroSection() {
           </div>
           <div className="rvFee"><b>Live <CoursePrice plan="live"/></b><span>Recordings only <CoursePrice plan="recordings"/></span></div>
           <a className="rv-subtle-link" href="/mlops-aiops-masterclass/#full-syllabus">Browse all 11 modules →</a>
+          <div className="flex flex-wrap items-center gap-x-3"><a className="rv-subtle-link" href="/global-training/">International schedule →</a><a className="rv-subtle-link" lang="es" hrefLang="es" href="/es/curso-ingenieria-ia/">Ver en español →</a></div>
         </div>
         <div className="rv-portrait-stage">
           <div className="rv-portrait-art">

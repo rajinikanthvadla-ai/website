@@ -178,6 +178,19 @@ export default function SiteAnalytics() {
   useEffect(() => {
     if (disabled()) return;
     send({ ...base("pageview", firstTouch()), referrer: firstTouch().referrer });
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        send({ ...base("click", firstTouch()), label: "View: " + entry.target.id, target: pathname.slice(0, 200) });
+      }
+    }, { rootMargin: "-10% 0px -10% 0px" });
+    for (const id of ["plans", "pricing", "full-syllabus", "curriculum", "enroll"]) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -187,12 +200,12 @@ export default function SiteAnalytics() {
       if (!(a instanceof HTMLAnchorElement)) return;
       const label = clickLabel(a);
       if (!label) return;
-      send({ ...base("click", firstTouch()), label: label.slice(0, 120), target: a.href.slice(0, 300) });
+      send({ ...base("click", firstTouch()), label: label.slice(0, 120), target: a.host === location.host ? a.pathname.slice(0, 200) : a.hostname.slice(0, 100) });
     };
     // Non-link actions (form submits, popup opens) report through: window.dispatchEvent(new CustomEvent("rv-track", { detail: "Label" }))
     const onTrack = (e: Event) => {
       const label = String((e as CustomEvent).detail || "").slice(0, 120);
-      if (label) send({ ...base("click", firstTouch()), label, target: window.location.href.slice(0, 300) });
+      if (label) send({ ...base("click", firstTouch()), label, target: window.location.pathname.slice(0, 200) });
     };
     document.addEventListener("click", onClick, { capture: true });
     window.addEventListener("rv-track", onTrack);

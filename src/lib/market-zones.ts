@@ -3,11 +3,12 @@
  * The full market content lives in international-markets.ts.
  */
 export type MarketSlug =
-  | "usa" | "uk" | "ireland" | "netherlands" | "luxembourg" | "germany"
+  | "mexico" | "usa" | "uk" | "ireland" | "netherlands" | "luxembourg" | "germany"
   | "canada" | "australia" | "singapore" | "uae" | "saudi-arabia" | "qatar";
 
 /** Short labels for the "you are in X" strip. */
 export const MARKET_LABELS: Record<MarketSlug, { name: string; flag: string; fee?: string }> = {
+  mexico: { name: "Mexico", flag: "🇲🇽" },
   usa: { name: "the US", flag: "🇺🇸" },
   uk: { name: "the UK", flag: "🇬🇧" },
   ireland: { name: "Ireland", flag: "🇮🇪" },
@@ -22,11 +23,12 @@ export const MARKET_LABELS: Record<MarketSlug, { name: string; flag: string; fee
   qatar: { name: "Qatar", flag: "🇶🇦", fee: "QAR 2,180" },
 };
 
-/** Live cohort: Monday to Friday, 8:00 to 9:45 PM IST = 14:30 to 16:15 UTC. */
-export const LIVE_CLASS_UTC = { start: { h: 14, m: 30 }, end: { h: 16, m: 15 } };
+/** Live cohort: Monday to Friday, 6:30 to 7:30 AM IST = 01:00 to 02:00 UTC. */
+export const LIVE_CLASS_UTC = { start: { h: 1, m: 0 }, end: { h: 2, m: 0 } };
 
 /** Browser time zone to market, for the "you are in X" strip. India is the default site and has no entry. */
 export const TIMEZONE_TO_MARKET: Record<string, MarketSlug> = {
+  "America/Mexico_City": "mexico", "America/Monterrey": "mexico", "America/Tijuana": "mexico", "America/Cancun": "mexico",
   "America/New_York": "usa", "America/Detroit": "usa", "America/Chicago": "usa", "America/Denver": "usa",
   "America/Phoenix": "usa", "America/Los_Angeles": "usa", "America/Anchorage": "usa", "Pacific/Honolulu": "usa",
   "America/Indiana/Indianapolis": "usa", "America/Kentucky/Louisville": "usa", "America/Boise": "usa",

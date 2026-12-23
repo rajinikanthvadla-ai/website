@@ -483,7 +483,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
 ];
 
 export const MLOPS_PROGRAM_INCLUDES = [
-  { label: "Live classes", value: "January 2027 cohort, Mon-Fri evenings IST" },
+  { label: "Live classes", value: "6 January 2027, Mon–Fri 6:30–7:30 AM IST" },
   { label: "Training", value: "150+ hours hands-on" },
   { label: "Projects", value: "4 portfolio capstones + a build in every module" },
   { label: "Lead mentor", value: "Rajinikanth Vadla · mentorship included" },

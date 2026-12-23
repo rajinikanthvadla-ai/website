@@ -2,13 +2,14 @@ import { COURSE_USD } from "@/lib/course-pricing";
 import { LINKS } from "@/lib/constants";
 import { liveClassTimes } from "@/lib/market-zones";
 
-// First live class (a Monday). Passing it fixes daylight saving to January 2027.
-const COHORT_START = new Date("2027-01-11T00:00:00Z");
+// First live class (a Wednesday). Passing it fixes daylight saving to January 2027.
+const COHORT_START = new Date("2027-01-06T00:00:00Z");
 
 const CITIES = [
   { flag: "🇺🇸", city: "New York", tz: "America/New_York" },
   { flag: "🇺🇸", city: "Chicago", tz: "America/Chicago" },
   { flag: "🇺🇸", city: "San Francisco", tz: "America/Los_Angeles" },
+  { flag: "🇲🇽", city: "Mexico City", tz: "America/Mexico_City" },
   { flag: "🇨🇦", city: "Toronto", tz: "America/Toronto" },
   { flag: "🇬🇧", city: "London", tz: "Europe/London" },
   { flag: "🇦🇪", city: "Dubai", tz: "Asia/Dubai" },
@@ -67,8 +68,9 @@ export default function GlobalClassTimes({ embedded = false }: { embedded?: bool
       <section id="class-times" className="scroll-mt-24">
         <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-1">Class time in your city</h2>
         <p className="mb-4 text-sm text-slate-600">
-          Monday to Friday, 8:00–9:45 PM IST. Every live class is recorded.
+          Starts 6 January 2027 · Monday to Friday, 6:30–7:30 AM IST. Every live class is recorded.
         </p>
+        <a className="inline-block text-violet-800 font-semibold underline mb-4" href="/global-training/">Check your local start date and fees →</a>
         <div className="zone-gl">
           <CityGrid />
           <FeeNote embedded />

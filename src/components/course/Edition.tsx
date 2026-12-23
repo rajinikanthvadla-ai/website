@@ -13,7 +13,7 @@ const programs = [
     name: "AI Platform Engineering",
     accent: "Masterclass",
     path: "/mlops-aiops-masterclass/",
-    facts: ["20 weeks", "150+ hours", "4 capstones"],
+    facts: ["20 weeks", "Starts 6 Jan 2027 IST", "4 capstones"],
     intro:
       "Deploy a private LLM on Kubernetes and build an agent that investigates production alerts.",
     skills: ["DevOps", "MLOps", "LLMOps", "Agentic AI", "AgenticOps", "AIOps"],
@@ -345,6 +345,7 @@ export default function Edition({
               <a href="/python-course/">Start with free Python lessons ↗</a>
             )}
             {!recorded && <a href="/mentorship/">Need personal coaching? Choose mentorship →</a>}
+            <a href="/global-training/">International dates and fees ↗</a>
             <a href="/syllabus/">Browse all syllabi ↗</a>
           </div>
         </div>

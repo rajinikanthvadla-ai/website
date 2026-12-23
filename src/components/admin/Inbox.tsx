@@ -51,9 +51,45 @@ function source(r: Row) {
   return "Direct";
 }
 
+const followUp = /^\[Follow-up (\d{4}-\d{2}-\d{2})\](?:\n|$)/;
+function nextDate(row: Row) { return String(row.notes || "").match(followUp)?.[1] || ""; }
+function leadGroup(row: Row, today: string) {
+  if (["enrolled", "won", "lost", "spam"].includes(row.status)) return "Closed";
+  const date = nextDate(row);
+  return !date ? "Unscheduled" : date < today ? "Overdue" : date === today ? "Due today" : "Upcoming";
+}
+function LeadNotes({row, save}: {row: Row; save: (value: string) => Promise<boolean>}) {
+  const [date,setDate] = useState(nextDate(row));
+  const [notes,setNotes] = useState(String(row.notes || "").replace(followUp, ""));
+  const [saving,setSaving] = useState(false);
+  const [result,setResult] = useState("");
+  const value = (date ? `[Follow-up ${date}]\n` : "") + notes;
+  const dirty = value !== (row.notes || "");
+  return <div className="grid gap-2">
+    <textarea className={input} rows={2} placeholder="Private notes" aria-label="Private notes" value={notes} onChange={e=>{setResult("");setNotes(e.target.value);}} />
+    <div className="flex flex-wrap items-center gap-2">
+      <label className="text-sm">Next follow-up (IST)
+        <input type="date" className={input} value={date} onChange={e=>{setResult("");setDate(e.target.value);}} />
+      </label>
+      {date && <button type="button" className={btnGhost} onClick={()=>{setDate("");setResult("");}}>Clear date</button>}
+      <button type="button" className={btnGhost} disabled={saving || !dirty} onClick={async()=>{
+        setSaving(true);
+        try { setResult(await save(value) ? "Saved" : "Could not save. Refresh and check the current notes."); }
+        catch { setResult("Could not save. Check your connection."); }
+        finally { setSaving(false); }
+      }}>{saving ? "Saving…" : "Save notes and date"}</button>
+      <span role="status" className="text-sm">{result || (dirty ? "Unsaved changes" : "")}</span>
+    </div>
+  </div>;
+}
+
 export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; config: InboxConfig; onChanged?: () => void }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [status, setStatus] = useState("all");
+  const [due, setDue] = useState("All");
+  const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(new Date());
+  const leads = config.table === "leads";
+  const visible = !leads || due === "All" ? rows : rows.filter(r=>leadGroup(r,today)===due);
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -77,9 +113,10 @@ export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; c
   }, [load, q]);
 
   async function update(id: string, patch: Row) {
-    setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+
     const { error: e } = await db.from(config.table).update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id);
-    if (e) setError(`Could not save: ${e.message}`);
+    if (e) return setError(`Could not save: ${e.message}`);
+    setRows(rs => rs.map(r => r.id === id ? {...r, ...patch} : r).filter(r=>status==="all" || r.status===status));
   }
 
   const [flash, setFlash] = useState("");
@@ -134,7 +171,7 @@ export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; c
         title={config.title}
         sub={config.sub}
         actions={
-          <button type="button" className={btnGhost} onClick={() => downloadText(`${config.table}-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows))} disabled={!rows.length}>
+          <button type="button" className={btnGhost} onClick={() => downloadText(`${config.table}-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(visible))} disabled={!visible.length}>
             Export CSV
           </button>
         }
@@ -148,13 +185,20 @@ export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; c
           ))}
         </select>
       </div>
+      {leads && <div className="mb-4">
+        <div className="flex flex-wrap gap-2">
+        {["All","Due today","Overdue","Upcoming","Unscheduled"].map(group=><button key={group} type="button"
+          className={due===group ? "bg-indigo-900 text-white rounded-lg px-3 py-2 text-sm" : btnGhost}
+          aria-pressed={due===group} onClick={()=>setDue(group)}>{group} · {group==="All" ? rows.length : rows.filter(r=>leadGroup(r,today)===group).length}</button>)}
+        </div><p className="mt-2 text-xs text-slate-500">Newest 300 matches · India time · Set a date and save before changing filters. Closed leads appear in All. No messages are sent automatically.</p>
+      </div>}
       {error ? <div className="mb-3"><Notice tone="error">{error}</Notice></div> : null}
       {flash ? <div className="mb-3"><Notice tone="ok">{flash}</Notice></div> : null}
       {loading && !rows.length ? <p className="text-sm text-slate-500">Loading...</p> : null}
-      {!loading && !rows.length ? <Notice>Nothing here yet.</Notice> : null}
+      {!loading && !visible.length ? <Notice>Nothing here yet.</Notice> : null}
 
       <div className="grid gap-3">
-        {rows.map((r) => {
+        {visible.map((r) => {
           const wa = waLink(r.whatsapp || "");
           return (
             <Card key={r.id}>
@@ -241,13 +285,21 @@ export default function Inbox({ db, config, onChanged }: { db: SupabaseClient; c
                   Delete
                 </button>
               </div>
-              <textarea
+              {leads ? <LeadNotes key={JSON.stringify([r.id,r.notes])} row={r} save={async notes=>{
+                const { data, error: conflict } = await db.from("leads").update({notes, updated_at:new Date().toISOString()})
+                  .eq("id",r.id).eq("notes", r.notes || "").select("id").maybeSingle();
+                if (conflict || !data) return false;
+                setRows(rs=>rs.map(item=>item.id===r.id ? {...item,notes} : item));
+                setFlash("Saved notes and follow-up date.");
+                setTimeout(()=>setFlash(""),3000);
+                return true;
+              }} /> : <textarea
                 className={`${input} text-sm`}
                 rows={2}
                 placeholder="Private notes (saved when you click outside)"
                 defaultValue={r.notes || ""}
                 onBlur={(e) => e.target.value !== (r.notes || "") && update(r.id, { notes: e.target.value })}
-              />
+              />}
             </Card>
           );
         })}

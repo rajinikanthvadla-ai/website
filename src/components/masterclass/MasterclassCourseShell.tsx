@@ -13,8 +13,8 @@ import { PUBLIC_RATING } from "@/lib/constants";
 import { MLOPS_MASTERCLASS_SYLLABUS } from "@/lib/masterclass-outline";
 
 const ENROLL_INCLUDES = [
-  `Live classes from ${LIVE_COHORT.startLabel}, Mon-Fri evenings IST (recorded)`,
-  "150+ hours, a hands-on lab in every module",
+  `Live classes from ${LIVE_COHORT.startLabel}, Mon–Fri mornings IST (recorded)`,
+  "6:30–7:30 AM IST · A lab in every module",
   "4 portfolio capstones on AWS, Azure or Google Cloud",
   "1:1 mentorship with Rajinikanth, plus supportive trainers",
   "Resume, mock interviews and job support",

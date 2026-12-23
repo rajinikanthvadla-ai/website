@@ -83,7 +83,7 @@ export default function EnrollPage() {
             AI Platform Engineering Masterclass
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-6">
-            Choose live classes with mentorship or study at your own pace with recordings. Both cover the full 150+ hours of DevOps, MLOps, LLMOps, AIOps and AgenticOps.
+            Choose live classes with mentorship or study at your own pace with recordings. Both cover DevOps, MLOps, LLMOps, AIOps and AgenticOps.
           </p>
           <HeroPayButtons />
           <div className="mt-6"><Link href="/free-career-call/" className="rv-subtle-link" data-track="Career call: enrollment">Need help choosing? Book a free 15-minute AI career call</Link></div>
@@ -138,7 +138,7 @@ export default function EnrollPage() {
                     { feature: "Mentorship", live: "✓ 1-on-1", recordings: "✗ No" },
                     { feature: "Job Support", live: "✓ Yes", recordings: "✗ No" },
                     { feature: "Interview Prep", live: "✓ Yes", recordings: "✗ No" },
-                    { feature: "Content Hours", live: "150+ hours", recordings: "150+ hours" },
+                    { feature: "Schedule", live: "6:30–7:30 AM IST", recordings: "Self-paced" },
                     { feature: "Capstone Projects", live: "✓ 4 projects", recordings: "✓ 4 + solutions" },
                     { feature: "Lifetime Access", live: "✓ Recordings", recordings: "✓ Videos" },
                     { feature: "Community", live: "✓ Priority", recordings: "✗ Optional" },

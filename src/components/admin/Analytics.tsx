@@ -26,12 +26,15 @@ export default function Analytics({ db }: { db: SupabaseClient }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let active = true;
     setData(null);
     db.rpc("analytics_summary", { p_days: days }).then(({ data: d, error: e }) => {
+      if (!active) return;
       if (e) return setError(e.message);
       setError("");
       setData(d as Summary);
     });
+    return () => {active=false;};
   }, [db, days]);
 
   const maxDay = Math.max(1, ...(data?.by_day ?? []).map((d) => d.visitors));
@@ -95,9 +98,9 @@ export default function Analytics({ db }: { db: SupabaseClient }) {
         <>
           <div className="grid grid-cols-3 gap-3">
             {[
-              ["Visitors", data.visitors],
+              ["Sessions", data.visitors],
               ["Page views", data.pageviews],
-              ["Key clicks", data.clicks],
+              ["Tracked events", data.clicks],
             ].map(([label, value]) => (
               <Card key={label as string}>
                 <p className="font-display text-3xl font-bold text-[#0f172a] tabular-nums">{value as number}</p>
@@ -106,12 +109,13 @@ export default function Analytics({ db }: { db: SupabaseClient }) {
             ))}
           </div>
 
+          <Intent key={days} days={days} db={db} />
           <Card>
-            <p className="font-semibold text-[#0f172a] mb-3">Visitors per day</p>
+            <p className="font-semibold text-[#0f172a] mb-3">Sessions per day</p>
             {data.by_day.length ? (
-              <div className="flex items-end gap-[3px] h-32" role="img" aria-label="Visitors per day">
+              <div className="flex items-end gap-[3px] h-32" role="img" aria-label="Sessions per day">
                 {data.by_day.map((d) => (
-                  <div key={d.day} className="flex-1 min-w-[3px] rounded-t bg-teal-600/80 hover:bg-[#c2410c]" style={{ height: `${(d.visitors / maxDay) * 100}%` }} title={`${d.day}: ${d.visitors} visitors, ${d.pageviews} views`} />
+                  <div key={d.day} className="flex-1 min-w-[3px] rounded-t bg-teal-600/80 hover:bg-[#c2410c]" style={{ height: `${(d.visitors / maxDay) * 100}%` }} title={`${d.day}: ${d.visitors} sessions, ${d.pageviews} views`} />
                 ))}
               </div>
             ) : (
@@ -131,9 +135,9 @@ export default function Analytics({ db }: { db: SupabaseClient }) {
               <BarList items={data.landing_pages} />
             </Card>
             <Card>
-              <p className="font-semibold text-[#0f172a] mb-1">What they click</p>
+              <p className="font-semibold text-[#0f172a] mb-1">Most frequent actions</p>
               <p className="text-xs text-slate-500 mb-3">Enroll, WhatsApp, checkout, booking and outbound links.</p>
-              <BarList items={data.clicks_top} />
+              <BarList items={data.clicks_top.filter(x=>! /^(?:View:|Feedback:|Career call: popup shown)/.test(x.name))} />
             </Card>
             <Card>
               <p className="font-semibold text-[#0f172a] mb-3">Most viewed pages</p>
@@ -176,4 +180,64 @@ export default function Analytics({ db }: { db: SupabaseClient }) {
       ) : null}
     </div>
   );
+}
+
+const signals: [string, RegExp][] = [
+  ["International plans seen", /^View: plans$/],
+  ["Syllabus seen", /^View: (full-syllabus|curriculum)$/],
+  ["Pricing seen", /^View: (pricing|enroll)$/],
+  ["Practice started", /^Practice: .* step 1$/],
+  ["Practice finished", /^Practice: completed /],
+  ["Call popup shown", /^Career call: popup shown$/],
+  ["Call request sent", /^Career call: request sent/],
+  ["WhatsApp link opened", /^WhatsApp:/],
+  ["Checkout link opened", /^Checkout:/],
+];
+function Intent({db,days}:{db:SupabaseClient;days:number}) {
+  const [report,setReport] = useState<{counts:Item[];answers:Item[];partial:boolean}|null>(null);
+  const [failed,setFailed] = useState(false);
+  useEffect(()=>{
+    let active = true;
+    const now = Date.now();
+    const since = new Date(now - days * 86400000).toISOString();
+    async function read() {
+      const groups = signals.map(()=>new Set<string>());
+      const feedback = new Map<string, Set<string>>();
+      let partial = true;
+      for(let start=0; start<30000 && active; start+=1000){
+        const {data,error} = await db.from("site_events").select("session_id,label").eq("type","click")
+          .gte("created_at",since).lt("created_at",new Date(now).toISOString()).order("id",{ascending:false}).range(start,start+999);
+        if(error || !data) throw new Error("Unavailable");
+        for(const row of data) {
+          const label = String(row.label);
+          signals.forEach(([,re],i)=>{if(re.test(label))groups[i].add(row.session_id);});
+          const match = /^Feedback: (platform|automation|fde)\/(Fee|Timing|Preview|Installments|Prerequisites|Guidance|Comparing|Later)$/.exec(label);
+          if(match){
+            const name = match[1] + " · " + match[2];
+            if(!feedback.has(name))feedback.set(name,new Set());
+            feedback.get(name)!.add(row.session_id);
+          }
+        }
+        if(data.length < 1000) {partial=false; break;}
+      }
+      if(active)setReport({counts:signals.map(([name],i)=>({name,count:groups[i].size})),
+        answers:Array.from(feedback,([name,sessions])=>({name,count:sessions.size})).sort((a,b)=>b.count-a.count),partial});
+    }
+    read().catch(()=>{if(active)setFailed(true);});
+    return ()=>{active=false;};
+  },[db,days]);
+  return <Card>
+    <h3 className="font-semibold">What students do before enrolling</h3>
+    <p className="text-sm text-slate-600 my-2">Each row counts distinct sessions independently. A popup view is automatic. Opening checkout does not confirm a payment.</p>
+    {failed ? <Notice tone="error">Could not read session signals.</Notice> : !report ? "Loading…" : <>
+      {report.partial && <Notice>Limited to the latest 30,000 tracked events.</Notice>}
+      <div className="grid md:grid-cols-2 gap-6">
+        <div>{report.counts.map(item=><p key={item.name} className="flex justify-between text-sm py-1"><span>{item.name}</span><strong>{item.count}</strong></p>)}</div>
+        <div><h4 className="mb-2 font-semibold text-sm">What would help them decide?</h4>
+          {report.answers.length ? <BarList items={report.answers} /> : <p className="text-sm">No optional responses in this period.</p>}
+        </div>
+      </div>
+    </>}
+    <p className="text-sm mt-4"><a href="https://dashboard.razorpay.com/" target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">Verify payments in Razorpay ↗</a></p>
+  </Card>;
 }

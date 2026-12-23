@@ -1,5 +1,6 @@
 "use client";
 
+import CourseFeedback from "@/components/CourseFeedback";
 import { LINKS } from "@/lib/constants";
 import TrustStrip from "@/components/TrustStrip";
 import { useDisplayZone, type VisitorZone } from "@/components/visitor-zone";
@@ -8,7 +9,7 @@ import { COURSE_PAYMENT_PAGES, COURSE_PLANS, LIVE_COHORT, type CoursePlan } from
 function whatsappPayLink(planName: string, price: string) {
   const text =
     planName === "Live Cohort"
-      ? `Hi Rajinikanth, I want the January 2027 live cohort at ${price}. Please send the payment link.`
+      ? `Hi Rajinikanth, I want the 6 January 2027 live cohort at ${price}. Please send the payment link.`
       : `Hi Rajinikanth, I want ${planName} (${price}). Please send the payment link.`;
   return `${LINKS.whatsapp}?text=${encodeURIComponent(text)}`;
 }
@@ -24,6 +25,7 @@ function PayButton({ plan, zone, primary }: { plan: CoursePlan; zone: VisitorZon
   const payPage = COURSE_PAYMENT_PAGES[zone][plan.id];
   return (
     <a
+      data-track={payPage ? `Checkout: ${plan.id} (${zone})` : `WhatsApp: ${plan.id} fees`}
       href={payPage ?? whatsappPayLink(plan.name, price)}
       target="_blank"
       rel="noopener noreferrer"
@@ -177,6 +179,7 @@ export default function CoursePricing({ defaultZone, embedded = false }: Props =
       <div>
         {plans}
         {afterPay}
+        <CourseFeedback course="platform" />
         <p className="text-[13px] text-slate-600 mt-6">
           Questions about batch timing or the syllabus?{" "}
           <a
@@ -202,11 +205,12 @@ export default function CoursePricing({ defaultZone, embedded = false }: Props =
           <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-3">
             Start your MLOps, AIOps, LLMOps &amp; Agentic AI journey
           </h2>
-          <p className="text-slate-600">Live online · 150+ hours · 4 capstone projects · 1:1 mentorship</p>
+          <p className="text-slate-600">6 Jan 2027 · 6:30–7:30 AM IST · 4 capstone projects · 1:1 mentorship</p>
         </div>
 
         {plans}
         {afterPay}
+        <CourseFeedback course="platform" />
 
         <div className="mt-10">
           <TrustStrip />

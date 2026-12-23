@@ -21,7 +21,7 @@ export const COURSE_USD = { live: 599, recordings: 399 } as const;
 export const COURSE_INR = { live: 50000, recordings: 35000 } as const;
 
 export const LIVE_COHORT = {
-  startLabel: "January 2027",
+  startLabel: "6 January 2027",
 } as const;
 
 /**
@@ -43,7 +43,7 @@ export const COURSE_PLANS: CoursePlan[] = [
     tagline: "Live classes, 1:1 mentorship and job support",
     featured: true,
     includes: [
-      "January 2027 cohort · 4–5 months live · 150+ hours",
+      "6 January 2027 · 20 weeks · 6:30–7:30 AM IST",
       "Full path: DevOps, cloud AI, data, MLOps, LLMOps, agents, AIOps",
       "Lead mentor Rajinikanth · supportive trainers for gap modules and DevOps / cloud sessions",
       "1-on-1 mentorship, mock interviews, and job support",

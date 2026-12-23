@@ -100,7 +100,7 @@ const FAQS = [
   },
   {
     q: "How long is the complete job ready program?",
-    a: "The January 2027 cohort runs 4-5 months, Monday to Friday, 8:00 to 9:45 PM IST (14:30 to 16:15 UTC). Eleven modules, a build in every module, and 4 portfolio capstones. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
+    a: "The 20-week cohort starts 6 January 2027, Monday to Friday, 6:30 to 7:30 AM IST (01:00 to 02:00 UTC). Eleven modules, a build in every module, and 4 portfolio capstones. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
   },
   {
     q: "Is there a Masterclass completion certificate?",
@@ -116,7 +116,7 @@ const FAQS = [
   },
   {
     q: "Can I join from the USA or outside India?",
-    a: "Yes. Classes are live online, Monday to Friday 8:00 to 9:45 PM IST, which is 9:30 to 11:15 AM US Eastern and 6:30 to 8:15 AM US Pacific in winter (one hour later in US clock time from March to November), or 14:30 to 16:15 UTC. Every class is recorded, so you can catch up if the time does not suit you. The fee outside India is $599 live or $399 for recordings, paid securely through Razorpay.",
+    a: "Yes. Classes are live online, Monday to Friday, 6:30 to 7:30 AM IST. In January that is Sunday to Thursday in the Americas, 8 to 9 PM in New York, 7 to 8 PM in Mexico City and 5 to 6 PM in Los Angeles. London starts at 1 AM. Local times may change with daylight saving. Every class is recorded, so you can catch up if the time does not suit you. The fee outside India is $599 live or $399 for recordings, paid securely through Razorpay.",
   },
   {
     q: "What is the AI Platform Engineering course fee in India?",
@@ -312,7 +312,7 @@ export default async function MasterclassPage() {
                 {" "}· recordings{" "}
                 <span className="zone-in">₹{COURSE_INR.recordings.toLocaleString("en-IN")}</span>
                 <span className="zone-gl">${COURSE_USD.recordings}</span>
-                . {LIVE_COHORT.startLabel} cohort · 150+ hours · 4 capstones · mentorship.
+                . {LIVE_COHORT.startLabel} cohort · 20 weeks · 4 capstones · mentorship.
               </p>
               <dl className="mb-5 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">

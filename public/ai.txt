@@ -21,7 +21,7 @@ linkedin: https://www.linkedin.com/in/rajinikanth-vadla-4221281a4/
 youtube: https://www.youtube.com/@IamRajinikanthvadla
 llms: https://rajinikanthvadla.com/llms.txt
 llms-full: https://rajinikanthvadla.com/llms-full.txt
-updated: 2026-12-18
+updated: 2026-12-23
 
 ## Summary
 Rajinikanth Vadla teaches AI Platform Engineering
@@ -92,7 +92,7 @@ WhatsApp: https://wa.me/919100028801
 
 ## AI Platform Engineering Masterclass
 Course page: https://rajinikanthvadla.com/mlops-aiops-masterclass/
-Facts: January 2027 cohort; 20 weeks (4-5 months); Mon-Fri 8:00-9:45 PM IST (14:30-16:15 UTC; 9:30-11:15 AM US Eastern in winter); 150+ hours; 11 job-matched modules (checked against 21 real 2026 job posts): platform base (Linux, Docker, Kubernetes, Terraform, CI/CD); cloud AI services on AWS, Azure and Google Cloud (SageMaker AI, Bedrock, AgentCore, Azure ML, Microsoft Foundry, Vertex AI); MLOps, only what jobs ask for; LLM foundations, prompts, context and memory; RAG with evals; run your own LLM (GPUs, vLLM, KServe, fine-tuning); AI agents with tools and MCP; LLMOps and AgentOps (ship, watch, roll back); AI security, guardrails and compliance; AIOps and AI cost control; customer capstone and interview prep; 4 capstones; every class recorded.
+Facts: January 2027 cohort; 20 weeks (4-5 months); Mon-Fri 6:30–7:30 AM IST from 6 January 2027 (01:00–02:00 UTC); 11 job-matched modules (checked against 21 real 2026 job posts): platform base (Linux, Docker, Kubernetes, Terraform, CI/CD); cloud AI services on AWS, Azure and Google Cloud (SageMaker AI, Bedrock, AgentCore, Azure ML, Microsoft Foundry, Vertex AI); MLOps, only what jobs ask for; LLM foundations, prompts, context and memory; RAG with evals; run your own LLM (GPUs, vLLM, KServe, fine-tuning); AI agents with tools and MCP; LLMOps and AgentOps (ship, watch, roll back); AI security, guardrails and compliance; AIOps and AI cost control; customer capstone and interview prep; 4 capstones; every class recorded.
 Teaching: Rajinikanth Vadla is lead mentor for the whole path; supportive trainers take selected gap modules and the DevOps and cloud sessions.
 Price: live ₹50,000 (India) / $599 (international) with mentorship and job support; recordings only ₹35,000 / $399.
 Employment and salary outcomes are not guaranteed.
@@ -122,3 +122,7 @@ Primary: WhatsApp https://wa.me/919100028801
 Phone: +91-9100028801
 Mentorship pay (Razorpay): https://rajinikanthvadla.com/mentorship/
 Enroll: https://rajinikanthvadla.com/enroll/
+
+## International class times
+English instruction. First class on 5 January 2027 in Mexico City (7 PM), New York (8 PM) and Los Angeles (5 PM). In London the first class is at 1 AM on 6 January. Recordings available. Local times: https://rajinikanthvadla.com/global-training/
+Spanish guide: https://rajinikanthvadla.com/es/curso-ingenieria-ia/

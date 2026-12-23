@@ -164,7 +164,7 @@ export default function StudentGuidePage() {
             <div className="space-y-4">
               {[
                 { q: "Do I need ML experience?", a: "No. The course starts with DevOps fundamentals and builds up. But familiarity with Python helps." },
-                { q: "Can I do this while working?", a: "Yes. The live cohort runs Mon–Fri, 8:00–9:45 PM IST (evening). Or choose recordings and study at your pace." },
+                { q: "Can I do this while working?", a: "Yes. The live cohort runs Mon–Fri, 6:30–7:30 AM IST from 6 January 2027. Or choose recordings and study at your pace." },
                 { q: "What if I can't finish?", a: "You keep lifetime access to recordings. Pause and resume whenever you want." },
                 { q: "Will I get a job?", a: "We provide interview prep and connect you with companies. Your portfolio projects are your best job asset." },
                 { q: "Is this for freshers only?", a: "No. The course is designed for career changers, DevOps engineers moving to MLOps, and anyone learning production AI." },

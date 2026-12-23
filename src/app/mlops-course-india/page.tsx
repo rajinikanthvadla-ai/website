@@ -8,7 +8,7 @@ export default function MLOpsCourseIndiaPage() {
   return (
     <SeoAlias
       title="MLOps course in India"
-      message="The India cohort is the January 2027 masterclass. Lead mentor Rajinikanth Vadla with supportive trainers, the full path, ₹50,000. Recordings are ₹35,000. Evening classes are 8:00–9:45 PM IST."
+      message="The India cohort is the January 2027 masterclass. Lead mentor Rajinikanth Vadla with supportive trainers, the full path, ₹50,000. Recordings are ₹35,000. Classes run from 6:30 to 7:30 AM IST starting 6 January 2027."
       href="/mlops-aiops-masterclass/"
       cta="View the masterclass"
     />

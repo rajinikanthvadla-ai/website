@@ -1,3 +1,4 @@
+import CourseFeedback from "@/components/CourseFeedback";
 import PracticePreview from "@/components/course/PracticePreview";
 import Edition from "@/components/course/Edition";
 import type { Metadata } from "next";
@@ -414,6 +415,7 @@ export default async function FdeCoursePage() {
               </section>
             ) : null}
 
+            <CourseFeedback course="fde" />
             <section id="faq" className={`scroll-mt-24 ${COURSE_CARD}`}>
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-4">Frequently asked questions</h2>
               <div className="divide-y divide-slate-200 border border-slate-200">

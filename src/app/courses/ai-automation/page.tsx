@@ -1,3 +1,4 @@
+import CourseFeedback from "@/components/CourseFeedback";
 import PracticePreview from "@/components/course/PracticePreview";
 import Edition from "@/components/course/Edition";
 import type { Metadata } from "next";
@@ -463,6 +464,7 @@ export default function AIAutomationCoursePage() {
       </section>
 
       {/* FAQ */}
+      <CourseFeedback course="automation" />
       <section className="auto-section auto-section--faq" id="faq">
         <div className="auto-page-col max-w-3xl">
           <div className="auto-section-head !mb-10">

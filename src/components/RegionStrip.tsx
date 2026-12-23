@@ -10,7 +10,7 @@ const DISMISS_KEY = "rv-region-strip-dismissed";
 const HIDE_ON = [/^\/admin/, /^\/mlops-aiops-masterclass/, /^\/student-feedback/, /^\/enroll/, /^\/whiteboard/, /^\/courses\/fde/];
 
 /**
- * "In the UK? Live class is 2:30 PM your time" strip for visitors outside India.
+ * "In the UK? See your local class time" strip for visitors outside India.
  * Uses the browser time zone only (no IP lookup), suggests the country page, never redirects.
  */
 export default function RegionStrip() {
@@ -30,11 +30,11 @@ export default function RegionStrip() {
   }, []);
 
   if (!found || closed) return null;
-  if (HIDE_ON.some((r) => r.test(pathname)) || pathname.startsWith("/global-training")) return null;
+  if (HIDE_ON.some((r) => r.test(pathname)) || pathname.startsWith("/es/") || pathname.startsWith("/global-training")) return null;
 
   const label = MARKET_LABELS[found.slug];
   const t = liveClassTimes(found.tz);
-  const when = t.fit === "Overnight: use recordings" ? "overnight for you, so most people use the recordings" : `${t.start} your time (${t.days})`;
+  const when = `${t.start} your time (${t.days})${t.fit.startsWith("Overnight") ? ". Recordings available" : ""}`;
 
   function dismiss() {
     setClosed(true);
@@ -50,8 +50,8 @@ export default function RegionStrip() {
       <p>
         <span aria-hidden>{label.flag}</span> In {label.name}? Live class is {when}
         {label.fee ? `, about ${label.fee}` : ""}.{" "}
-        <Link href="/mlops-aiops-masterclass/#class-times" className="region-strip-link" data-track={`Region strip: ${found.slug}`}>
-          AI Platform Engineering Masterclass for {label.name} →
+        <Link href={found.slug === "mexico" ? "/es/curso-ingenieria-ia/" : "/global-training/"} className="region-strip-link" data-track={`Region strip: ${found.slug}`}>
+          {found.slug === "mexico" ? "Ver horarios y precios en español" : "See local dates and fees"} →
         </Link>
       </p>
       <button type="button" className="region-strip-close" aria-label="Hide" onClick={dismiss}>

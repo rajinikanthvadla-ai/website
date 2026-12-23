@@ -66,7 +66,7 @@ export default function MasterclassPath() {
     <CourseCurriculum
       modules={MODULES}
       phases={MLOPS_PHASES}
-      subline={`${MODULES.length} modules · 150+ hours · ${MODULES.reduce((sum,m) => sum + (m.labs?.length ?? 0), 0)} hands-on labs · 4 capstones`}
+      subline={`${MODULES.length} modules · 20 weeks · ${MODULES.reduce((sum,m) => sum + (m.labs?.length ?? 0), 0)} hands-on labs · 4 capstones`}
       extra={<CloudTable />}
     />
   );

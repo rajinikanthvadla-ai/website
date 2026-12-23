@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://rajinikanthvadla.com";
   // Omit lastmod when a page has no reliable content date.
-  const courseUpdate = "2026-12-22";
+  const courseUpdate = "2026-12-23";
   // Real content dates for money pages. A build-time "now" on every URL teaches Google to ignore lastmod.
   const pricing = new Date(PRICING_LAST_UPDATED).toISOString();
   const articles = await getAllArticles();
@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/syllabus/`, lastModified: pricing, changeFrequency: "weekly", priority: 0.98 },
     { url: `${base}/interview-questions/`, changeFrequency: "weekly", priority: 0.96 },
     { url: `${base}/courses/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/enroll/`, lastModified: pricing, changeFrequency: "daily", priority: 0.99 },
+    { url: `${base}/enroll/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
     { url: `${base}/refund-policy/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/work-with-me/`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/projects/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.93 },
@@ -36,9 +36,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/courses/fde/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
     { url: `${base}/courses/ai-automation/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
     { url: `${base}/mlops-aiops-masterclass/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },
-    { url: `${base}/global-training/`, changeFrequency: "weekly", priority: 0.97 },
+    { url: `${base}/es/curso-ingenieria-ia/`, lastModified: courseUpdate },
+    { url: `${base}/global-training/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.97 },
     { url: `${base}/free-career-call/`, lastModified: courseUpdate, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/privacy-policy/`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/privacy-policy/`, lastModified: courseUpdate, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms/`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/resume-prep/`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/genai-course/`, changeFrequency: "daily", priority: 0.96 },
