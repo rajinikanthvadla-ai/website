@@ -84,7 +84,7 @@ export default function CourseCurriculum({
   labsLabel = "Hands-on labs",
   extra,
 }: Props) {
-  const [expanded, setExpanded] = useState<number[]>([modules[0]?.n]);
+  const [expanded, setExpanded] = useState<number[]>(modules[0]?.brief ? [] : [modules[0]?.n]);
   const [q, query] = useState("");
   const [closedMatches, setClosedMatches] = useState<number[]>([]);
   const [projects, mode] = useState(false);

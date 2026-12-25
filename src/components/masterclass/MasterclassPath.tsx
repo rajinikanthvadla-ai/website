@@ -64,7 +64,7 @@ function CloudTable() {
 /** AI Platform masterclass curriculum on the shared course template. */
 export default function MasterclassPath() {
   return (
-    <>
+    <div className="platformReader">
     <div className="labJourney">
       <div className="labHeader"><div><small>AI PLATFORM ENGINEERING</small>
         <h2>Five months. One incident platform.</h2></div>
@@ -84,6 +84,6 @@ export default function MasterclassPath() {
       subline={`${MODULES.length} modules · 20 teaching weeks · ${MODULES.reduce((sum,m) => sum + (m.labs?.length ?? 0), 0)} hands-on labs · 4 capstones`}
       extra={<details className="labCloud"><summary>Compare AWS, Azure and Google Cloud services</summary><CloudTable /></details>}
     />
-    </>
+    </div>
   );
 }
