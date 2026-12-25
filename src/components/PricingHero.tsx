@@ -13,7 +13,7 @@ export default function PricingHero() {
             Master MLOps, AIOps & AI Agents
           </h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed">
-            4–5 month live masterclass from DevOps through production AI systems. 150+ hours of hands-on training. Choose your learning style.
+            Five months, 11 modules and four projects. Choose live classes with mentorship or learn from the recordings.
           </p>
           <p className="text-blue-200 text-sm mt-4">
             Pricing updated {new Date(PRICING_LAST_UPDATED).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
@@ -44,7 +44,7 @@ export default function PricingHero() {
 
             <ul className="space-y-3 mb-8">
               {[
-                "4–5 months live online",
+                "5 months live online",
                 "1-on-1 mentorship",
                 "150+ hands-on hours",
                 "4 capstone projects",

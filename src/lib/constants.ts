@@ -3,7 +3,7 @@ import siteSettings from "../../content/site-settings.json";
 /** Years of experience, e.g. "8+". Edit in /admin > Settings; pulled in at every deploy (scripts/sync-site-settings.mjs). */
 export const YEARS_EXPERIENCE: string = siteSettings.years_experience || "8+";
 
-export const MLOPS_MASTERCLASS_DURATION = "4-5 months";
+export const MLOPS_MASTERCLASS_DURATION = "5 months";
 export const AI_AUTOMATION_DURATION = "2 months";
 export const AI_AUTOMATION_PRICE = "₹20,000";
 export const AI_AUTOMATION_PRICE_NOTE = "One-time · Lifetime recording access included";
@@ -142,7 +142,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         label: "MLOps · AIOps Masterclass",
         href: "/mlops-aiops-masterclass",
-        description: "4-5 months · job ready with placement support",
+        description: "5 months · job ready with placement support",
       },
       { label: "Full syllabus", href: "/syllabus", description: "Module-by-module breakdown" },
       { label: "All programs", href: "/courses", description: "Compare every cohort" },
@@ -399,7 +399,7 @@ export {
 export const MLOPS_CAPSTONE_PROJECTS = [
   {
     title: "Self-healing MLOps pipeline",
-    desc: "A model that retrains on new data, goes live only if it beats the current one, and rolls back on drift.",
+    desc: "A model that retrains on new data, passes a release gate and rolls back if measured quality drops.",
     stack: ["DVC", "Airflow", "MLflow", "Evidently", "Kubernetes"],
   },
   {
@@ -621,11 +621,11 @@ export const HOME_PAGE_FAQS = [
   },
   {
     q: "Which course should I pick?",
-    a: "Choose the AI Platform Engineering Masterclass for a 4–5 month job-ready path (MLOps, AIOps, LLMOps, Agents, FDE). Choose Forward Deployed AI Engineering for the recorded, self-paced customer-problem-to-production course. Choose AI Automation for a 2-month enterprise agents path. Not sure? Message on WhatsApp.",
+    a: "Choose the AI Platform Engineering Masterclass for a five-month job-ready path (MLOps, AIOps, LLMOps, Agents, FDE). Choose Forward Deployed AI Engineering for the recorded, self-paced customer-problem-to-production course. Choose AI Automation for a 2-month enterprise agents path. Not sure? Message on WhatsApp.",
   },
   {
     q: "What does the masterclass include?",
-    a: "Rajinikanth Vadla's flagship masterclass is a 4–5 month live job-ready program with mentorship and job support, or a recordings-only track. Covers AI Platform Engineering with MLOps, LLMOps, AIOps, AI Agents and FDE. 150+ hours, 4 capstone projects. Pricing: https://rajinikanthvadla.com/enroll/",
+    a: "Rajinikanth Vadla's flagship masterclass is a five-month live job-ready program with mentorship and job support, or a recordings-only track. Covers AI Platform Engineering with MLOps, LLMOps, AIOps, AI Agents and FDE. 49 hands-on labs, 4 capstone projects. Pricing: https://rajinikanthvadla.com/enroll/",
   },
   {
     q: "What is the AI Automation course?",
@@ -824,7 +824,7 @@ export const STRUCTURED_DATA = {
     ],
     image: "https://rajinikanthvadla.com/assets/og-image.jpg",
     description:
-      "AI Platform Engineering course by Rajinikanth Vadla. Live online path through servers, DevOps, AWS Azure and GCP for AI, data, MLOps, private LLMOps, agents, and AIOps. Rajinikanth Vadla is lead mentor for the whole path; supportive trainers take selected gap modules and the DevOps and cloud sessions. Starts 6 January 2027 at 6:30 AM IST, 20 weeks, 4 capstone projects. India ₹50,000 live or ₹35,000 recordings. Outside India $599 live or $399 recordings.",
+      "AI Platform Engineering course by Rajinikanth Vadla. Live online path through servers, DevOps, AWS Azure and GCP for AI, data, MLOps, private LLMOps, agents, and AIOps. Rajinikanth Vadla teaches all AI modules, including ML deployment, GPU infrastructure, Amazon Bedrock Knowledge Bases, Strands Agents SDK, AgentCore and Microsoft Foundry. Supporting trainers cover DevOps, Kubernetes and Backstage. Starts 6 January 2027 at 6:30 AM IST, 5 months, 4 capstone projects. India ₹50,000 live or ₹35,000 recordings. Outside India $599 live or $399 recordings.",
     url: "https://rajinikanthvadla.com/mlops-aiops-masterclass/",
     courseMode: "online",
     isAccessibleForFree: false,
@@ -869,7 +869,7 @@ export const STRUCTURED_DATA = {
         courseMode: "online",
         inLanguage: "en",
         startDate: "2027-01-06",
-        duration: "P20W",
+        duration: "P5M",
         courseSchedule: {
           "@type": "Schedule",
           repeatFrequency: "Weekly",

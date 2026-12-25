@@ -133,7 +133,7 @@ export default function EnrollPage() {
                 <tbody>
                   {[
                     { feature: "Price", live: <CoursePrice plan="live" />, recordings: <CoursePrice plan="recordings" /> },
-                    { feature: "Duration", live: "4–5 months live", recordings: "Self-paced" },
+                    { feature: "Duration", live: "5 months live", recordings: "Self-paced" },
                     { feature: "Live Classes", live: "✓ Yes", recordings: "✗ No" },
                     { feature: "Mentorship", live: "✓ 1-on-1", recordings: "✗ No" },
                     { feature: "Job Support", live: "✓ Yes", recordings: "✗ No" },

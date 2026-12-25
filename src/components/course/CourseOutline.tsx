@@ -8,6 +8,7 @@ import { TOOL_LOGOS } from "@/lib/tool-logos";
 /** One module (or week) in the shared course curriculum. Every page maps its own syllabus data into this. */
 export type CourseModule = {
   n: number;
+  brief?: {lead:string; question:string; why:string; terms:string[][]; test:string; review:string};
   title: string;
   /** Optional phase number, matched against `phases`. */
   phase?: number;
@@ -91,6 +92,7 @@ export default function CourseCurriculum({
   const filtered = modules.filter((m) =>
     [
       m.title,
+      ...(m.brief ? [m.brief.lead,m.brief.why,m.brief.question,m.brief.test,m.brief.review,...m.brief.terms.flat()] : []),
       m.summary,
       phases?.find(p => p.phase === m.phase)?.label,
       m.when,
@@ -141,9 +143,23 @@ export default function CourseCurriculum({
       const id = location.hash.match(/^#module-(\d+)$/);
       if (id && modules.some((m) => m.n === +id[1])) go(+id[1]);
     }
+    // A search may hide the current module. Its link still needs to clear the
+    // filter when the URL already contains that fragment.
+    function replay(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      const link = e.target instanceof Element ? e.target.closest("a") : null;
+      if (link && location.hash.startsWith("#module-") && link.getAttribute("href") === location.hash) {
+        e.preventDefault();
+        jump();
+      }
+    }
     jump();
     window.addEventListener("hashchange", jump);
-    return () => window.removeEventListener("hashchange", jump);
+    document.addEventListener("click", replay);
+    return () => {
+      window.removeEventListener("hashchange", jump);
+      document.removeEventListener("click", replay);
+    };
   }, [modules]);
   function highlight(s: string) {
     const start = term ? s.toLowerCase().indexOf(term) : -1;
@@ -209,11 +225,18 @@ export default function CourseCurriculum({
                 </button>
               </h3>
               <div className="outlineContent" id={"content-" + m.n} hidden={projects || !open}>
-                <div className="outlineOutcome">
+                {m.brief ? <div className="labStory">
+                  <div className="labByline">{highlight(m.brief.lead)} · {m.when}</div>
+                  <p className="labQuestion">{highlight(m.brief.question)}</p>
+                  <p>{highlight(m.brief.why)}</p>
+                  {m.build && <div className="labShip"><strong>What you ship</strong><p>{highlight(m.build.text)}</p></div>}
+                  <h4>How you build it</h4>
+                  {m.summary && <p>{highlight(m.summary)}</p>}
+                </div> : <div className="outlineOutcome">
                   {phase && <span>Phase {phase.phase} · {highlight(phase.label)}</span>}
                   {m.build && <p><strong>{m.build.label}</strong> {highlight(m.build.text)}</p>}
                   {m.summary && <p>{highlight(m.summary)}</p>}
-                </div>
+                </div>}
                 <ol aria-label={learnLabel} className="lessonList">
                   {m.topics?.length ? m.topics.map((t,i) => (
                     <li key={i}>
@@ -237,6 +260,12 @@ export default function CourseCurriculum({
                     </li>
                   ))}
                 </ol>
+                {m.brief && <div className="labChecks">
+                  <h4>Key terms</h4>
+                  <dl>{m.brief.terms.map(([word,meaning])=><div key={word}><dt>{highlight(word)}</dt><dd>{highlight(meaning)}</dd></div>)}</dl>
+                  <h4>How you prove it works</h4><p>{highlight(m.brief.test)}</p>
+                  <div className="labDecision"><strong>Architecture review</strong><p>{highlight(m.brief.review)}</p></div>
+                </div>}
                 {!!m.tools?.length && <div className="outlineTools">
                   <h4>Tools &amp; skills</h4>
                   <ul>{m.tools.map(t => <ToolChip key={t} tool={t} />)}</ul>

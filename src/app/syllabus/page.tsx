@@ -51,7 +51,7 @@ const courseListSchema = {
     {
       "@type": "ListItem",
       position: 1,
-      name: "MLOps, AIOps, LLMOps, AgenticOps & FDE Masterclass Syllabus",
+      name: "AI Platform Engineering Masterclass Syllabus",
       url: `${SITE.url}/mlops-aiops-masterclass/#full-syllabus`,
     },
     {
@@ -70,21 +70,20 @@ const courseListSchema = {
 };
 
 export default function SyllabusPage() {
-  // One syllabus per course, kept on that course's own page. This hub only links to them,
-  // so module content is never duplicated or out of sync.
+  // The flagship curriculum shares its source and module links with the course page.
   const courses = [
     {
       id: "masterclass",
       badge: "Flagship · live",
       title: "AI Platform Engineering Masterclass",
-      detail: `${MLOPS_MASTERCLASS_DURATION} · ${MLOPS_MASTERCLASS_SYLLABUS.length} modules · MLOps, AIOps, LLMOps, AgenticOps`,
+      detail: `${MLOPS_MASTERCLASS_DURATION} · ${MLOPS_MASTERCLASS_SYLLABUS.length} modules · ML deployment, GPU infrastructure, Bedrock, Strands and AgenticOps`,
       price: (
         <>
           <CoursePrice plan="live" /> live · <CoursePrice plan="recordings" />{" "}
           recordings only
         </>
       ),
-      href: "/mlops-aiops-masterclass/#full-syllabus",
+      href: "#full-syllabus",
     },
     {
       id: "automation",

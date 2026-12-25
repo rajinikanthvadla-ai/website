@@ -5,7 +5,7 @@ import { MLOPS_MASTERCLASS_SYLLABUS } from "./masterclass-outline";
 export const masterclassSchema = {
   ...STRUCTURED_DATA.course,
   name: "AI Platform Engineering Masterclass",
-  teaches: [...STRUCTURED_DATA.course.teaches, "AgenticOps"],
+  teaches: [...STRUCTURED_DATA.course.teaches, "AgenticOps", "GPU infrastructure and CUDA", "Amazon Bedrock Knowledge Bases", "Microsoft Foundry", "Amazon Bedrock AgentCore", "Strands Agents SDK", "ML model deployment"],
   description: STRUCTURED_DATA.course.description.replace("private LLMOps, agents", "LLMOps, Agentic AI, AgenticOps"),
   syllabusSections: MLOPS_MASTERCLASS_SYLLABUS.map((m) => ({
     "@type": "Syllabus",

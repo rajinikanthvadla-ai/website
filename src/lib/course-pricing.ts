@@ -43,9 +43,9 @@ export const COURSE_PLANS: CoursePlan[] = [
     tagline: "Live classes, 1:1 mentorship and job support",
     featured: true,
     includes: [
-      "6 January 2027 · 20 weeks · 6:30–7:30 AM IST",
+      "6 January 2027 · 5 months · 6:30–7:30 AM IST",
       "Full path: DevOps, cloud AI, data, MLOps, LLMOps, agents, AIOps",
-      "Lead mentor Rajinikanth · supportive trainers for gap modules and DevOps / cloud sessions",
+      "AI modules taught by Rajinikanth · DevOps, Kubernetes and Backstage with supporting trainers",
       "1-on-1 mentorship, mock interviews, and job support",
       "4 capstone projects · lifetime recording access",
     ],

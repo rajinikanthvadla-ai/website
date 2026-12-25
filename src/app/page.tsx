@@ -1,6 +1,7 @@
 import { masterclassSchema } from "@/lib/masterclass-schema";
 import { Call, Cover } from "@/components/course/Edition";
 import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/Icons";
+import CohortClock from "@/components/masterclass/CohortClock";
 import { CoursePrice } from "@/components/LocalPrice";
 
 import Image from "next/image";
@@ -92,10 +93,11 @@ function HeroSection() {
     <section className="rv-home-hero">
       <div className="rv-home-inner">
         <div className="rv-hero-copy">
-          <p className="rv-overline"><span className="rv-live-dot" /> 6 JAN 2027 · 6:30 AM IST · 20 WEEKS</p>
+          <p className="rv-overline"><span className="rv-live-dot" /> 5 MONTHS · LIVE ONLINE · 4 CAPSTONES</p>
           <h1>AI Platform <br/>Engineering <br/><span>Masterclass</span></h1>
-          <p className="rv-hero-description">Deploy a private LLM on Kubernetes. Build an AI agent that investigates incidents. Learn how to run both in production with Rajinikanth Vadla.</p>
+          <p className="rv-hero-description">Train and deploy ML models, run private LLMs on GPUs and code agents with Amazon Bedrock AgentCore. Rajinikanth Vadla teaches the AI modules.</p>
           <div className="rv-topics">{STACK.map(([x,n]) => <a href={"/mlops-aiops-masterclass/#module-"+n} key={x}>{x}</a>)}</div>
+          <CohortClock home />
           <div className="rv-hero-actions">
             <Link href="/mlops-aiops-masterclass/" className="notion-btn notion-btn--accent">Explore masterclass <span aria-hidden="true">→</span></Link>
             <Call/>

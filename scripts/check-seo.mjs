@@ -84,3 +84,13 @@ for (const route of ["/global-training/", "/es/curso-ingenieria-ia/"]) {
 const live = page(origin + "/mlops-aiops-masterclass/");
 for (const id of ["full-syllabus", "recording-plan", "free-preview"]) assert(live.includes(`id="${id}"`));
 assert(live.includes("2027-01-06") && !/9:45 PM IST|Mon-Fri evenings IST|20:00-21:45/.test(live), "Check live class start time");
+
+for (const path of ["/mlops-aiops-masterclass/", "/syllabus/"]) {
+  const html = page(origin+path);
+  for(const term of ["XGBoost","Amazon Bedrock Knowledge Bases","AgentCore Runtime","Strands Agents SDK","Azure AI Foundry","Backstage","CUDA","DCGM","Architecture review","/ai-platform-engineering-syllabus.pdf"]){
+    assert(html.includes(term), path + " missing " + term);
+  }
+  for(let n=1;n<=11;n++) assert(html.includes('id="module-'+n+'"'), "Missing module "+n);
+}
+assert(live.includes("P5M") && live.includes("2027-01-06T06:30:00+05:30"), "Check cohort dates");
+assert(read("ai-platform-engineering-syllabus.pdf").startsWith("%PDF"), "Missing PDF");

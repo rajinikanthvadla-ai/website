@@ -1,3 +1,4 @@
+import CourseGuide from "./CourseGuide";
 import PracticePreview from "@/components/course/PracticePreview";
 import Edition from "@/components/course/Edition";
 
@@ -24,15 +25,11 @@ const ENROLL_INCLUDES = [
 
 /** AI Platform masterclass header + curriculum on the shared course template. */
 export default function MasterclassCourseShell() {
-  const labs = MLOPS_MASTERCLASS_SYLLABUS.reduce(
-    (n, m) => n + m.sections.filter((s) => s.lab).length,
-    0,
-  );
   const card = (
     <CourseEnrollCard
       badge={`Live cohort · ${LIVE_COHORT.startLabel}`}
       title="Enroll in the Masterclass"
-      sub="20 weeks live · recordings included"
+      sub="5 months live · recordings included"
       price={<CoursePrice plan="live" />}
       subPrice={
         <>
@@ -76,8 +73,9 @@ export default function MasterclassCourseShell() {
   return (
     <div>
       <Edition course={0} />
-      <PracticePreview course="platform" />
+      <CourseGuide />
       <CourseCurriculumLayout curriculum={<MasterclassPath />} card={card} />
+      <PracticePreview course="platform" />
     </div>
   );
 }

@@ -46,13 +46,13 @@ export const CLOUD_AI_SERVICE_MAP: CloudServiceRow[] = [
 
 export const MLOPS_PHASES: { phase: MasterclassPhase; label: string; weeks: string; tagline: string }[] = [
   { phase: 1, label: "DevOps and cloud AI", weeks: "Weeks 1-3", tagline: "Kubernetes, Terraform, CI/CD, and the AI services on AWS, Azure and Google Cloud." },
-  { phase: 2, label: "MLOps", weeks: "Weeks 4-5", tagline: "A model that retrains, gets promoted only if it is better, and rolls back on drift." },
+  { phase: 2, label: "MLOps", weeks: "Weeks 4-5", tagline: "A versioned model with quality checks before rollout and a tested rollback plan." },
   { phase: 3, label: "LLMOps", weeks: "Weeks 6-12", tagline: "LLM basics, RAG with evals, and your own private LLM on GPUs." },
   { phase: 4, label: "AgentOps and AIOps", weeks: "Weeks 13-20", tagline: "Agents with MCP, LLMOps in production, security, AIOps, capstone and interview prep." },
 ];
 
 export const MLOPS_PROGRAM_OVERVIEW =
-  "Rajinikanth Vadla is your lead mentor for the whole path. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. The syllabus was checked against 21 real 2026 job posts for MLOps, LLMOps and AI platform roles in India, the US, the UK and Singapore, and every module maps to skills those posts ask for. You learn the platform and MLOps in five focused weeks, then spend most of the course on LLM systems, RAG, private model serving, agents, evaluation, security and AIOps. You finish with a working build in every module, 4 portfolio capstones, and interview practice for MLOps, LLMOps, AI platform and AI agent roles.";
+  "Follow one incident from a raw alert to a model prediction, a cited answer and a human-approved action. Over five months you train and deploy ML models, run a private LLM on GPUs and operate agents with measurable safety and cost limits. You leave with four projects and the evidence behind your design decisions.";
 
 export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
@@ -161,12 +161,12 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
   {
     module: 3,
     phase: 2,
-    title: "MLOps: only what jobs ask for",
+    title: "MLOps: training and production deployment",
     duration: "Weeks 4-5",
     summary:
-      "You can take a model from a notebook to production and keep it healthy: versioned data, a scheduled pipeline, tracked experiments, a registry, serving, automatic retraining, and rollback when quality drops. One tool per skill, the ones MLOps job posts name most.",
+      "You can take a model from a notebook to production and keep it healthy: versioned data, a scheduled pipeline, tracked experiments, a registry, serving, automatic retraining, and rollback when quality drops.",
     tools: ["MLOps", "SageMaker Pipelines", "DVC", "Data validation", "Databricks", "PySpark", "Feature store", "Feast", "Airflow", "Kubeflow Pipelines", "MLflow", "Model registry", "FastAPI", "Batch inference", "Champion-challenger", "Canary", "Evidently", "Drift detection"],
-    build: "A model that retrains on new data, goes live only if it beats the current one, and rolls back on drift",
+    build: "A deployed classifier with a critical-incident recall check and a tested rollback plan",
     cloud: { aws: ["SageMaker Pipelines", "SageMaker Model Registry", "SageMaker Model Monitor"], azure: ["Azure ML pipelines", "Azure ML registry", "Managed online endpoints"], gcp: ["Vertex AI Pipelines", "Vertex AI Model Registry", "Vertex AI Model Monitoring"] },
     sections: [
       {
@@ -188,7 +188,7 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
       },
       {
         title: "Experiments and model registry",
-        items: ["Track runs and metrics in MLflow", "Register model versions and promote them by stage", "Run the same pipeline on SageMaker Pipelines with SageMaker Model Registry"],
+        items: ["Track runs and metrics in MLflow", "Register model versions and promote a tested model using a registry alias", "Run the same pipeline on SageMaker Pipelines with SageMaker Model Registry"],
         lab: true,
       },
       {
@@ -484,12 +484,12 @@ export const MLOPS_MASTERCLASS_SYLLABUS: MasterclassModule[] = [
 
 export const MLOPS_PROGRAM_INCLUDES = [
   { label: "Live classes", value: "6 January 2027, Mon–Fri 6:30–7:30 AM IST" },
-  { label: "Training", value: "150+ hours hands-on" },
+  { label: "Training", value: "Five months with 20 teaching weeks and project reviews" },
   { label: "Projects", value: "4 portfolio capstones + a build in every module" },
   { label: "Lead mentor", value: "Rajinikanth Vadla · mentorship included" },
   {
     label: "Supportive trainers",
-    value: "Selected gap modules, plus DevOps and cloud sessions",
+    value: "DevOps, Kubernetes, Terraform and Backstage foundations",
   },
   { label: "Career support", value: "Resume, mock interviews, and placement help" },
 ];
@@ -498,7 +498,7 @@ export const MLOPS_PREREQUISITES = [
   "Basic programming knowledge (Python helps)",
   "Software development concepts",
   "Command line familiarity",
-  "Freshers can join; note that most hiring posts still ask for 3+ years of experience",
+  "Comfort reading logs and making a small change to a Python service",
 ];
 
 export const MLOPS_TARGET_AUDIENCE = [

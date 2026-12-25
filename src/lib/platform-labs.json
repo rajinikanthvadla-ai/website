@@ -1,0 +1,443 @@
+[
+  {
+    "title": "DevOps, Kubernetes and Backstage",
+    "summary": "Package an API, automate a release and give the next team a repeatable deployment path.",
+    "build": "A Backstage template that creates a deployable Kubernetes service",
+    "tools": [
+      "Backstage",
+      "Software Templates",
+      "Developer portal"
+    ],
+    "extra": [
+      {
+        "title": "Backstage developer portal and self-service delivery",
+        "items": [
+          "Register a service, its owner and its documentation in the Backstage catalog.",
+          "Create a Software Template that scaffolds an API repository with CI checks and a Helm chart.",
+          "Generate a second service, deploy it to a test namespace and verify readiness and rollback."
+        ],
+        "lab": true
+      }
+    ],
+    "brief": {
+      "lead": "Supporting trainers · DevOps and platform engineering",
+      "question": "Your API passes every test on a laptop. Why does it return errors for the first 40 seconds after a Kubernetes rollout?",
+      "why": "Learn how Linux processes, container images and Kubernetes services turn code into a running API. A model may need time to load weights before it can answer. Routing traffic too soon creates avoidable failures.",
+      "test": "Ship a deliberately slow version. Record errors before and after fixing readiness. A teammate must redeploy the prior image from the instructions alone.",
+      "review": "Would you keep a warm replica for a rarely used model? Compare idle cost, startup time and your recovery target before choosing.",
+      "terms": [
+        [
+          "Readiness",
+          "Can this instance take traffic?"
+        ],
+        [
+          "GitOps",
+          "Reconcile the cluster with reviewed configuration in Git."
+        ],
+        [
+          "Rollback",
+          "Restore a known working release and verify its behavior."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Amazon Bedrock, Microsoft Foundry and Vertex AI",
+    "summary": "Deploy a hosted model and compare how three clouds handle identity, data boundaries and requests.",
+    "build": "A cloud model API with a tested provider adapter and access policy",
+    "tools": [
+      "Azure AI Foundry",
+      "Bedrock Converse",
+      "Microsoft Foundry Agent Service"
+    ],
+    "extra": [
+      {
+        "title": "Bedrock and Azure AI Foundry model endpoints",
+        "items": [
+          "Use a scoped AWS role to call the Amazon Bedrock Converse API. Record tokens, latency and failures.",
+          "Deploy a model in Microsoft Foundry (formerly Azure AI Foundry). Call the endpoint using an Azure identity and compare its response with Bedrock.",
+          "Compare the same task on Vertex AI. Test a rate limit and a denied request without falling back to an unapproved region."
+        ],
+        "lab": true
+      }
+    ],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "A customer can use hosted models for public data. What happens when the same request contains internal incident details?",
+      "why": "Separate training, inference and storage. A managed service handles parts of the infrastructure, while your team still owns data access, credentials, budgets and fallback behavior.",
+      "test": "Demonstrate one working provider and one simulated outage. A restricted request must stay blocked even when the primary provider fails.",
+      "review": "Choose hosted or private inference for each data class. Account for provider outages, identity boundaries, exit costs and the team that will support it.",
+      "terms": [
+        [
+          "IAM",
+          "Rules defining who can use a resource and how."
+        ],
+        [
+          "Quota",
+          "A provider limit on request rate or capacity."
+        ],
+        [
+          "Adapter",
+          "Code that translates one API contract into another."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Train, deploy and monitor real ML models",
+    "summary": "Compare a logistic regression baseline with XGBoost, then deploy the selected classifier behind a versioned API.",
+    "build": "A live prediction API with model versioning, release gates and rollback",
+    "tools": [
+      "scikit-learn",
+      "Logistic regression",
+      "XGBoost",
+      "FastAPI",
+      "KServe",
+      "Precision and recall"
+    ],
+    "extra": [
+      {
+        "title": "Train two incident classifiers from labeled data",
+        "items": [
+          "Use a labeled incident dataset. Split by time, remove information recorded after resolution and fit preprocessing on training data only.",
+          "Train logistic regression and XGBoost models. Compare precision, recall, confusion matrices and the cost of missing a critical incident.",
+          "Choose a threshold on validation data. Evaluate once on held-out incidents and record the run in MLflow."
+        ],
+        "lab": true
+      },
+      {
+        "title": "From the training run to a Kubernetes prediction endpoint",
+        "items": [
+          "Save preprocessing with the model, register the artifact and validate the input schema in FastAPI.",
+          "Containerize the service. Deploy it on Kubernetes, call POST /predict and compare its result with the offline prediction for the same features.",
+          "Introduce a bad candidate. Stop promotion if critical-incident recall regresses. Shift traffic back to the known-good model and verify recovery."
+        ],
+        "lab": true
+      }
+    ],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "A new incident classifier is more accurate overall. Why might it still be unsafe to release?",
+      "why": "MLOps connects training data, experiments, deployment and monitoring. A classifier that misses rare critical incidents can make the whole platform less reliable even when average accuracy rises.",
+      "test": "Give the candidate higher overall accuracy but worse critical recall. The release must stop. Replay a failing release and restore the previous version.",
+      "review": "Labels arrive two weeks late. Which early signals justify freezing promotion? Which need confirmed outcomes? Name the person authorized to override the gate.",
+      "terms": [
+        [
+          "Recall",
+          "Share of true critical incidents the classifier catches."
+        ],
+        [
+          "Drift",
+          "A change in inputs or behavior compared with a baseline."
+        ],
+        [
+          "Registry",
+          "A catalog of versioned models and release metadata."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "LLM foundations, prompts and memory",
+    "summary": "Trace how tokens become an answer. Control context, structured output, cost and session state.",
+    "build": "An incident briefing API with a token budget and validated JSON",
+    "tools": [],
+    "extra": [],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "A chat assistant changes its answer on retry and forgets the incident after a restart. What belongs in the model and what belongs in the application?",
+      "why": "A language model generates tokens from context. Application code must decide which evidence enters the prompt, what persists between requests and which outputs downstream tools can trust.",
+      "test": "Restart the service, then reopen an incident as its owner and as another user. Recover authorized history only. Reject invalid JSON without starting any action.",
+      "review": "Which facts should expire, which must remain traceable and which must never reach a hosted model? Explain the retention and deletion choices.",
+      "terms": [
+        [
+          "Token budget",
+          "A limit on input and output length per request."
+        ],
+        [
+          "Schema",
+          "The required fields, types and allowed values."
+        ],
+        [
+          "Session state",
+          "Information the application carries between requests."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "RAG and Amazon Bedrock Knowledge Bases",
+    "summary": "Build a searchable runbook library and check whether each answer cites the correct version.",
+    "build": "A knowledge base that cites approved evidence or reports what is missing",
+    "tools": [
+      "Amazon Bedrock Knowledge Bases",
+      "S3",
+      "Azure AI Search"
+    ],
+    "extra": [
+      {
+        "title": "Build a Bedrock knowledge base from runbooks",
+        "items": [
+          "Connect an S3 data source, choose chunking and an embedding model, and sync to a vector index.",
+          "Compare retrieval alone with RetrieveAndGenerate. Check citations and restrict retrieval to permitted documents.",
+          "Change a runbook, resync it and test stale answers, conflicting instructions and missing evidence. Compare with Azure AI Search."
+        ],
+        "lab": true
+      }
+    ],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "Two runbooks disagree on the recovery command. How does an assistant decide what to cite, when to ask and when to stop?",
+      "why": "Retrieval-augmented generation (RAG) finds relevant passages before a model answers. A fluent answer is risky if it uses an obsolete procedure or exposes a document the operator cannot read.",
+      "test": "Remove the only approved procedure. The assistant must state that evidence is missing. Restore it and verify the cited revision supports the recommended step.",
+      "review": "A retrieval change improves recall but doubles latency. Decide whether reranking belongs on every request and show the benefit for difficult queries.",
+      "terms": [
+        [
+          "Embedding",
+          "A numeric representation used for similarity search."
+        ],
+        [
+          "Recall at k",
+          "How much relevant evidence appears in the first k results."
+        ],
+        [
+          "Grounding",
+          "Whether the supplied evidence supports each claim."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "GPU fundamentals, AI infrastructure and private LLMs",
+    "summary": "Trace a request from GPU hardware to a private model endpoint. Measure capacity, queues and cost.",
+    "build": "A GPU-backed RAG endpoint with a load test and capacity plan",
+    "tools": [
+      "NVIDIA CUDA",
+      "VRAM",
+      "GPU Operator",
+      "DCGM",
+      "NVLink",
+      "PCIe",
+      "MIG",
+      "Kueue",
+      "SGLang",
+      "TensorRT-LLM"
+    ],
+    "extra": [
+      {
+        "title": "GPU fundamentals and the CUDA software stack",
+        "items": [
+          "Compare CPU execution with GPU parallelism. Identify streaming multiprocessors, tensor cores, VRAM and memory bandwidth.",
+          "Trace the hardware, NVIDIA driver, CUDA runtime and container relationship. Check device visibility with nvidia-smi and a tensor operation.",
+          "Estimate weight memory for an 8B model in BF16 and INT4. Add KV cache, runtime overhead and concurrent requests before sizing."
+        ],
+        "lab": true
+      },
+      {
+        "title": "AI infrastructure from a single GPU to a cluster",
+        "items": [
+          "Compare L4, A100 and H100 workloads. Trace PCIe and NVLink inside a server and Ethernet or InfiniBand between nodes.",
+          "Map GPU node pools, GPU Operator, device plugins, taints, quotas and Kueue admission. Compare dedicated devices and MIG on supported GPUs.",
+          "Use DCGM metrics to investigate memory pressure and idle capacity. Compare on-demand cloud GPUs with reserved infrastructure."
+        ],
+        "lab": true
+      },
+      {
+        "title": "Inference capacity under a real request mix",
+        "items": [
+          "Load-test vLLM with 1, 4 and 8 clients. Capture p95 time to first token, output tokens per second and errors.",
+          "Compare replicas with tensor parallelism. Explain how batching changes throughput and tail latency.",
+          "Set an admission limit, estimate cost per successful request and demonstrate overload handling."
+        ],
+        "lab": true
+      }
+    ],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "The model fits on one GPU. Why does the endpoint run out of memory when several engineers use it together?",
+      "why": "GPU memory holds weights, runtime buffers and the attention cache for active requests. A single-user demo hides queueing, long prompts and memory pressure that emerge under concurrent load.",
+      "test": "Run 1, 4 and 8 concurrent requests. Chart p95 time to first token and failures. Demonstrate a bounded queue or rejection before unsafe memory pressure.",
+      "review": "Would you buy more GPU capacity, shorten prompts or change the model? Defend one choice with quality, peak demand and cost per successful request.",
+      "terms": [
+        [
+          "KV cache",
+          "Attention keys and values kept for active sequences."
+        ],
+        [
+          "TTFT",
+          "Elapsed time until the first output token arrives."
+        ],
+        [
+          "LoRA",
+          "Small trainable updates attached to a base model."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Code agents with Strands SDK, MCP and AgentCore",
+    "summary": "Write a Python agent, give it read-only tools and deploy it to Amazon Bedrock AgentCore Runtime.",
+    "build": "An incident investigator and reviewer with tool permissions and an approval checkpoint",
+    "tools": [
+      "Strands Agents SDK",
+      "Amazon Bedrock AgentCore",
+      "AgentCore Runtime",
+      "AgentCore Gateway",
+      "AgentCore Memory",
+      "Python"
+    ],
+    "extra": [
+      {
+        "title": "Agent coding with the Strands Agents SDK",
+        "items": [
+          "Write a Python agent using a Bedrock model. Implement a typed tool for service metrics and validate the input.",
+          "Connect a read-only MCP tool. Compare an agent-selected tool call with a deterministic workflow on the same incident.",
+          "Test empty results, tool timeouts and a maximum step budget. Pause before proposing a change."
+        ],
+        "lab": true
+      },
+      {
+        "title": "Deploy and operate Amazon Bedrock AgentCore",
+        "items": [
+          "Package the Strands agent for AgentCore Runtime and invoke a test session. Configure execution permissions and caller identity.",
+          "Expose an approved tool through AgentCore Gateway. Keep user sessions separate with scoped memory and review the trace.",
+          "Test a denied operation and a retry. Compare the deployment with Microsoft Foundry Agent Service."
+        ],
+        "lab": true
+      }
+    ],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "An alert says a deployment is unhealthy. Should an agent be allowed to restart it just because the runbook suggests a restart?",
+      "why": "An agent selects a next step using evidence and available tools. The surrounding workflow must enforce identity, permissions, budgets and stop conditions even when the model makes a poor choice.",
+      "test": "Send the same approval twice, change the target and let another approval expire. Only the original approved operation may run, exactly once in the test.",
+      "review": "When does a second agent justify its cost? Compare agreement, latency and tool errors against a single workflow before keeping it.",
+      "terms": [
+        [
+          "MCP",
+          "A shared protocol for connecting AI clients and tools."
+        ],
+        [
+          "Checkpoint",
+          "Saved workflow state that supports a controlled resume."
+        ],
+        [
+          "Idempotency",
+          "Repeating an operation has no additional effect."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "LLMOps and AgenticOps releases",
+    "summary": "Version prompts, tools and models together. Trace a bad tool decision and roll back the release.",
+    "build": "An evaluation pipeline, trace dashboard and tested rollback",
+    "tools": [],
+    "extra": [],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "The model did not change, but the agent now calls the wrong tool. Which version do you roll back?",
+      "why": "An AI release combines a model, prompt, retrieval index, tool definitions and policies. Shipping them independently makes a failure difficult to reproduce. Treat the combination as one release.",
+      "test": "Introduce a prompt that selects a write tool for a read-only task. The release gate must block it. Restore an earlier version and replay the same case.",
+      "review": "How many examples justify promotion? Separate hard safety failures from noisy quality changes. State the risks of deciding from a small sample.",
+      "terms": [
+        [
+          "Trace",
+          "A linked record of steps for a single request."
+        ],
+        [
+          "Canary",
+          "A limited rollout used to compare behavior before expansion."
+        ],
+        [
+          "SLO",
+          "A measurable service target over a stated time window."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "AI security, permissions and audit trails",
+    "summary": "Protect retrieval, agent actions and logs at the service boundary. Test the controls with synthetic data.",
+    "build": "A restricted agent with redacted traces and an approval log",
+    "tools": [],
+    "extra": [],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "A runbook contains an instruction to export logs. How can the system keep treating that text as evidence without giving it authority?",
+      "why": "Secure the boundaries between users, models, data and tools. A model can suggest an action. The service that owns the resource must independently enforce access and preserve evidence.",
+      "test": "A user from Team A asks for Team B’s restricted runbook. Confirm the content never reaches the model or logs. Show a permitted request still succeeds.",
+      "review": "Which controls belong at retrieval, at the tool boundary and at the network layer? Explain what each prevents and how an auditor would verify it.",
+      "terms": [
+        [
+          "RBAC",
+          "Permissions assigned through roles."
+        ],
+        [
+          "PII",
+          "Information that can identify an individual."
+        ],
+        [
+          "Audit trail",
+          "A record of who requested, authorized and performed an action."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "AIOps, incident response and AI cost",
+    "summary": "Connect metrics, deploy history and runbooks. Group related alerts and measure the cost of each useful result.",
+    "build": "An incident assistant that proposes a recovery plan for human review",
+    "tools": [],
+    "extra": [],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "One bad deployment generates 200 alerts. Can the system identify a likely cause without hiding a second, unrelated incident?",
+      "why": "AIOps uses operational signals to group related symptoms, rank possible causes and guide response. A useful system must reduce noise while preserving important independent failures.",
+      "test": "Replay one noisy release and one independent database issue. Both must remain visible. Reject a proposed action and verify no change occurs.",
+      "review": "At twice the current traffic, would you route more work to rules or smaller models? Estimate cost and test the risk of missing a serious incident.",
+      "terms": [
+        [
+          "Correlation",
+          "Evidence that events may belong together."
+        ],
+        [
+          "False merge",
+          "Two distinct incidents incorrectly treated as one."
+        ],
+        [
+          "Unit cost",
+          "Total defined operating cost divided by successful outcomes."
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Architecture review and operator handover",
+    "summary": "Demonstrate a failure, defend the design and let another engineer recover the platform using your runbook.",
+    "build": "A portfolio walkthrough, decision record and operating guide",
+    "tools": [],
+    "extra": [],
+    "brief": {
+      "lead": "Rajinikanth Vadla",
+      "question": "The pilot works. What would make an engineering director approve a rollout to a second team?",
+      "why": "Combine the four capstones into one service a customer team can operate. Make the scope, alternatives, limits, ownership and incident response understandable to both engineers and decision makers.",
+      "test": "A peer must reproduce a result and restore a prior release without private coaching. Mark every simulated metric and any unresolved production limitation.",
+      "review": "The customer wants three teams next quarter at the same budget. Describe what you would standardize, postpone or decline and how you would measure adoption.",
+      "terms": [
+        [
+          "ADR",
+          "A record of a decision, alternatives and consequences."
+        ],
+        [
+          "RTO",
+          "The target time to restore a disrupted service."
+        ],
+        [
+          "Handover",
+          "Transfer of access, knowledge and operating responsibility."
+        ]
+      ]
+    }
+  }
+]

@@ -1,6 +1,6 @@
 // The same course routes power the advisor, practice labs and enquiry context.
 export const tracks = {
-  platform: { name: "AI Platform Engineering Masterclass", path: "/mlops-aiops-masterclass/", format: "Live or recorded · 20 weeks", topic: "AI Platform" },
+  platform: { name: "AI Platform Engineering Masterclass", path: "/mlops-aiops-masterclass/", format: "Live or recorded · 5 months", topic: "AI Platform" },
   automation: { name: "AI-Powered Automation", path: "/courses/ai-automation/", format: "Live online · 2 months", topic: "AI automation" },
   fde: { name: "Forward Deployed AI Engineering", path: "/courses/fde/", format: "Self-paced at launch · Free waitlist", topic: "FDE" },
 } as const;

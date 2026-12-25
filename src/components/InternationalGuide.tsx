@@ -60,7 +60,7 @@ export default function InternationalGuide({ spanish = false }: { spanish?: bool
             <div>
               <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight text-[#101641]">{tr("AI Platform Engineering Masterclass","Curso de ingeniería de plataformas de IA")}</h1>
               <p className="mt-5 text-lg leading-relaxed text-slate-700">{tr("Take a model from your laptop to Kubernetes. Build an API, measure inference latency and use an AI agent to investigate incidents.","Lleva un modelo de tu computadora a Kubernetes. Crea una API, mide la latencia de inferencia y usa un agente de IA para investigar incidentes.")}</p>
-              <p className="my-6 font-bold text-indigo-950">{tr("Taught in English · 20 weeks · 4 projects","Clases en inglés · 20 semanas · 4 proyectos")}</p>
+              <p className="my-6 font-bold text-indigo-950">{tr("Taught in English · 5 months · 4 projects","Clases en inglés · 5 meses · 4 proyectos")}</p>
               <div className="flex flex-wrap gap-5 items-center">
                 <a className={button} href={course + "#free-preview"} data-track="Global: practice">{tr("Try a free lesson","Probar una clase en inglés")} →</a>
                 <a className={link} href={course + "#full-syllabus"}>{tr("All 11 modules","Ver los 11 módulos")}</a>

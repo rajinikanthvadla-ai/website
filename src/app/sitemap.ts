@@ -4,21 +4,19 @@ import { getSkillSlugs, COMPARE_SLUGS } from "@/lib/knowledge-graph";
 import { RESUME_ROLES } from "@/lib/resume-roles";
 import { PYTHON_LESSON_SLUGS, PRACTICE_TOPIC_SLUGS } from "@/lib/python-course";
 import { getAllArticles } from "@/lib/blog";
-import { PRICING_LAST_UPDATED } from "@/lib/constants";
 
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://rajinikanthvadla.com";
   // Omit lastmod when a page has no reliable content date.
-  const courseUpdate = "2026-12-23";
+  const courseUpdate = "2026-12-25";
   // Real content dates for money pages. A build-time "now" on every URL teaches Google to ignore lastmod.
-  const pricing = new Date(PRICING_LAST_UPDATED).toISOString();
   const articles = await getAllArticles();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 1.0 },
-    { url: `${base}/syllabus/`, lastModified: pricing, changeFrequency: "weekly", priority: 0.98 },
+    { url: `${base}/syllabus/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.98 },
     { url: `${base}/interview-questions/`, changeFrequency: "weekly", priority: 0.96 },
     { url: `${base}/courses/`, lastModified: courseUpdate, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/enroll/`, lastModified: courseUpdate, changeFrequency: "daily", priority: 0.99 },

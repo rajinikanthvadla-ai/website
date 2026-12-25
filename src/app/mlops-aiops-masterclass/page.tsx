@@ -23,7 +23,6 @@ import {
   LINKS,
   STRUCTURED_DATA,
   MLOPS_CAPSTONE_PROJECTS,
-  MLOPS_CAREER_ROLES,
   MLOPS_MASTERCLASS_DURATION,
   MLOPS_PROGRAM_OVERVIEW,
   MLOPS_PREREQUISITES,
@@ -38,20 +37,20 @@ const LIVE_INCLUDES = COURSE_PLANS.find((p) => p.id === "live")!.includes;
 
 const TRAINING_TOPICS = [
   {
-    title: "Agentic AI training with LangGraph and MCP",
-    description: "Build agents that call tools, save their state, and pause for human approval. Scope MCP tool permissions and use evaluations to catch regressions before release.",
+    title: "Strands Agents SDK, AgentCore and MCP",
+    description: "Write a Strands agent in Python. Connect an MCP tool and deploy to Amazon Bedrock AgentCore Runtime. Test which actions require approval before release.",
     href: "#module-7",
     link: "See the agent development module",
   },
   {
     title: "AI platform engineering and GPU infrastructure",
-    description: "Set up the platform with Kubernetes, Terraform, and GitOps. Serve an open model with vLLM or KServe and explore GPU memory, quantization, and autoscaling.",
+    description: "Trace a request through CUDA and GPU memory. Schedule GPUs on Kubernetes and measure first-token latency with vLLM under load.",
     href: "#module-6",
     link: "See the private LLM serving module",
   },
   {
-    title: "MLOps training: only what jobs ask for",
-    description: "Version data with DVC, run an Airflow pipeline, track and register models in MLflow, and retrain automatically. A new model goes live only if it beats the current one, and rolls back on drift.",
+    title: "MLOps training and model deployment",
+    description: "Train logistic regression and XGBoost classifiers. Track runs in MLflow, serve predictions on Kubernetes and roll back a release that misses critical incidents.",
     href: "#module-3",
     link: "See the MLOps module",
   },
@@ -63,13 +62,16 @@ const TRAINING_TOPICS = [
   },
   {
     title: "LLMOps and production RAG",
-    description: "Build document Q&A with citations using hybrid search and reranking. Evaluate it against a set of expected answers, then trace requests and track latency and token cost.",
+    description: "Build a runbook assistant with Amazon Bedrock Knowledge Bases, hybrid search and reranking. Evaluate it against a set of expected answers, then trace requests and track latency and token cost.",
     href: "#module-5",
     link: "See the retrieval and RAG module",
   },
 ] as const;
 
 const FAQS = [
+  { q: "Will I train and deploy real machine learning models?", a: "Yes. Train logistic regression and XGBoost classifiers, compare their errors and deploy a versioned FastAPI service on Kubernetes. Test predictions and roll back a bad model." },
+  { q: "Do I need to purchase GPU or cloud access?", a: "The labs use hosted model APIs and GPU infrastructure. Check access, cloud credits and possible charges with Rajinikanth before enrolling." },
+  { q: "Which AI services and frameworks will I use?", a: "You will work with Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore, the Strands Agents SDK, Microsoft Foundry (formerly Azure AI Foundry) and Vertex AI. The GPU labs cover CUDA, Kubernetes, vLLM and KServe." },
   {
     q: "What is the difference between MLOps, LLMOps, and AIOps?",
     a: "MLOps keeps machine learning models running reliably, from experiment tracking to deployment and drift monitoring. LLMOps adds concerns such as prompt versioning, RAG evaluation, and token costs. AIOps uses AI to help operations teams make sense of alerts and incidents. The Masterclass includes a practical project for each area.",
@@ -99,8 +101,8 @@ const FAQS = [
     a: "Yes. The live cohort includes resume and LinkedIn review, mock interviews, salary negotiation guidance and job referrals where available. This is job support, not a job or salary guarantee. Results depend on your effort, background and the job market.",
   },
   {
-    q: "How long is the complete job ready program?",
-    a: "The 20-week cohort starts 6 January 2027, Monday to Friday, 6:30 to 7:30 AM IST (01:00 to 02:00 UTC). Eleven modules, a build in every module, and 4 portfolio capstones. Rajinikanth Vadla is the lead mentor. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
+    q: "How long is the masterclass, and who teaches it?",
+    a: "The five-month cohort includes 20 teaching weeks and project reviews. It starts 6 January 2027, Monday to Friday, 6:30 to 7:30 AM IST (01:00 to 02:00 UTC). Eleven modules, a build in every module, and 4 portfolio capstones. Rajinikanth Vadla teaches every AI module. Supporting trainers handle DevOps, Kubernetes and Backstage. Mentorship is included. Paid fee: ₹50,000 in India and $599 elsewhere.",
   },
   {
     q: "Is there a Masterclass completion certificate?",
@@ -126,7 +128,7 @@ const FAQS = [
 
 const SEO_TITLE = "AI Platform Engineering Course | MLOps, LLMOps & AgenticOps";
 const SEO_DESCRIPTION =
-  "Explore 11 modules in DevOps, MLOps, LLMOps, AIOps and AgenticOps. Build four capstones in 20 weeks. Live training ₹50,000 in India, recordings only ₹35,000.";
+  "Deploy ML models, serve LLMs on GPUs and build agents with Amazon Bedrock AgentCore. Five months, 11 modules, four capstones. Live training ₹50,000 in India, recordings only ₹35,000.";
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -312,7 +314,7 @@ export default async function MasterclassPage() {
                 {" "}· recordings{" "}
                 <span className="zone-in">₹{COURSE_INR.recordings.toLocaleString("en-IN")}</span>
                 <span className="zone-gl">${COURSE_USD.recordings}</span>
-                . {LIVE_COHORT.startLabel} cohort · 20 weeks · 4 capstones · mentorship.
+                . {LIVE_COHORT.startLabel} cohort · 5 months · 4 capstones · mentorship.
               </p>
               <dl className="mb-5 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
@@ -350,7 +352,7 @@ export default async function MasterclassPage() {
               <h2 className="font-sans text-xl md:text-2xl font-bold text-slate-900 mb-3">About this AI Platform Engineering course</h2>
               <p className="text-[14px] text-slate-700 leading-relaxed mb-3">{MLOPS_PROGRAM_OVERVIEW}</p>
               <p className="text-[14px] text-slate-600 leading-relaxed mb-5">
-                Lead mentor: Rajinikanth Vadla. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions.
+                Rajinikanth Vadla teaches the AI curriculum. Supporting trainers cover the platform foundations.
                 Mentorship is included for the live cohort.
               </p>
 
@@ -364,31 +366,7 @@ export default async function MasterclassPage() {
                 ))}
               </ul>
 
-              <h3 className="font-sans text-base font-bold text-slate-900 mb-2">Roles this path prepares you for</h3>
-              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-                {MLOPS_CAREER_ROLES.map((r) => (
-                  <li
-                    key={r.title}
-                    className={`flex gap-2 text-[14px] text-slate-800${r.salaryGlobal ? "" : " zone-in"}`}
-                  >
-                    <span className="text-slate-400 shrink-0">•</span>
-                    <span>
-                      <span className="font-semibold">{r.title}</span>
-                      <span className="text-slate-500">
-                        {" "}
-                        · typical{" "}
-                        <span className="zone-in">{r.salary.replace("LPA", "lakh/year")}</span>
-                        {r.salaryGlobal ? <span className="zone-gl">{r.salaryGlobal}</span> : null}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-[13px] text-slate-500 mt-3">
-                Market reference only, not a salary guarantee. Pay for the course is{" "}
-                <span className="zone-in">₹{COURSE_INR.live.toLocaleString("en-IN")}</span>
-                <span className="zone-gl">${COURSE_USD.live}</span>, separate from these ranges.
-              </p>
+              <a className="font-semibold text-violet-800 underline" href="#job-skills">Explore roles by experience →</a>
             </section>
 
             <section id="instructor" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-8">
@@ -425,7 +403,7 @@ export default async function MasterclassPage() {
                     </div>
                   </dl>
                   <p className="text-[14px] text-slate-700 leading-relaxed mb-3">
-                    Lead mentor for the whole path. Supportive trainers take selected gap modules and are there for the DevOps and cloud sessions.
+                    Rajinikanth leads all AI sessions and architecture reviews. Supporting trainers cover DevOps, Kubernetes and Backstage. Alumni guest sessions are planned.
                     Focus is production delivery across MLOps, LLMOps, agents, and AIOps.
                   </p>
                   <ul className="space-y-1.5">

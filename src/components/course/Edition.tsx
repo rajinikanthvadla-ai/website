@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, type ReactNode } from "react";
+import CohortClock from "@/components/masterclass/CohortClock";
 import { CoursePrice } from "@/components/LocalPrice";
 import {
   AI_AUTOMATION_PRICE,
@@ -13,12 +14,14 @@ const programs = [
     name: "AI Platform Engineering",
     accent: "Masterclass",
     path: "/mlops-aiops-masterclass/",
-    facts: ["20 weeks", "Starts 6 Jan 2027 IST", "4 capstones"],
+    facts: ["5 months", "11 modules", "4 capstones"],
     intro:
-      "Deploy a private LLM on Kubernetes and build an agent that investigates production alerts.",
-    skills: ["DevOps", "MLOps", "LLMOps", "Agentic AI", "AgenticOps", "AIOps"],
+      "Deploy a real ML model, run a private LLM on GPUs and code an incident agent with Strands and Amazon Bedrock AgentCore.",
+    skills: ["MLOps", "GPU infrastructure", "LLMOps", "Agentic AI", "AgenticOps", "AIOps"],
     nav: [
       ["Curriculum", "full-syllabus"],
+      ["Career paths", "job-skills"],
+      ["Free lab", "free-preview"],
       ["Projects", "projects"],
       ["Sample classes", "course-videos"],
       ["Fees", "pricing"],
@@ -378,7 +381,7 @@ export default function Edition({
               width="40"
               height="40"
             />
-            Taught by Rajinikanth Vadla
+            {course===0 ? "AI training led by Rajinikanth Vadla" : "Taught by Rajinikanth Vadla"}
           </a>
           <div className="edActions">
             <a href={"#" + p.nav[0][1]}>Explore curriculum ↓</a>
@@ -405,7 +408,8 @@ export default function Edition({
                 {course === 1 ? "Live classes" : "Self-paced · Coming soon"}
               </b>
             )}
-            <div className="edMeta">{p.facts.join("   ·   ")}</div>
+            <div className="edMeta">{course===0 && recorded ? "11 modules · Self-paced" : p.facts.join("   ·   ")}</div>
+            {course===0 && !recorded && <CohortClock />}
             <p>
               {course === 2
                 ? "Get notified when enrollment opens."
