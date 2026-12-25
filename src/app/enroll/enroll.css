@@ -1,0 +1,72 @@
+/* Enroll page. Uses the same tokens as the course and mentorship pages. */
+.enr{color:#152142}
+.enrWrap{max-width:1120px;margin:auto;padding-inline:24px}
+.enrHero{padding:52px 0 60px}
+.enrHead{text-align:center;max-width:760px;margin:0 auto 36px}
+.enrHead h1{font-size:var(--page-title);margin-inline:auto}
+.enrHead h1 em{font-weight:500;font-style:italic;color:#5b36c9}
+.enrHead>p:not(.enrRating){font-size:18px;line-height:1.6;color:#4a5975;margin-top:16px}
+.enrWhen{display:inline-block;font-size:14px;font-weight:650;color:#5938c6;margin-bottom:14px}
+.enrPlans{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:stretch}
+.enrPlan{background:#fff;border:1px solid #dfe2f1;border-radius:20px;padding:30px;display:flex;flex-direction:column;scroll-margin-top:96px}
+.enrPlan--live{border:2px solid #603be2;box-shadow:0 16px 48px #39317c14}
+.enrPlan h2{font-size:23px;font-weight:700}
+.enrPlan h2+p{font-size:15px;color:#4a5975;margin-top:4px}
+.enrPrice{font-size:44px;font-weight:750;letter-spacing:-.04em;line-height:1;margin:22px 0 6px}
+.enrPrice+p{font-size:14px;color:#53617d}
+.enrPlan ul{margin:22px 0 26px;display:grid;gap:11px}
+.enrPlan li{display:flex;gap:10px;font-size:15.5px;line-height:1.5;color:#354363}
+.enrPlan li:before{content:"✓";color:#603be2;font-weight:750}
+.enrPlan li.no{color:#5d6980}
+.enrPlan li.no:before{content:"–";color:#5d6980}
+.enrPay{margin-top:auto}
+.enr .enrBtn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;border-radius:12px;font-size:17px;font-weight:700;text-align:center;background:#603be2;color:#fff;transition:background .15s}
+.enr .enrBtn:hover{background:#4a28bd}
+.enr .enrBtn--alt{background:#fff;color:#152142;border:1.5px solid #152142}
+.enr .enrBtn--alt:hover{background:#152142;color:#fff}
+.enr :is(a,summary):focus-visible{outline:3px solid #a596f7;outline-offset:2px}
+.enrNote{font-size:14px;line-height:1.5;color:#53617d;text-align:center;margin-top:12px}
+.enr :is(.enrNote,.enrHelp,.enrFaq p,.enrRating) a{color:#5332c4;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.enrHelp{text-align:center;font-size:16px;color:#4a5975;margin-top:26px}
+.enrBand{padding:60px 0;border-bottom:1px solid #e4e7f3;background:#fff}
+.enrBand--tint{background:#f7f8fe}
+.enr .enrBand h2{font-family:var(--headline),Georgia,serif;font-weight:550;font-size:var(--section-title);line-height:1.2;letter-spacing:var(--title-tracking);text-align:center}
+.enrRating{text-align:center;color:#4a5975;font-size:16px;margin-top:10px}
+.enrReviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.enrReviews figure{background:#fff;border:1px solid #e0e3f0;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.enrStars{color:#b45309;letter-spacing:2px;font-size:16px}
+.enrReviews blockquote{font-size:16px;line-height:1.6;color:#2c3957;margin:12px 0 18px}
+.enrReviews figcaption{margin-top:auto;font-size:14px;color:#53617d}
+.enrReviews figcaption b{display:block;font-size:16px;color:#152142}
+.enrSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px;counter-reset:s}
+.enrSteps li{counter-increment:s;border-top:2px solid #603be2;padding-top:16px}
+.enrSteps b{display:block;font-size:18px}
+.enrSteps b:before{content:counter(s) ". "}
+.enrSteps p{font-size:16px;line-height:1.55;color:#4a5975;margin-top:5px}
+#reviews{scroll-margin-top:76px}
+.enrFaq{max-width:780px;margin:26px auto 0}
+.enrFaq details{border-bottom:1px solid #dfe2f1}
+.enrFaq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 2px;font-size:17px;font-weight:650;cursor:pointer;list-style:none}
+.enrFaq summary::-webkit-details-marker{display:none}
+.enrFaq summary:after{content:"+";font-size:24px;font-weight:400;color:#5938c6;line-height:1}
+.enrFaq details[open] summary:after{content:"–"}
+.enrFaq p{font-size:16px;line-height:1.65;color:#4a5975;padding:0 2px 20px}
+.enrBar{display:none}
+@media(max-width:860px){
+  .enrWrap{padding-inline:18px}
+  .enrHero{padding:26px 0 40px}
+  .enrHead{text-align:left;margin-bottom:24px}
+  .academy-pages main .enrHero .enrHead h1{margin-inline:0}
+  .enrHead>.enrRating{text-align:left}
+  .enrHead>p:not(.enrRating){font-size:16px;margin-top:12px}
+  .enrPlans,.enrReviews,.enrSteps{grid-template-columns:1fr;gap:16px}
+  .enrPlan{padding:22px 20px}
+  .enrPrice{font-size:38px;margin-top:16px}
+  .enrPlan ul{margin:18px 0 20px}
+  .enrBand{padding:42px 0}
+  .enrBar{position:fixed;inset:auto 0 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-top:1px solid #dfe2f1;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #1c234512}
+  .enrBar b{display:block;font-size:17px;line-height:1.3}
+  .enrBar small{font-size:13px;color:#53617d}
+  .enr .enrBar .enrBtn{min-height:48px;font-size:16px;white-space:nowrap}
+  body:has(.enrBar) .notion-footer{padding-bottom:96px}
+}
