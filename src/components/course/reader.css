@@ -1,0 +1,97 @@
+/* Keep the whole reader together. Only enrollment belongs in the narrow column. */
+.atlasWrap > section:has(.platformReader) {padding-top:38px}
+.platformReader {width:100%;min-width:0;container-type:inline-size;container-name:syllabus}
+.atlasWrap>section:not(.lessonLayout)>.platformReader {max-width:960px;margin:auto}
+.platformReader [data-month="1"] {--tone:#244fba;--tint:#eaf2ff;--edge:#cbdfff;--stripe:#417cf1}
+.platformReader [data-month="2"] {--tone:#00695c;--tint:#e1f8f2;--edge:#bdebe0;--stripe:#0ca087}
+.platformReader [data-month="3"] {--tone:#94400c;--tint:#fff1de;--edge:#ffdfb4;--stripe:#ed852a}
+.platformReader [data-month="4"] {--tone:#6633b9;--tint:#f1eaff;--edge:#dfd1ff;--stripe:#8c51ea}
+.platformReader [data-month="5"] {--tone:#aa295a;--tint:#ffedf2;--edge:#ffd1e0;--stripe:#e8517c}
+.readerTitle {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.readerTitle small {color:#5334b8;font-size:12px;font-weight:700;letter-spacing:.12em}
+.readerTitle h2 {font-size:clamp(29px,5cqi,42px);font-weight:730;letter-spacing:-.035em;line-height:1.18;margin:6px 0}
+.readerTitle h2 span {color:var(--accent)}
+.readerTitle p,.readerFaculty,.readerSummary,.monthResults {color:#465675;line-height:1.6;font-size:16px}
+.readerTitle a {display:inline-flex;gap:8px;align-items:center;color:#4931a3;background:white;border:1px solid #d6cff8;font-weight:660;font-size:15px;border-radius:10px;padding:11px 15px;white-space:nowrap}
+.readerTitle a:hover {background:#f3f0ff}
+.monthPicker {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 20px}
+.monthPicker button {display:grid;text-align:left;align-content:start;gap:2px;border-radius:16px;padding:15px 12px 14px;background:linear-gradient(140deg,var(--tint) 35%,white 160%);color:var(--tone);border:1px solid var(--edge)}
+.monthPicker button svg {margin:0 0 10px;stroke:var(--tone)}
+.monthPicker button span {font-size:13px;font-weight:550}
+.monthPicker button strong {font-size:clamp(14px,2cqi,17px);letter-spacing:-.015em;line-height:1.35}
+.monthPicker button:hover,.monthPicker button[aria-pressed=true] {border-color:var(--tone);box-shadow:0 0 0 1px var(--tone)}
+.monthPicker:has([aria-pressed=true]) button[aria-pressed=false] {background:white}
+.platformReader .readerControls {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;gap:6px 16px}
+.platformReader .outlineActions {margin:0;gap:16px}
+.platformReader .outlineSearch input {width:190px;font-size:16px}
+.platformReader .outlineActions select {max-width:134px;font-size:15px}
+.platformReader .outlineActions button {font-size:15px}
+.monthResults {font-weight:600;margin-bottom:12px}
+.platformReader #study-pane.courseOutline {background:transparent;overflow:visible;border:0;box-shadow:none;display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.platformReader #study-pane.courseOutline article {border:1px solid #dfe4f1;border-radius:15px;overflow:clip;background:#fff;box-shadow:0 2px 5px #12245705;scroll-margin-top:95px}
+.platformReader #study-pane.courseOutline article:has(.outlineRow[aria-expanded=true]) {border-color:var(--edge);box-shadow:0 6px 18px #13225e08}
+.platformReader .outlineRow {display:grid;grid-template-columns:48px minmax(0,1fr) 24px;gap:17px;align-items:center;padding:19px 20px;border-left:4px solid var(--stripe)}
+.platformReader .outlineRow[aria-expanded=true],.platformReader .outlineRow:hover {background:linear-gradient(100deg,var(--tint),white 92%);border-bottom-color:var(--edge)}
+.platformReader .outlineNumber {display:grid;width:48px;height:48px;grid-row:1;align-self:center;border-radius:14px;background:var(--tint);color:var(--tone);font-weight:740;font-size:18px}
+.platformReader .outlineRow[aria-expanded=true] .outlineNumber {background:var(--tone);color:white}
+.platformReader .outlineRow>svg {grid-row:1;grid-column:3;color:var(--tone);width:22px;height:22px}
+.readerHeadline {display:block;min-width:0;line-height:1.4}
+.readerMeta,.readerPreview,.readerHeadline .outlineName {display:block}
+.readerMeta {font-size:14px;color:var(--tone);font-weight:640}
+.readerMeta i {margin:0 4px;font-style:normal}
+.readerHeadline .outlineName {color:#14213f;font-size:clamp(18px,2.65cqi,21px);font-weight:680;letter-spacing:-.015em;line-height:1.35;margin:4px 0;overflow-wrap:normal}
+.readerPreview {font-size:16px;color:#4c5b76;line-height:1.5;font-weight:450}
+.platformReader .outlineContent {padding:0 clamp(15px,4cqi,32px);font-size:16px}
+.platformReader .labByline {font-size:15px;color:var(--tone);font-weight:600}
+.readerCase {padding:16px 19px;margin:14px 0 24px;background:var(--tint);border-radius:13px}
+.readerCase strong {color:var(--tone)}
+.platformReader .labQuestion {margin-top:5px}
+.platformReader .labStory,.platformReader .labChecks {color:#35445e;line-height:1.65;max-width:76ch}
+.platformReader .labStory h4,.platformReader .labChecks h4 {font-size:19px}
+.platformReader .lessonRow {font-size:17px;font-weight:570;min-height:58px}
+.platformReader .lessonList details ul {margin-left:32px;font-size:16px;max-width:70ch}
+.platformReader .lessonList details li {padding:4px 0}
+.platformReader .lessonLab {font-size:12px}
+.platformReader .lessonRow:hover,.platformReader details[open]>.lessonRow {color:var(--tone)}
+.platformReader .labShip strong,.platformReader .labDecision strong {display:block;font-size:17px}
+.platformReader .labShip strong:not(:first-child) {margin-top:13px}
+.platformReader .labShip,.platformReader .labDecision {padding:17px 19px}
+.platformReader .outlineTools li {font-size:14px}
+.readerFaculty {margin:8px 0}
+.readerSummary {margin:24px 0 8px;font-weight:650;color:#1c2a50}
+@container syllabus (max-width:710px) {
+  .monthPicker {grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0}
+  .monthPicker button {grid-column:span 2;padding:12px}
+  .monthPicker button:nth-child(n+4) {grid-column:span 3}
+  .platformReader .outlineTitle,.platformReader .outlineSearch,.platformReader .outlineSearch input {width:100%;min-width:0}
+  .platformReader .outlineActions {width:100%;justify-content:space-between;gap:6px}
+  .platformReader .outlineExpand {margin-left:0}
+  .platformReader .readerControls {margin-bottom:6px}
+}
+@container syllabus (max-width:510px) {
+  .monthPicker {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monthPicker button,.monthPicker button:nth-child(n+4) {grid-column:span 1;grid-template-columns:25px minmax(0,1fr);align-items:center;gap:1px 8px;padding:11px 9px;border-radius:12px}
+  .monthPicker button:last-child {grid-column:span 2}
+  .monthPicker button svg {grid-row:span 2;margin:0;width:22px}
+  .monthPicker button strong {font-size:15px}
+  .platformReader .outlineActions select {max-width:118px}
+  .platformReader .outlineActions button,.platformReader .outlineActions select {font-size:14px}
+  .platformReader .outlineRow {grid-template-columns:32px minmax(0,1fr) 18px;gap:9px;padding:15px 12px;border-left-width:3px}
+  .platformReader .outlineNumber {width:32px;height:32px;font-size:15px;border-radius:9px;align-self:start}
+  .platformReader .outlineRow>svg {width:18px;align-self:start}
+  .readerMeta {font-size:13px}
+  .readerMeta i {margin:0 1px}
+  .readerPreview {font-size:15px}
+  .platformReader .lessonRow {font-size:16px;gap:7px}
+  .platformReader .lessonList details ul {margin-left:4px}
+  .platformReader .labShip,.platformReader .labDecision,.readerCase {padding:14px}
+  .platformReader .labChecks dl>div {display:block}
+  .readerTitle a {padding:8px 12px}
+}
+@container syllabus (max-width:338px) {
+  .monthPicker button svg {display:none}
+  .monthPicker button {display:block}
+  .monthPicker button strong {display:block}
+  .platformReader .outlineActions select {max-width:100px}
+  .platformReader .outlineActions button,.platformReader .outlineActions select {font-size:13px}
+}

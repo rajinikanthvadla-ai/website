@@ -65,24 +65,14 @@ function CloudTable() {
 export default function MasterclassPath() {
   return (
     <div className="platformReader">
-    <div className="labJourney">
-      <div className="labHeader"><div><small>AI PLATFORM ENGINEERING</small>
-        <h2>Five months. One incident platform.</h2></div>
-        <a href="/ai-platform-engineering-syllabus.pdf" download data-track="Syllabus PDF">Download PDF ↓</a></div>
-      <p>Follow an alert from a model prediction to a human-approved fix. Each month adds a working part to the same system.</p>
-      <nav aria-label="Choose a month">
-        {([[1,"Platform & ML",1],[2,"Models & RAG",4],[3,"GPU serving",6],[4,"AI agents",7],[5,"Operations",9]] as const).map(([n,title,id])=>
-          <a key={n} href={"#module-"+id}><span>Month {n}</span>{title}</a>)}
-      </nav>
-      <p><b>Rajinikanth Vadla</b> teaches every AI module. Supporting trainers teach DevOps, Kubernetes and Backstage. Guest sessions with graduates are planned.</p>
-    </div>
     <CourseCurriculum
+      journeyIntro="Build one incident platform, from the first ML prediction to an AI agent that asks before taking action."
       headingLead="Course"
       headingAccent="curriculum"
       modules={MODULES}
       phases={MLOPS_PHASES}
       subline={`${MODULES.length} modules · 20 teaching weeks · ${MODULES.reduce((sum,m) => sum + (m.labs?.length ?? 0), 0)} hands-on labs · 4 capstones`}
-      extra={<details className="labCloud"><summary>Compare AWS, Azure and Google Cloud services</summary><CloudTable /></details>}
+      extra={<><p className="readerFaculty"><b>Who teaches the course?</b> Rajinikanth Vadla leads all AI modules. Supporting trainers cover DevOps, Kubernetes and Backstage. Alumni guest sessions are planned.</p><details className="labCloud"><summary>Compare AWS, Azure and Google Cloud services</summary><CloudTable /></details></>}
     />
     </div>
   );

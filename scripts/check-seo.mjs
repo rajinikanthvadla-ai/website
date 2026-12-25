@@ -94,3 +94,11 @@ for (const path of ["/mlops-aiops-masterclass/", "/syllabus/"]) {
 }
 assert(live.includes("P5M") && live.includes("2027-01-06T06:30:00+05:30"), "Check cohort dates");
 assert(read("ai-platform-engineering-syllabus.pdf").startsWith("%PDF"), "Missing PDF");
+
+for (const html of [live,page(origin+"/syllabus/")]) {
+  assert.equal((html.match(/class="platformReader"/g)||[]).length, 1, "Keep the curriculum together");
+  assert(html.includes('class="platformReader"><div class="outlineDesk"'), "Do not split the reader into sidebar columns");
+  assert(html.includes('aria-label="Filter curriculum by month"') && html.includes('data-month="5"'));
+  assert.equal((html.match(/class="lessonLab"/g)||[]).length, 49);
+  assert.equal((html.match(/class="labDecision"/g)||[]).length, 11);
+}

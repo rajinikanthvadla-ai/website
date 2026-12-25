@@ -428,17 +428,10 @@
 .edBuy .cohortClock {font-size:13px;justify-content:space-between;margin-top:10px}
 .edBuy .cohortClock span {color:inherit}
 .clockHome a,.cohortClock a {text-decoration:underline}
-.labJourney,.courseQuick,.seniorTrack {color:#182348;font-size:16px;line-height:1.58}
-.labJourney {padding:clamp(16px,2vw,26px);border-radius:17px;border:1px solid #dedaf8;margin-bottom:32px;background:linear-gradient(135deg,#fff,#f0edff)}
-.labHeader {display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-.labHeader small,.seniorTrack small {font-weight:750;letter-spacing:.12em;color:#5b3ac4;font-size:11px}
-.labHeader h2,.seniorTrack h2 {font-size:clamp(23px,2.2vw,30px);letter-spacing:-.03em;line-height:1.21;margin:6px 0;font-weight:740;color:#101b42}
-.labHeader>a {padding:9px 14px;border-radius:10px;font-size:14px;background:#261961;color:white;font-weight:650}
-.labJourney p,.seniorTrack p {margin:10px 0 0;color:#475572}
-.labJourney nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(117px,100%),1fr));gap:6px;margin:17px 0;border:0}
-.labJourney nav a {display:block;border-radius:10px;background:#fff;border:1px solid #d9d5ee;padding:11px 9px;font-size:14px;color:#151d48;line-height:1.4;font-weight:680;transition:border-color .2s}
-.labJourney nav a:hover {border-color:#6441dd}
-.labJourney nav span {display:block;font-size:12px;color:#6141c6;margin-bottom:3px}
+.courseQuick,.seniorTrack {color:#182348;font-size:16px;line-height:1.58}
+.seniorTrack small {font-weight:750;letter-spacing:.12em;color:#5b3ac4;font-size:11px}
+.seniorTrack h2 {font-size:clamp(23px,2.2vw,30px);letter-spacing:-.03em;line-height:1.21;margin:6px 0;font-weight:740;color:#101b42}
+.seniorTrack p {margin:10px 0 0;color:#475572}
 .labStory,.labChecks {font-size:16px;line-height:1.64;color:#42506d;padding:20px 0 14px}
 .labStory .labByline {color:#5c3ab7;font-size:14px;font-weight:650}
 .labStory .labQuestion {font-weight:700;font-size:clamp(18px,1.65vw,21px);color:#17244a;letter-spacing:-.016em;line-height:1.38;margin:12px 0 8px}
@@ -466,8 +459,6 @@
 .seniorTrack article h3 {font-size:20px;font-weight:720}
 .seniorTrack article p {margin:5px 0 8px}
 @media(max-width:600px){
- .labJourney nav {grid-template-columns:1fr 1fr}
- .labJourney nav a:last-child{grid-column:1/-1}
  .labChecks dl>div {display:block}
  .courseQuick summary span {float:none;display:block;padding-left:17px}
  .courseQuick summary,.courseQuick>div {padding-left:14px;padding-right:14px}
@@ -475,5 +466,3 @@
 }
 
 .courseQuick,.seniorTrack {scroll-margin-top:112px}
-
-.platformReader {min-width:0;width:100%}

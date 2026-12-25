@@ -1,6 +1,8 @@
 "use client";
 
 import "./chapters.css";
+import "./reader.css";
+import { MonthMap, monthFor } from "./MonthMap";
 import { LINKS } from "@/lib/constants";
 import { useEffect, useState, type ReactNode } from "react";
 import { TOOL_LOGOS } from "@/lib/tool-logos";
@@ -84,12 +86,14 @@ export default function CourseCurriculum({
   labsLabel = "Hands-on labs",
   extra,
 }: Props) {
+  const isPlatform = !!modules[0]?.brief;
+  const [month, setMonth] = useState(0);
   const [expanded, setExpanded] = useState<number[]>(modules[0]?.brief ? [] : [modules[0]?.n]);
   const [q, query] = useState("");
   const [closedMatches, setClosedMatches] = useState<number[]>([]);
   const [projects, mode] = useState(false);
   const term = q.trim().toLowerCase();
-  const filtered = modules.filter((m) =>
+  const filtered = modules.filter((m) => (!month || monthFor(m.n) === month) &&
     [
       m.title,
       ...(m.brief ? [m.brief.lead,m.brief.why,m.brief.question,m.brief.test,m.brief.review,...m.brief.terms.flat()] : []),
@@ -120,11 +124,13 @@ export default function CourseCurriculum({
     else if (location.hash === "#module-" + m.n) history.replaceState(null, "", location.pathname + location.search);
   }
   function search(value: string) {
+    setMonth(0);
     query(value);
     setClosedMatches([]);
     mode(false);
   }
   function go(n: number) {
+    setMonth(0);
     mode(false);
     query("");
     setExpanded([n]);
@@ -133,6 +139,13 @@ export default function CourseCurriculum({
       el?.scrollIntoView({ block: "start", behavior: "instant" });
       el?.querySelector("button")?.focus({ preventScroll: true });
     });
+  }
+  function filterMonth(value: number) {
+    if (location.hash.startsWith("#module-")) history.replaceState(null, "", "#full-syllabus");
+    query("");
+    setClosedMatches([]);
+    setExpanded([]);
+    setMonth(value);
   }
   function visit(n: number) {
     history.replaceState(null, "", "#module-" + n);
@@ -178,12 +191,26 @@ export default function CourseCurriculum({
   const lab = <span className="lessonLab">Lab</span>;
   return (
     <div className="outlineDesk">
+      {isPlatform && <>
+        <div className="readerTitle">
+          <div>
+            <small>AI PLATFORM ENGINEERING</small>
+            <h2>{headingLead} <span>{headingAccent}</span></h2>
+            <p>{subline}</p>
+          </div>
+          <a href="/ai-platform-engineering-syllabus.pdf" download data-track="Syllabus PDF">
+            <Glyph d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /> Download PDF
+          </a>
+        </div>
+        <MonthMap selected={month} choose={filterMonth}/>
+      </>}
+      <div className="readerControls">
       <div className="outlineTitle">
-        <div>
+        {!isPlatform && <div>
           <h2>{headingLead} <span>{headingAccent}</span></h2>
           <p>{subline}</p>
           {journeyIntro && <p>{journeyIntro}</p>}
-        </div>
+        </div>}
         <label className="outlineSearch">
           <Glyph d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6" />
           <input type="search" aria-label="Search curriculum" placeholder="Search lessons or tools" value={q}
@@ -191,10 +218,11 @@ export default function CourseCurriculum({
         </label>
       </div>
       <div className="outlineActions">
-        <select aria-label={"Jump to " + unit.toLowerCase()} value="" onChange={e => visit(Number(e.target.value))}>
+        {isPlatform && month>0 && <button className="resetMonths" onClick={()=>filterMonth(0)}>All months</button>}
+        {(!isPlatform || !month) && <select aria-label={"Jump to " + unit.toLowerCase()} value="" onChange={e => visit(Number(e.target.value))}>
           <option value="" disabled>Jump to {unit.toLowerCase()}</option>
           {modules.map(m => <option key={m.n} value={m.n}>{pad(m.n)} · {m.title}</option>)}
-        </select>
+        </select>}
         {term ? <button onClick={() => search("")}>Clear</button> :
           <button aria-pressed={projects} onClick={() => mode(!projects)}>{projects ? "All lessons" : "Projects"}</button>}
         {!projects && filtered.length > 0 && <button className="outlineExpand" onClick={() => {
@@ -203,6 +231,8 @@ export default function CourseCurriculum({
           else setExpanded(all ? [] : ids);
         }}>{all ? "Collapse all" : "Expand all"}</button>}
       </div>
+      </div>
+      {isPlatform && month>0 && <p role="status" className="monthResults">Month {month} · {filtered.length} {filtered.length===1 ? "module" : "modules"}</p>}
       <p role="status" className={term ? "outlineResults" : "sr-only"}>
         {term && (filtered.length ? filtered.length + " matching " + (filtered.length === 1 ? "module" : "modules") : "No matches. Try another skill or tool.")}
       </p>
@@ -213,24 +243,32 @@ export default function CourseCurriculum({
           const open = isExpanded(m);
           const cloudMatch = term && Object.values(m.cloud ?? {}).flat().some(v => v.toLowerCase().includes(term));
           return (
-            <article id={"module-" + m.n} key={m.n}>
+            <article id={"module-" + m.n} data-month={m.brief ? monthFor(m.n) : undefined} key={m.n}>
               <h3>
                 <button className="outlineRow" aria-expanded={projects ? undefined : open}
                   aria-controls={projects ? undefined : "content-" + m.n}
                   onClick={() => projects ? visit(m.n) : toggle(m)}>
                   <span className="outlineNumber"><span className="sr-only">{unit} </span>{pad(m.n)}</span>
+                  {m.brief ? <span className="readerHeadline">
+                    <span className="readerMeta">Month {monthFor(m.n)} <i>·</i> {highlight(m.when || "")} <i>·</i> {m.labs?.length} {m.labs?.length===1?"lab":"labs"}</span>
+                    <span className="outlineName">{projects && m.build ? m.build.text : highlight(m.title)}</span>
+                    {m.build && <span className="readerPreview">{projects ? m.title : highlight(m.build.text)}</span>}
+                  </span> : <>
                   <span className="outlineName">{projects && m.build ? m.build.text : highlight(m.title)}</span>
                   <span className="outlineMeta">{projects ? "View lessons" : <>{count} {count === 1 ? "lesson" : "lessons"}{m.when && <> · {highlight(m.when)}</>}</>}</span>
+                  </>}
                   {projects ? <Glyph d="M4 12h16m-6-6 6 6-6 6" /> : chevron}
                 </button>
               </h3>
               <div className="outlineContent" id={"content-" + m.n} hidden={projects || !open}>
                 {m.brief ? <div className="labStory">
-                  <div className="labByline">{highlight(m.brief.lead)} · {m.when}</div>
-                  <p className="labQuestion">{highlight(m.brief.question)}</p>
-                  <p>{highlight(m.brief.why)}</p>
-                  {m.build && <div className="labShip"><strong>What you ship</strong><p>{highlight(m.build.text)}</p></div>}
-                  <h4>How you build it</h4>
+                  <div className="labByline">Taught by {highlight(m.brief.lead)}</div>
+                  <div className="readerCase">
+                    <strong>Production challenge</strong>
+                    <p className="labQuestion">{highlight(m.brief.question)}</p>
+                    <p>{highlight(m.brief.why)}</p>
+                  </div>
+                  <h4>Lessons &amp; labs</h4>
                   {m.summary && <p>{highlight(m.summary)}</p>}
                 </div> : <div className="outlineOutcome">
                   {phase && <span>Phase {phase.phase} · {highlight(phase.label)}</span>}
@@ -261,9 +299,11 @@ export default function CourseCurriculum({
                   ))}
                 </ol>
                 {m.brief && <div className="labChecks">
+                  <div className="labShip"><strong>What you ship</strong><p>{highlight(m.build?.text || "")}</p>
+                  <strong>How you prove it works</strong><p>{highlight(m.brief.test)}</p></div>
                   <h4>Key terms</h4>
                   <dl>{m.brief.terms.map(([word,meaning])=><div key={word}><dt>{highlight(word)}</dt><dd>{highlight(meaning)}</dd></div>)}</dl>
-                  <h4>How you prove it works</h4><p>{highlight(m.brief.test)}</p>
+
                   <div className="labDecision"><strong>Architecture review</strong><p>{highlight(m.brief.review)}</p></div>
                 </div>}
                 {!!m.tools?.length && <div className="outlineTools">
@@ -283,6 +323,7 @@ export default function CourseCurriculum({
           );
         })}
       </div>
+      {isPlatform && journeyIntro && <p className="readerSummary">{journeyIntro}</p>}
       {extra}
     </div>
   );
