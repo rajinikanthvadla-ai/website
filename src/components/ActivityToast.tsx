@@ -50,8 +50,8 @@ export default function ActivityToast({
   const [index, setIndex] = useState(-1);
   const [visible, setVisible] = useState(false);
   const [off, setOff] = useState(true);
-  // Hidden only on private/admin and form pages.
-  const quietPath = /^\/(admin|student-feedback|whiteboard)(\/|$)/.test(pathname);
+  // Keep lesson reading and the enrollment controls clear of activity cards.
+  const quietPath = /^\/(admin|student-feedback|whiteboard|syllabus|mlops-aiops-masterclass)(\/|$)/.test(pathname);
 
   // Live refresh once per page load. Read-only public data; failures keep the build-time data.
   useEffect(() => {
@@ -119,7 +119,7 @@ export default function ActivityToast({
     return () => window.clearTimeout(timer);
   }, [quietPath, off, messages]);
 
-  if (off || index < 0) return null;
+  if (quietPath || off || index < 0) return null;
   const m = messages[index];
   if (!m) return null;
 
