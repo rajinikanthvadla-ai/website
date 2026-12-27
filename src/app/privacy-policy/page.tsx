@@ -3,7 +3,7 @@ import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/constants";
 
 /** Update this date whenever the policy text changes. Keep the text true to what the site actually collects. */
-const UPDATED = "23 December 2026";
+const UPDATED = "28 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -30,6 +30,14 @@ const SECTIONS: LegalSection[] = [
       "Site statistics include optional multiple-choice feedback on course decisions, lesson progress and views of course sections. I also measure pages viewed, which site or search engine sent you, campaign tags, device type, browser language and time zone, and which buttons you click (for example Enroll or WhatsApp). This uses a random session ID kept in your browser's session storage, which is deleted when you close the tab. It does not use advertising cookies and does not store your IP address in my database.",
       "Microsoft Clarity (optional product analytics): when enabled, Clarity records anonymised session replays, click and scroll heatmaps, device type and approximate region/country so I can see where people get stuck on a page. Clarity may use cookies and process IP-derived location under Microsoft's privacy policy. Form fields such as email and phone are masked in replays.",
       "Your browser also uses the time zone to suggest regional pricing and local class times.",
+    ],
+  },
+  {
+    title: "Course guide and optional AI planning",
+    points: [
+      "The guide matches typed questions on your device. It keeps the conversation in page memory until you start over or leave the page. Please keep personal and payment details out of chat.",
+      "If you request an AI plan, the selected role, experience band and learning goal are sent through Supabase to ClaudeUltra, an independent API provider. You see these categories before choosing to share them. The guide does not send your typed question, name, contact information or CRM record to the model.",
+      "We count actions such as starting a chat, choosing a topic, opening a module or requesting a call. If you send the call form, your selected course context is included with your enquiry so Rajinikanth can prepare. No chat transcript is attached.",
     ],
   },
   {

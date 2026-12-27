@@ -1,0 +1,46 @@
+.advisor{max-width:1080px;width:calc(100% - 36px);margin:24px auto;color:#1c2649;line-height:1.55;background:#fff;border:1px solid #d9d5f3;border-radius:19px;box-shadow:0 6px 21px #2d1f6809;scroll-margin-top:98px;overflow:clip}
+.advisor summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;background:#f8f7ff}
+.advisor summary::-webkit-details-marker{display:none}
+.advisor summary b{font-size:19px;font-weight:720;letter-spacing:-.02em}
+.advisor small{display:block;font-size:14px;line-height:1.55;color:#4c5874}
+.advisorBadge,.advisorOpen{color:#512bb5;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.advisorBadge{background:#e9e4fd;border-radius:13px;width:46px;height:46px}
+.advisorOpen{margin-left:auto;font-weight:650;gap:10px;font-size:16px}
+.advisorOpen span{font-size:22px}
+.advisor section{max-width:840px;margin:auto;padding:22px 24px 12px;font-size:16px}
+.advisor :is(button,summary,input,a):focus-visible{outline:3px solid #8461f2;outline-offset:-2px}
+.advisor :is(a,button){font-weight:650;color:#4b2aa6;min-height:42px;cursor:pointer}
+.advisor a{text-decoration:underline;text-underline-offset:3px}
+.advisorTop,.advisorReach,.advisorChoices,.advisor form{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.advisorTop{justify-content:space-between;color:#596281;font-size:14px;margin-bottom:6px}
+.advisorTop button,.advisorOpt>button{text-decoration:underline;text-underline-offset:3px}
+.advisorThread{max-height:min(42dvh,406px);overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin;scroll-padding:12px;padding:5px}
+.advisorYou,.advisorReply{width:fit-content;padding:12px 17px;border-radius:15px;margin:9px 0}
+.advisorYou{max-width:88%;margin-left:auto;background:#342467;color:white;border-bottom-right-radius:4px}
+.advisorReply{background:#f3f5fc;color:#1f2c4c;border-bottom-left-radius:4px;max-width:96%}
+.advisorReply ol{list-style:decimal;margin:7px 0;padding-left:24px}
+.advisorReply p,.advisorReply>div+div{margin:5px 0}
+.advisorChoices{margin:11px 0}
+.advisorChoices button{border:1px solid #d5cef2;border-radius:12px;background:white;font-size:15px;padding:8px 13px}
+.advisorChoices button:hover{background:#f3f0ff;border-color:#765ade}
+.advisorOpt>div{background:#eef8f6;padding:14px 18px;border-radius:14px;font-size:15px}
+.advisorOpt b{display:block;margin:6px 0}
+.advisor form{gap:9px;margin:10px 0 6px}
+.advisor form input{font-size:16px;border:1px solid #bcc5dd;background:white;padding:12px 14px;border-radius:11px;flex:1;min-width:0}
+.advisor form button,.advisorOpt div button{padding:12px 22px;color:white;background:#5734c8;border-radius:11px;font-size:16px}
+.advisor form button:disabled{background:#6a6a91;cursor:default}
+.advisorReach{gap:8px 23px;justify-content:space-between;border-top:1px solid #e6e7f0;margin-top:17px;padding-top:7px}
+.advisorReach a{color:#076251;display:inline-flex;align-items:center}
+@media(max-width:630px){
+ .advisor{width:calc(100% - 24px);border-radius:14px;margin:16px auto}
+ .advisor summary{display:grid;grid-template-columns:34px 1fr;gap:5px 11px;padding:15px}
+ .advisorBadge{width:34px;height:34px;align-self:start}
+ .advisorOpen{grid-column:2;margin-left:0;justify-content:start}
+ .advisor section{padding:14px}
+ .advisorReach{gap:1px 14px}
+ .advisorChoices button{font-size:14px;padding:8px 11px}
+ .advisor form button{padding:12px 15px}
+ .advisor form input{padding:12px 9px}
+ .advisorReply{max-width:100%;padding:12px}
+ .advisorThread{padding:0 2px}
+}

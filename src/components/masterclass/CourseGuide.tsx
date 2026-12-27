@@ -2,56 +2,187 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CoursePrice } from "@/components/LocalPrice";
+import { requestCall, tracks } from "@/lib/academy-path";
 import { LINKS } from "@/lib/constants";
+import { advise, backgrounds, bridges, goals, paths, target, topics, type Profile, type Topic } from "@/lib/academy-guide";
+import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import "./guide.css";
 
-const answers = [
-  {title:"Course fee", re:/\b(price|pricing|fee|fees|recordings?|cost|pay|payment|inr|usd|how much|entha|charges?)\b/, answer:<>Live classes with mentorship cost <CoursePrice plan="live" />. Recordings alone cost <CoursePrice plan="recordings" /> and exclude live sessions and mentoring.</>, href:"#pricing", link:"Compare plans"},
-  {title:"Class time",re:/\b(date|schedule|time|timings?|eppudu|when|start\w*|duration|batch|days?|months?|weeks?|usa|uk|canada|mexico)\b/,answer:"The five-month program starts 6 January 2027, Monday to Friday, 6:30–7:30 AM India time. The first class falls on January 5 in New York, Los Angeles and Mexico City. Every live class is recorded.",href:"/global-training/",link:"Check my local time"},
-  {title:"Senior roles",re:/\b(architect\w*|lead|principal|years?|yrs?|experience|roles?|senior|jobs?|career|placements?|salary|manager|director|staff)\b/,answer:"Choose your target by what you already own. Service owners can demonstrate model reliability. Architects can defend capacity, cost and security decisions. No job or title is guaranteed.",href:"#job-skills",link:"Explore by experience"},
-  {title:"Who teaches?",re:/\b(teach\w*|trainer\w*|mentor\w*|instructor\w*|rajinikanth|alumni|devops|backstage|kubernetes)\b/,answer:"Rajinikanth teaches the AI modules. Supporting trainers cover DevOps, Kubernetes and Backstage. Guest sessions with graduates are planned.",href:"#module-1",link:"See platform foundations"},
-  {title:"ML deployment",re:/\b(ml|mlops|machine learning|xgboost|regression|deploy a model|classifier)\b/,answer:"Train logistic regression and XGBoost models on incidents. Use MLflow to track runs, deploy the selected model with FastAPI on Kubernetes and practice rollback.",href:"#module-3",link:"See the deployment lab"},
-  {title:"GPU labs",re:/\b(gpus?|cuda|vram|infrastructure|vllm|hardware|tensor\w*|nvidia)\b/,answer:"Learn CUDA, memory sizing, Kubernetes GPU scheduling and private inference. Benchmark a vLLM endpoint. Confirm hardware access and any cloud charges with Rajinikanth before enrolling.",href:"#module-6",link:"See GPU labs"},
-  {title:"Agent coding",re:/\b(agent\w*|strands|mcp|coding)\b/,answer:"Write a Python agent with the Strands Agents SDK, connect a read-only MCP tool and deploy to Amazon Bedrock AgentCore Runtime. Test tool limits and approval rules.",href:"#module-7",link:"See the agent lab"},
-  {title:"Knowledge bases",re:/\b(rag|knowledge|retrieval|embedding\w*)\b/,answer:"Build a Bedrock knowledge base from runbooks, compare results with Azure AI Search and test missing evidence and source permissions.",href:"#module-5",link:"Explore retrieval"},
-  {title:"Cloud AI",re:/\b(aws|bedrock|azure|foundry|gcp|cloud|vertex)\b/,answer:"Compare Amazon Bedrock, Microsoft Foundry (formerly Azure AI Foundry) and Vertex AI. Learn credentials, rate limits and model endpoint design.",href:"#module-2",link:"See cloud labs"},
-  {title:"Prerequisites",re:/\b(beginner\w*|prerequisites?|python|skills?|learn|background|freshers?|requirements?)\b/,answer:"You’ll use basic Python, Git, a terminal and service logs. Platform trainers cover deployment fundamentals. If Python is new to you, try the practice lesson first.",href:"#free-preview",link:"Try the free lesson"},
+type Turn = {label:string; profile:Profile; replies:Topic[]};
+type Suggestion = {modules:number[]; question:number};
+const track = (action:string) => window.dispatchEvent(new CustomEvent("rv-track", {detail:"Guide: "+action}));
+const destination = tracks.platform.path;
+const lessons = ["","Kubernetes & Backstage","Cloud model endpoints","ML deployment","LLM foundations","Retrieval & citations","GPU capacity","AgentCore & MCP","Release evaluation","Security & access","Incident response","Architecture review"];
+const questions = [
+  "How would you roll back a model that looks accurate but misses critical incidents?",
+  "Which metric would tell you to add GPU capacity instead of changing the model?",
+  "How would you prove a runbook answer came from an approved source?",
+  "Which agent action should always require a human to approve it?",
+  "How would you measure the cost of one successfully resolved incident?",
+  "What would make you choose managed inference over private GPUs?",
 ];
+const roleOptions = Object.keys(backgrounds) as (keyof typeof backgrounds)[];
+const goalOptions = Object.keys(goals) as (keyof typeof goals)[];
+function profileLabel(p:Profile) {
+  return [p.role && backgrounds[p.role],p.seniority && ({early:"0–4 years",experienced:"5–9 years",senior:"10+ years"}[p.seniority]),p.goal && goals[p.goal]].filter(Boolean).join(" · ");
+}
 
 export default function CourseGuide() {
-  const panel = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    function openFromLink() {
-      if (panel.current && location.hash === "#course-questions") panel.current.open = true;
+  const root = useRef<HTMLDetailsElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const pending = useRef(0);
+  const [text, type] = useState("");
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [available, ready] = useState(false);
+  const [plan, suggest] = useState<Suggestion|"waiting"|"failed"|null>(null);
+  const last = turns[turns.length-1];
+  const p = last?.profile || {};
+  const current = last?.replies[0];
+  const [expanded, setExpanded] = useState(false);
+  const [showForm, form] = useState(false);
+
+  useEffect(()=>{
+    function jump() {
+      if(location.hash==="#course-questions" && root.current) root.current.open=true;
     }
-    openFromLink();
-    window.addEventListener("hashchange", openFromLink);
-    return () => window.removeEventListener("hashchange", openFromLink);
-  }, []);
-  const [question,setQuestion] = useState("");
-  const [result,setResult] = useState<number[]>([]);
-  const [asked,setAsked] = useState(false);
-  function respond(indices:number[]) {
-    setAsked(true);
-    setResult(indices);
-    setQuestion("");
+    jump();
+    window.addEventListener("hashchange",jump);
+    return ()=>window.removeEventListener("hashchange",jump);
+  },[]);
+  useEffect(()=>{
+    if (!expanded || available) return;
+    let active=true;
+    const db=getSupabaseBrowserClient();
+    if (db) void db.functions.invoke("academy-guide",{body:{mode:"status"}})
+      .then(({data,error})=>{if(active && !error && data?.ready===true) ready(true);})
+      .catch(()=>undefined);
+    return ()=>{active=false;};
+  },[expanded,available]);
+  useEffect(()=>{
+    if(log.current) log.current.scrollTop=log.current.scrollHeight;
+  },[turns,plan,showForm]);
+
+  function reply(label:string,replies:Topic[],profile:Profile=p) {
+    pending.current++;
+    type("");form(false);suggest(null);
+    setTurns(prev=>[...prev.slice(-11),{label,profile,replies}]);
+    track("topic "+replies[0]);
+    if(replies.includes("plan"))track("path shown");
   }
-  return <details ref={panel} className="courseQuick" id="course-questions">
-    <summary>Ask a course question <span>Instant answers</span></summary>
-    <div>
-      <p>Get answers from the course guide. Your question stays in this browser. Please leave out contact details.</p>
-      <form autoComplete="off" onSubmit={e=>{
-        e.preventDefault();
-        if(!question.trim())return;
-        const q=question.trim().toLowerCase();
-        const hits=answers.flatMap((a,i)=>a.re.test(q)?[i]:[]);
-        respond(/refund|discount|guarantee|loan|emi\b|instal+ment|free gpu|scholarship|coupon|visa|payment failed|failed payment|money back|paid already|already paid|invoice|access problem/.test(q)?[]:hits.slice(0,2));
-      }}>
-        <input aria-label="Your course question" maxLength={180} required placeholder="Do we deploy ML models?" value={question} onChange={e=>setQuestion(e.target.value)}/>
-        <button type="submit">Ask</button>
+  function clear() {
+    pending.current++;
+    setTurns([]);type("");form(false);suggest(null);
+  }
+  function submit() {
+    const q=text.trim();
+    if(!q)return;
+    const {profile,replies}=advise(q,p);
+    reply(replies[0]==="sensitive"?"Message hidden for privacy":q,replies,profile);
+  }
+  function call() {
+    const context=profileLabel(p);
+    const label=current && !["other","sensitive"].includes(current)?topics[current]:"Course enquiry";
+    track("call opened");
+    requestCall({topic:"Academy guide · "+label,background:context || label,goal:
+      current==="fde"?"Become a Forward Deployed Engineer":current==="automation"?"Build AI agents and automate workflows":
+      p.goal?paths[p.goal].call:"Not sure yet, need direction",source:"academy guide"});
+  }
+  async function personalize() {
+    const id=++pending.current;
+    suggest("waiting");track("AI plan requested");
+    const controller=new AbortController();
+    const timer=window.setTimeout(()=>controller.abort(),10500);
+    try{
+      const db=getSupabaseBrowserClient();
+      if(!db)throw Error();
+      const {data,error}=await db.functions.invoke("academy-guide",{
+        body:{mode:"plan",role:p.role||"unspecified",seniority:p.seniority||"unspecified",goal:target(p)},
+        signal:controller.signal,
+      });
+      if(pending.current!==id)return;
+      if(error || !Array.isArray(data?.modules) || data.modules.length!==2 ||
+         !data.modules.every((n:unknown)=>typeof n==="number"&&Number.isInteger(n)&&lessons[n]) ||
+         !Number.isInteger(data.question) || !questions[data.question])throw Error();
+      suggest({modules:data.modules,question:data.question});track("AI plan shown");
+    }catch{
+      if(pending.current===id){suggest("failed");track("AI plan fallback");}
+    }finally{window.clearTimeout(timer);}
+  }
+  function lesson(n:number,label?:string){
+    return <a key={n} data-track={"Guide: module "+n} href={destination+"#module-"+n}>{label || lessons[n]} →</a>;
+  }
+  function answer(t:Topic,who:Profile){
+    const route=paths[target(who)];
+    switch(t){
+      case "role":return "Which background is closest to yours?";
+      case "goal":return "What would you most like to build or own next?";
+      case "plan":return <>
+        <strong>{route.title} · Module {route.module}</strong>
+        {who.role && <p>{bridges[who.role]}</p>}
+        <p>{route.text}</p>
+        {who.seniority==="senior" && <p>For a senior portfolio, add a design decision, cost estimate and recovery plan. {lesson(11,"Review the architecture brief")}</p>}
+        <p>{lesson(route.module,"See the lab")} {who.role==="beginner" && <a data-track="Guide: free lab" href="/ai-labs/">Try a free lab →</a>}</p>
+      </>;
+      case "fees":return <><strong>AI Platform Engineering</strong>
+        <p><b>Live · <CoursePrice plan="live"/></b> includes interactive classes, recordings, personal mentorship and job support.</p>
+        <p><b>Recordings · <CoursePrice plan="recordings"/></b> is self-paced with lifetime access. Live sessions and mentorship are excluded.</p>
+        <a href={destination+"#pricing"} data-track="Guide: enrollment options">Compare plans &amp; enroll →</a></>;
+      case "schedule":return <>Five months, Monday to Friday, 6:30–7:30 AM IST. The January cohort starts on 6 January 2027 in India, the evening of January 5 in New York and Mexico City. Live classes are recorded. <a data-track="Guide: time zone" href="/global-training/">Check my local time →</a></>;
+      case "trainers":return <>Rajinikanth teaches all AI sessions. Supporting trainers cover DevOps, Kubernetes and Backstage. Alumni sessions are planned. {lesson(1,"See the foundations")}</>;
+      case "support":return <>Please confirm personal terms or payment issues directly with Rajinikanth. There is no job or salary guarantee. Keep payment details out of chat. <a href="/refund-policy/" data-track="Guide: refund terms">Read the refund policy →</a></>;
+      case "compare":return <><p><a data-track="Guide: platform" href={destination}>AI Platform Engineering</a> for model deployment, private GPUs, agents and production operations.</p><p><a data-track="Guide: automation" href={tracks.automation.path}>AI Automation</a> for a two-month course on building workflows.</p><p><a data-track="Guide: FDE" href={tracks.fde.path}>Forward Deployed Engineering</a> for customer discovery, prototyping and handover. Waitlist only.</p></>;
+      case "fde":return <>The self-paced FDE course follows a customer case from discovery to handover. Join the free waitlist. <a data-track="Guide: FDE" href={tracks.fde.path}>Explore FDE →</a></>;
+      case "automation":return <>For AI-assisted development and business workflows, explore the two-month live course. <a data-track="Guide: automation" href={tracks.automation.path}>See AI Automation →</a></>;
+      case "mentorship":return <>In India the six-month ₹69,999 plan combines the masterclass with 12 scheduled one-to-one hours, including two mock interviews. Enquire on WhatsApp before joining. <a data-track="Guide: mentorship" href="/mentorship/">View mentorship →</a></>;
+      case "prerequisites":return <>Bring basic Python, Git and command-line skills. You can learn Docker, Kubernetes and ML fundamentals during the course. <a href={destination+"#free-preview"} data-track="Guide: free preview">Try the free lesson →</a></>;
+      case "cloud":return <>Compare Amazon Bedrock, Microsoft Foundry (formerly Azure AI Foundry) and Vertex AI. Test model endpoints, identity and failure handling. {lesson(2)}</>;
+      case "security":return <>Test permissions, preserve an audit trail and redact sensitive data from traces. {lesson(9)}</>;
+      case "releases":return <>Trace prompts, test model and agent behaviour against examples, and practise rollback. {lesson(8)}</>;
+      case "course":return <>Build one incident platform across 11 modules, 49 hands-on labs and four capstone projects. <a data-track="Guide: syllabus" href={destination+"#full-syllabus"}>Browse the curriculum →</a></>;
+      case "sensitive":return "Please leave out contact details, links, passwords and payment information. You can share contact details in the private call form.";
+      case "contact":return "Request a free 15-minute call below. Rajinikanth will contact you to arrange a time.";
+      default:return "I can help with course fit, prerequisites, fees, schedules and labs. For anything personal, ask Rajinikanth directly.";
+    }
+  }
+  const actions:Topic[]= !last?["role","fees","schedule","compare","trainers"]:
+    current==="role"||current==="goal"?[]:current==="plan"?["fees","schedule","role"]:["role","fees","schedule","course"].filter(t=>!last.replies.includes(t as Topic)) as Topic[];
+  const choices=current==="role"?roleOptions.map(role=><button key={role} onClick={()=>reply(backgrounds[role],["goal"],{role,seniority:p.seniority})}>{backgrounds[role]}</button>):
+    current==="goal"?goalOptions.map(goal=><button key={goal} onClick={()=>reply(goals[goal],["plan"],{...p,goal})}>{goals[goal]}</button>):
+    actions.map(t=><button key={t} onClick={()=>reply(topics[t],[t],t==="role"?{}:p)}>{topics[t]}</button>);
+  return <details className="advisor" id="course-questions" ref={root} onToggle={e=>{
+    const open=e.currentTarget.open;setExpanded(open);
+    if(open)track("opened");
+  }}>
+    <summary>
+      <span className="advisorBadge" aria-hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4c-1 0-1-1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg></span>
+      <span><b>Ask the academy</b><small>Find your learning path, compare fees or ask a course question.</small></span>
+      <span className="advisorOpen">{expanded?"Close":"Start chat"} <span aria-hidden>{expanded?"−":"→"}</span></span>
+    </summary>
+    <section data-clarity-mask="true" aria-label="Course guide">
+      <div className="advisorTop"><span>Automated course guide</span>{last && <button onClick={clear}>Start over</button>}</div>
+      <div className="advisorThread" role="log" aria-label="Course conversation" aria-live="polite" ref={log} tabIndex={0}>
+        {!last && <p>What would you like to know? Try “I have 12 years in DevOps. How do I move into AI architecture?”</p>}
+        {turns.map(({label,replies,profile},i)=><div key={i}>
+          <p className="advisorYou"><span className="sr-only">You asked </span>{label}</p>
+          <div className="advisorReply">{replies.map(t=><div key={t}>{answer(t,profile)}</div>)}</div>
+        </div>)}
+        {plan && <div className="advisorReply">{plan==="waiting"?"Choosing two labs for your goal…":plan==="failed"?"The AI planner is unavailable. You can still use the course guide above or request a free call.":<>
+          <b>AI practice plan</b><ol>{plan.modules.map(n=><li key={n}>{lesson(n)}</li>)}</ol><p>Design review · {questions[plan.question]}</p></>}</div>}
+      </div>
+      <div className="advisorChoices">{choices}</div>
+      {available && current==="plan" && !plan && <div className="advisorOpt">
+        <button onClick={()=>form(!showForm)} aria-expanded={showForm}>Personalise with AI</button>
+        {showForm && <div><p>Send only these categories to ClaudeUltra via Supabase for a suggested lab sequence. Your typed message and contact details stay out of the request.</p><b>{profileLabel({...p,goal:target(p)})}</b><button onClick={personalize}>Get my AI plan</button></div>}
+      </div>}
+      <form autoComplete="off" onSubmit={e=>{e.preventDefault();submit();}}>
+        <input type="text" aria-label="Your course question" value={text} maxLength={260} placeholder="Ask a course question…" onChange={e=>type(e.target.value)}/>
+        <button type="submit" disabled={!text.trim()}>Send</button>
       </form>
-      <div className="courseChoices">{answers.slice(0,7).map((a,i)=><button key={a.title} onClick={()=>respond([i])}>{a.title}</button>)}</div>
-      <div role="status">{asked && (result.length ? result.map(i=><p className="courseReply" key={i}>{answers[i].answer} <a href={answers[i].href}>{answers[i].link} →</a></p>) : <p className="courseReply">This needs a personal answer. Ask Rajinikanth before you enroll.</p>)}</div>
-      <footer><a href="/free-career-call/">Free AI career call →</a><a href={LINKS.whatsappSyllabus} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a></footer>
-    </div>
+      <small>Your question is matched on this device. Leave out private details. <a href="/privacy-policy/">Privacy</a></small>
+      <div className="advisorReach">
+        <button type="button" onClick={call}>Request a free 15-min call →</button>
+        <a href={LINKS.whatsapp+"?text="+encodeURIComponent("Hi Rajinikanth, could we discuss "+(current==="plan"?paths[target(p)].title:current==="mentorship"?"personal mentorship":current==="fees"?"the course fees":"the AI courses")+"?")} data-track="Guide: WhatsApp" rel="noopener noreferrer" target="_blank">Ask on WhatsApp ↗</a>
+      </div>
+    </section>
   </details>;
 }

@@ -1,3 +1,4 @@
+import CourseGuide from "@/components/masterclass/CourseGuide";
 import { masterclassSchema } from "@/lib/masterclass-schema";
 import { Call, Cover } from "@/components/course/Edition";
 import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/Icons";
@@ -55,6 +56,7 @@ export default async function HomePage() {
       <HeroSection />
 
       <SiteBanners placement="home" />
+      <CourseGuide />
       <div className="cv-auto">
         <div id="start-here"><ProgramsSection /></div>
       <div className="sample"><a href="https://www.youtube.com/watch?v=4TOt7zUbOuo">Watch a free class on LLM evaluation</a><Link href="/path/" data-track="Career plan: home">Find my AI career path →</Link><Link href="/syllabus/">Compare course curricula</Link></div>

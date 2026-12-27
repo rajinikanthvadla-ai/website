@@ -1,3 +1,4 @@
+import CourseGuide from "@/components/masterclass/CourseGuide";
 import { Cover } from "@/components/course/Edition";
 import MasterclassPath from "@/components/masterclass/MasterclassPath";
 import type { Metadata } from "next";
@@ -170,6 +171,7 @@ export default function SyllabusPage() {
           </div>
         </div>
       </section>
+      <CourseGuide />
       <div className="atlasWrap">
         <section id="full-syllabus">
           <MasterclassPath />

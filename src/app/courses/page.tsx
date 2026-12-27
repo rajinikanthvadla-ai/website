@@ -1,3 +1,4 @@
+import CourseGuide from "@/components/masterclass/CourseGuide";
 import Edition from "@/components/course/Edition";
 
 import type { Metadata } from "next";
@@ -62,6 +63,7 @@ export default function CoursesPage() {
 
       <Edition />
       <SiteBanners placement="courses" />
+      <CourseGuide />
       <section className="max-w-4xl mx-auto px-6 py-10 border-b border-slate-200">
         <h2 className="font-display text-3xl font-bold text-slate-900 mb-5">Which AI course fits my role?</h2>
         <Link className="text-violet-800 font-semibold underline underline-offset-4" href="/path/" data-track="Career plan: courses">Get a personal learning plan →</Link>

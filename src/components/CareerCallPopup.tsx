@@ -57,6 +57,14 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
   }, [blocked, pathname]);
 
   useEffect(() => {
+    function closeTeaser() {
+      if (document.querySelector("#course-questions[open]")) setMode(prev => prev==="teaser"?"hidden":prev);
+    }
+    document.addEventListener("toggle",closeTeaser,true);
+    return () => document.removeEventListener("toggle",closeTeaser,true);
+  },[]);
+
+  useEffect(() => {
     // Keep the fees and lessons unobstructed. The course header and each module open the form.
     if (coursePage || blocked || pathname.startsWith("/path") || pathname.startsWith("/projects") || mode !== "hidden") return;
     const local = storage("local");
@@ -68,7 +76,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
 
     let done = false;
     const show = () => {
-      if (done || document.activeElement?.closest("form")) return;
+      if (done || document.querySelector("#course-questions[open]") || document.activeElement?.closest("form")) return;
       done = true;
       session?.setItem(SEEN_KEY, "1");
       setMode("teaser");
@@ -152,7 +160,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
         <>
           <p className="cc-text">Tell me a little about you. I'll message you within 24 hours to fix a time.</p>
           {context?.background && <p className="mb-3 text-sm text-violet-800">{context.background}</p>}
-          <CareerCallForm compact key={context?.goal} context={context} source={context?.background ? "career plan" : "popup"} />
+          <CareerCallForm compact key={context?.goal} context={context} source={context?.source || (context?.background ? "career plan" : "popup")} />
           <p className="cc-foot">
             Prefer a full page? <Link href="/free-career-call/">Open the booking page</Link>
           </p>
