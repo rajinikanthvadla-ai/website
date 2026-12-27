@@ -22,31 +22,29 @@ async function reserve() {
 }
 
 async function choose(key:string, model:string, role:string, seniority:string, goal:string): Promise<Plan> {
-  const prompt = [
-    "Act as an AI platform engineering instructor. Select a two-lab learning sequence for this course.",
-    "Prior background: "+role+". Experience: "+seniority+" (early 0-4, experienced 5-9, senior 10+). Target: "+goal+".",
-    "Choose one complementary lab and the target lab "+focus[goal]+", in useful learning order. Tailor depth to experience.",
-    labNames.map((name,i)=>i?i+" "+name:"").join(", "),
-    "Choose a design review question ID from "+reviews[goal].join(" or ")+".",
-    "0 model rollback, 1 GPU capacity, 2 source evidence, 3 agent approval, 4 cost per incident, 5 build or buy.",
-    'Return only JSON like {"modules":[1,3],"question":0}. No markdown.'
-  ].join("\n");
+  const options: Record<string,number[]> = {ml:[1,8,10],gpu:[1,2,11],rag:[4,7,9],agents:[5,9,8],ops:[3,7,8],architecture:[2,6,9]};
+  const ids=options[goal];
+  const prompt="For a "+seniority+" "+role+" engineer learning "+labNames[focus[goal]]+", pick the most useful companion lab. Answer with just A, B or C. "+ids.map((n,i)=>"ABC"[i]+". "+labNames[n]).join(" ");
   const chat = Deno.env.get("CLAUDEULTRA_FORMAT")==="chat";
   const headers: Record<string,string> = {"Content-Type":"application/json"};
   if(chat) headers.Authorization="Bearer "+key;
   else {headers["x-api-key"]=key;headers["anthropic-version"]="2023-06-01";}
+  console.info("planner request",chat?"chat":"messages");
   const r=await fetch(host+(chat?"/v1/chat/completions":"/v1/messages"),{
-    method:"POST",headers,redirect:"error",signal:AbortSignal.timeout(6800),
-    body:JSON.stringify({model,max_tokens:96,messages:[{role:"user",content:prompt}]})
+    method:"POST",headers,redirect:"error",signal:AbortSignal.timeout(8500),
+    body:JSON.stringify({model,max_tokens:2048,...(chat?{reasoning_effort:"none"}:{thinking:{type:"disabled"}}),messages:[{role:"user",content:prompt}]})
   });
+  console.info("planner upstream status",r.status);
   if(!r.ok || Number(r.headers.get("content-length"))>24000) throw Error();
   const result=await r.json();
+  console.info("planner response shape",!!result?.choices,Array.isArray(result?.content),result?.choices?.[0]?.finish_reason==="length");
   const text=chat?result?.choices?.[0]?.message?.content:result?.content?.find((c:{type:string})=>c.type==="text")?.text;
-  if(typeof text!=="string"||text.length>360) throw Error();
-  const {modules,question}=JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/g,""));
-  if(!Array.isArray(modules)||modules.length!==2||modules[0]===modules[1]||!modules.includes(focus[goal])||
-     !modules.every(n=>Number.isInteger(n)&&n>=1&&n<=11)||!reviews[goal].includes(question))throw Error();
-  return {modules,question};
+  console.info("planner output type",typeof text,typeof text==="string"?text.length:0);
+  if(typeof text!=="string"||!text.trim()||text.length>360) throw Error();
+  const match=text.trim().match(/^[*]*([ABC])(?:[*. )]|$)/i);
+  if(!match)throw Error();
+  const pick="ABC".indexOf(match[1].toUpperCase());
+  return {modules:[ids[pick],focus[goal]].sort((a,b)=>a-b),question:reviews[goal][pick===0?0:1]};
 }
 
 Deno.serve(async (req: Request) => {
@@ -88,5 +86,5 @@ Deno.serve(async (req: Request) => {
     const plan=await choose(key,model,role,seniority,goal);
     cache.set(id,plan);
     return respond(plan);
-  }catch{return respond({ready:false},503);}
+  }catch(err){console.warn("planner failure",err instanceof SyntaxError?"parse":err instanceof DOMException?"timeout":err instanceof TypeError?"transport":"validation");return respond({ready:false},503);}
 });
