@@ -58,7 +58,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
 
   useEffect(() => {
     function closeTeaser() {
-      if (document.querySelector("#course-questions[open]")) setMode(prev => prev==="teaser"?"hidden":prev);
+      if (document.querySelector("#course-questions[open], #ai-guide-panel[open]")) setMode(prev => prev==="teaser"?"hidden":prev);
     }
     document.addEventListener("toggle",closeTeaser,true);
     return () => document.removeEventListener("toggle",closeTeaser,true);
@@ -76,7 +76,7 @@ export default function CareerCallPopup({ coursePage = false }: { coursePage?: b
 
     let done = false;
     const show = () => {
-      if (done || document.querySelector("#course-questions[open]") || document.activeElement?.closest("form")) return;
+      if (done || document.querySelector("#course-questions[open], #ai-guide-panel[open]") || document.activeElement?.closest("form")) return;
       done = true;
       session?.setItem(SEEN_KEY, "1");
       setMode("teaser");

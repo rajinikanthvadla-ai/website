@@ -44,3 +44,44 @@
  .advisorReply{max-width:100%;padding:12px}
  .advisorThread{padding:0 2px}
 }
+
+.aiLaunch{
+  position:fixed;z-index:50;left:24px;bottom:calc(24px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:9px;min-height:56px;padding:0 19px 0 15px;
+  background:linear-gradient(120deg,#322072,#6d35e6);color:white;border-radius:19px;
+  font-size:16px;font-weight:700;cursor:pointer;border:1px solid #ffffff42;
+  box-shadow:0 5px 18px #34197838,0 0 0 3px #ffffffcc;
+}
+.aiLaunch:hover{background:#4622a6}
+.aiLaunch:focus-visible{outline:3px solid #926aff;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .aiLaunch.aiIntro{animation:guideHello .78s .55s ease-out}
+  @keyframes guideHello{0%,100%{transform:none}35%{transform:translateY(-11px) scale(1.07)}65%{transform:translateY(1px) scale(.98)}}
+}
+body:has(.site-nav-menu,.cc-panel,#course-questions[open],.aiPanel[open]) .aiLaunch,
+body:has(.aiPanel[open]) :is(.wa-float,.activity-toast){display:none}
+body:has(.aiLaunch) .activity-toast{left:164px;max-width:min(330px,calc(100vw - 260px))}
+body:has(.aiPanel[open]){overflow:hidden}
+dialog.aiPanel{
+  position:fixed;inset:auto auto calc(18px + env(safe-area-inset-bottom)) 18px;
+  width:min(434px,100vw - 36px);max-height:calc(100dvh - 40px - env(safe-area-inset-bottom));
+  margin:0;padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 70px #14123744;
+}
+.aiPanel::backdrop{background:#11163447}
+.aiPanel>header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#211745,#5425b5);color:white;position:sticky;top:0;z-index:1;padding:7px 10px 7px 20px;font-size:18px}
+.aiPanel>header button{color:white;font-size:26px;width:44px;border-radius:12px}
+.aiPanel>header button:hover{background:#ffffff26}
+.aiPanel section{padding:12px 16px}
+.aiPanel .advisorThread{max-height:min(30dvh,280px)}
+.aiPanel .advisorChoices{gap:6px}
+.aiPanel .advisorChoices button{font-size:14px;padding:7px 10px}
+.aiPanel .advisorReach{gap:1px 14px;font-size:14px;margin-top:9px}
+.aiPanel small{font-size:13px}
+@media(max-width:640px){
+  .aiLaunch{left:15px;bottom:calc(24px + env(safe-area-inset-bottom));min-height:50px;font-size:15px;padding:0 15px;gap:7px}
+  body:has(.aiLaunch) .activity-toast{display:none}
+  dialog.aiPanel{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100vw - 16px);max-height:calc(100dvh - 20px - env(safe-area-inset-bottom))}
+}
+@media(max-width:1023px){
+  body:has([data-sticky-cta="lg"]) .aiLaunch{bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+}

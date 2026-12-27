@@ -27,7 +27,18 @@ function profileLabel(p:Profile) {
   return [p.role && backgrounds[p.role],p.seniority && ({early:"0–4 years",experienced:"5–9 years",senior:"10+ years"}[p.seniority]),p.goal && goals[p.goal]].filter(Boolean).join(" · ");
 }
 
-export default function CourseGuide() {
+export default function CourseGuide({floating=false}:{floating?:boolean}) {
+  const panel = useRef<HTMLDialogElement>(null);
+  const [animate,pop] = useState(false);
+  useEffect(()=>{
+    if(!floating)return;
+    try {
+      if(!sessionStorage.getItem("rv-guide-intro")){
+        sessionStorage.setItem("rv-guide-intro","1");
+        pop(true);
+      }
+    } catch { /* The launcher works without storage. */ }
+  },[floating]);
   const root = useRef<HTMLDetailsElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const pending = useRef(0);
@@ -42,13 +53,14 @@ export default function CourseGuide() {
   const [showForm, form] = useState(false);
 
   useEffect(()=>{
+    if(floating)return;
     function jump() {
       if(location.hash==="#course-questions" && root.current) root.current.open=true;
     }
     jump();
     window.addEventListener("hashchange",jump);
     return ()=>window.removeEventListener("hashchange",jump);
-  },[]);
+  },[floating]);
   useEffect(()=>{
     if (!expanded || available) return;
     let active=true;
@@ -82,6 +94,7 @@ export default function CourseGuide() {
   function call() {
     const context=profileLabel(p);
     const label=current && !["other","sensitive"].includes(current)?topics[current]:"Course enquiry";
+    panel.current?.close();
     track("call opened");
     requestCall({topic:"Academy guide · "+label,background:context || label,goal:
       current==="fde"?"Become a Forward Deployed Engineer":current==="automation"?"Build AI agents and automate workflows":
@@ -149,15 +162,7 @@ export default function CourseGuide() {
   const choices=current==="role"?roleOptions.map(role=><button key={role} onClick={()=>reply(backgrounds[role],["goal"],{role,seniority:p.seniority})}>{backgrounds[role]}</button>):
     current==="goal"?goalOptions.map(goal=><button key={goal} onClick={()=>reply(goals[goal],["plan"],{...p,goal})}>{goals[goal]}</button>):
     actions.map(t=><button key={t} onClick={()=>reply(topics[t],[t],t==="role"?{}:p)}>{topics[t]}</button>);
-  return <details className="advisor" id="course-questions" ref={root} onToggle={e=>{
-    const open=e.currentTarget.open;setExpanded(open);
-    if(open)track("opened");
-  }}>
-    <summary>
-      <span className="advisorBadge" aria-hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4c-1 0-1-1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg></span>
-      <span><b>Ask the academy</b><small>Find your learning path, compare fees or ask a course question.</small></span>
-      <span className="advisorOpen">{expanded?"Close":"Start chat"} <span aria-hidden>{expanded?"−":"→"}</span></span>
-    </summary>
+  const chat = (
     <section data-clarity-mask="true" aria-label="Course guide">
       <div className="advisorTop"><span>Automated course guide</span>{last && <button onClick={clear}>Start over</button>}</div>
       <div className="advisorThread" role="log" aria-label="Course conversation" aria-live="polite" ref={log} tabIndex={0}>
@@ -184,5 +189,40 @@ export default function CourseGuide() {
         <a href={LINKS.whatsapp+"?text="+encodeURIComponent("Hi Rajinikanth, could we discuss "+(current==="plan"?paths[target(p)].title:current==="mentorship"?"personal mentorship":current==="fees"?"the course fees":"the AI courses")+"?")} data-track="Guide: WhatsApp" rel="noopener noreferrer" target="_blank">Ask on WhatsApp ↗</a>
       </div>
     </section>
+  );
+  if(floating)return <>
+    <button className={"aiLaunch"+(animate?" aiIntro":"")} aria-haspopup="dialog" aria-controls="ai-guide-panel" aria-expanded={expanded}
+      onAnimationEnd={()=>pop(false)} onClick={()=>{
+        panel.current?.showModal();
+        setExpanded(true);
+        track("floating guide opened");
+      }}>
+      <svg aria-hidden="true" viewBox="0 0 28 28" width="27" height="27" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+        <path d="M16 3H9a6 6 0 0 0-6 6v7a6 6 0 0 0 5 6v4l6-4h5a6 6 0 0 0 6-6v-4"/>
+        <path fill="currentColor" stroke="none" d="M13 6q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7M22 0q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5"/>
+      </svg>
+      Ask AI
+    </button>
+    <dialog id="ai-guide-panel" ref={panel} className="advisor aiPanel" aria-labelledby="ai-guide-title"
+      onClose={()=>setExpanded(false)} onClick={e=>{
+        if((e.target as Element).closest("a"))panel.current?.close();
+        if(e.target!==e.currentTarget)return;
+        const box=e.currentTarget.getBoundingClientRect();
+        if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)panel.current?.close();
+      }}>
+      <header><b id="ai-guide-title">AI course guide</b><button aria-label="Close course guide" onClick={()=>panel.current?.close()}>×</button></header>
+      {chat}
+    </dialog>
+  </>;
+  return <details className="advisor" id="course-questions" ref={root} onToggle={e=>{
+    const open=e.currentTarget.open;setExpanded(open);
+    if(open)track("opened");
+  }}>
+    <summary>
+      <span className="advisorBadge" aria-hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4c-1 0-1-1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg></span>
+      <span><b>Ask the academy</b><small>Find your learning path, compare fees or ask a course question.</small></span>
+      <span className="advisorOpen">{expanded?"Close":"Start chat"} <span aria-hidden>{expanded?"−":"→"}</span></span>
+    </summary>
+    {chat}
   </details>;
 }

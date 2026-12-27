@@ -10,6 +10,7 @@ import ClarityAnalytics from "./ClarityAnalytics";
 import AnnouncementBar from "./AnnouncementBar";
 import ActivityToast from "./ActivityToast";
 import RegionStrip from "./RegionStrip";
+import CourseGuide from "./masterclass/CourseGuide";
 import CareerCallPopup from "./CareerCallPopup";
 import Footer from "./Footer";
 import type { ActivityItem, ActivityStats } from "@/lib/cms";
@@ -185,6 +186,7 @@ export default function AppShell({
       <SiteAnalytics />
       <ClarityAnalytics />
       <ActivityToast stats={activityStats} activity={activity} />
+      {useForm && !pathname.startsWith("/python-course") && <CourseGuide floating key={"guide-"+pathname} />}
       <CareerCallPopup key={pathname} coursePage={coursePage || pathname.startsWith("/python-course") || pathname.startsWith("/mentorship")} />
     </div>
   );
